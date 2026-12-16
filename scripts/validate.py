@@ -4,7 +4,7 @@ import csv, pathlib, re, sys
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SECTIONS = {"proxy-routing-tunneling","scripting-workflow-automation","scraping-data-extraction","traffic-inspection-debugging","desktop-mobile-setup","messaging-apps","browsers-extensions","multi-profile-browsers","campaign-tracking-tools"}
 errors = []
-for p in (ROOT / "content" / "proxy-setup").glob("*/*.md"):
+for p in (ROOT / "src" / "content" / "docs" / "proxy-setup").glob("*/*.md"):
     text = p.read_text(encoding="utf-8")
     if p.stem != "_index":
         if "\u2014" in text or "\u2013" in text: errors.append(f"long dash: {p}")
