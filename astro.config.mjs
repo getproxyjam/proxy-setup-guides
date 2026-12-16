@@ -6,8 +6,15 @@ export default defineConfig({
   base: '/proxy-setup-guides',
   integrations: [
     starlight({
-      title: 'Proxy Setup Guides',
-      description: 'Original, vendor-neutral setup guides for proxies and related tools.',
+      title: 'ProxyJam',
+      favicon: '/favicon.svg',
+      logo: { src: './src/assets/proxyjam-logo.png', alt: 'ProxyJam', replacesTitle: true },
+      customCss: ['./src/styles/proxyjam.css'],
+      editLink: {
+        baseUrl: 'https://github.com/getproxyjam/proxy-setup-guides/edit/main/',
+      },
+      components: { MarkdownContent: './src/components/MarkdownContent.astro' },
+      description: 'Original proxy setup guides for browsers, desktop and mobile devices, proxy clients, automation, and scraping, with practical steps and technical references.',
       social: [
         { icon: 'github', label: 'GitHub', href: 'https://github.com/getproxyjam/proxy-setup-guides' },
       ],

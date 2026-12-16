@@ -1,0 +1,175 @@
+---
+title: "Scrapy Rotating Proxies with a Custom Downloader Middleware"
+description: "Write a downloader middleware that assigns rotating proxies to Scrapy requests, handles authentication, retries failed tunnels, and avoids retry storms."
+section: "scraping-data-extraction"
+slug: "proxy-setup/scraping-data-extraction/scrapy-rotating-proxy-downloader-middleware"
+primary_keyword: "scrapy rotating proxies"
+search_intent: "informational"
+last_reviewed: "2026-12-16"
+sources:
+  - "https://docs.scrapy.org/en/latest/topics/downloader-middleware.html"
+  - "https://docs.scrapy.org/en/latest/topics/settings.html"
+  - "https://proxyjam.com/isp-proxies/"
+related:
+  - "python-proxy-configuration-socks-http"
+  - "python-requests-rotating-proxy-pool"
+  - "curl-proxy-configuration"
+---
+
+Scrapy does not rotate proxies out of the box. It supports a single proxy per request through `request.meta["proxy"]` and leaves pool management to you or to a third-party package. A small custom downloader middleware gives you full control over how endpoints are selected, how credentials are attached, and what happens when one fails.
+
+This guide builds a production-friendly middleware for HTTP proxies sourced from a provider such as [ProxyJam](https://proxyjam.com/isp-proxies/), wires it into `settings.py`, and covers verification and tuning.
+
+## How Scrapy applies proxies
+
+When `request.meta["proxy"]` is set, Scrapy's built-in `HttpProxyMiddleware` routes the request through that proxy. For HTTPS targets, it issues a `CONNECT` tunnel and then performs TLS with the target site. You can set the proxy per request in a spider or in a middleware:
+
+```python
+yield scrapy.Request(url, meta={"proxy": "http://user:pass@proxy-host:8080"})
+```
+
+Embedding credentials in the URL works for basic proxy auth, but it makes rotation and credential rotation harder to manage. A middleware can select a proxy, attach credentials, and record which endpoint was used for each request.
+
+## Build the rotation middleware
+
+Create `myproject/middlewares.py` and add a middleware that loads a proxy list at startup, cycles through it, and marks failed proxies with a short cooldown.
+
+```python
+import itertools
+import logging
+import os
+import time
+
+from scrapy import signals
+from scrapy.exceptions import NotConfigured
+
+logger = logging.getLogger(__name__)
+
+
+class RotatingProxyMiddleware:
+    def __init__(self, proxy_list, cooldown_seconds=120):
+        if not proxy_list:
+            raise NotConfigured("Proxy list is empty")
+        self.proxies = proxy_list
+        self.pool = itertools.cycle(proxy_list)
+        self.cooldown = cooldown_seconds
+        self.blocked_until = {}
+
+    @classmethod
+    def from_crawler(cls, crawler):
+        raw = os.environ.get("PROXY_LIST", "")
+        proxy_list = [p.strip() for p in raw.splitlines() if p.strip()]
+        middleware = cls(proxy_list)
+        crawler.signals.connect(middleware.spider_opened, signal=signals.spider_opened)
+        return middleware
+
+    def spider_opened(self, spider):
+        logger.info("Loaded %d proxies", len(self.proxies))
+
+    def _next_proxy(self, request):
+        now = time.monotonic()
+        for _ in range(len(self.proxies)):
+            candidate = next(self.pool)
+            if self.blocked_until.get(candidate, 0) <= now:
+                return candidate
+        # All proxies cooling down: fall back to the next one anyway.
+        return next(self.pool)
+
+    def process_request(self, request, spider):
+        if request.meta.get("dont_proxy"):
+            return None
+        proxy = self._next_proxy(request)
+        request.meta["proxy"] = proxy
+        request.meta["proxy_used"] = proxy
+        return None
+
+    def process_response(self, request, response, spider):
+        proxy = request.meta.get("proxy_used")
+        if proxy and response.status in (403, 429, 503):
+            self.blocked_until[proxy] = time.monotonic() + self.cooldown
+            logger.warning("Cooling down %s after HTTP %s", proxy, response.status)
+        return response
+
+    def process_exception(self, request, exception, spider):
+        proxy = request.meta.get("proxy_used")
+        if proxy:
+            self.blocked_until[proxy] = time.monotonic() + self.cooldown
+            logger.warning("Proxy %s failed: %s", proxy, exception)
+        return None
+```
+
+The proxy lines in `PROXY_LIST` should look like `http://user:pass@host:port`, one per line. Escaping special characters in credentials is still required; generate the URLs in Python if passwords contain reserved characters.
+
+## Wire it into settings
+
+Add the middleware and set its priority relative to other downloader middlewares. Scrapy applies downloader middleware in ascending priority order on requests and descending order on responses. Values below 500 process requests before `HttpProxyMiddleware`, which is fine here because we only set `request.meta["proxy"]`.
+
+```python
+# settings.py
+DOWNLOADER_MIDDLEWARES = {
+    "myproject.middlewares.RotatingProxyMiddleware": 400,
+    "scrapy.downloadermiddlewares.retry.RetryMiddleware": 550,
+}
+
+RETRY_ENABLED = True
+RETRY_TIMES = 2
+RETRY_HTTP_CODES = [429, 500, 502, 503, 504, 408]
+```
+
+The built-in `RetryMiddleware` retries server and rate-limit responses, while `process_exception` in the rotation middleware catches connection and tunnel failures. Keep `RETRY_TIMES` low; a retry re-enters the middleware and picks a fresh proxy, so two retries is often enough to distinguish a target outage from a dead endpoint.
+
+If you set `COOKIES_ENABLED = True`, Scrapy keeps cookies within one spider session. Rotating the exit IP while keeping a logged-in cookie can trigger account security checks. For authenticated crawling, pin one static proxy per session or use a sticky session URL from your provider.
+
+## Using Scrapy signals for concurrency
+
+The simple cycle is safe for scraping tasks on a single scraped thread. Scrapy's downloader is asynchronous, and `process_request` runs on the Twisted reactor thread, so no lock is needed for the dictionary updates shown above. If you move proxy selection to a separate worker thread, guard the shared state with a `threading.Lock`.
+
+For larger jobs, swap the round-robin cycle for a weighted selector that favors endpoints with recent success. Track success counts per proxy and weight selection accordingly:
+
+```python
+import random
+
+def pick_weighted(proxies, weights):
+    return random.choices(proxies, weights=weights, k=1)[0]
+```
+
+Update weights after each response or exception inside the spider or middleware to gradually favor stable residential and ISP endpoints.
+
+## Verify rotation is happening
+
+Before running a full crawl, confirm that different requests leave from different addresses. Point a test spider at an IP echo endpoint and log the response body:
+
+```python
+import scrapy
+
+class IpCheckSpider(scrapy.Spider):
+    name = "ipcheck"
+    start_urls = ["https://api.ipify.org"] * 4
+
+    def parse(self, response):
+        self.logger.info("Exit IP: %s (proxy %s)", response.text.strip(), response.meta.get("proxy_used"))
+```
+
+If all four requests show the same IP, either the list contains one endpoint, the provider gateway rotates server-side, or `process_request` is not being called. Check that the middleware path in `settings.py` matches the module and class name and that `PROXY_LIST` is visible to the crawl process.
+
+## Handling SOCKS5 proxies
+
+Scrapy's bundled `HttpProxyMiddleware` works with HTTP proxy URLs. For SOCKS5, either install a third-party middleware or pass the SOCKS proxy to the underlying request through `request.meta["proxy"]` with a `socks5h://` URL if your Scrapy version supports it, and test carefully. A common alternative is to terminate SOCKS locally with a client that exposes an HTTP listener, then point Scrapy at that local HTTP port.
+
+For remote DNS through SOCKS5, prefer `socks5h://` so hostnames resolve at the proxy rather than on the crawling host.
+
+## Tuning tips
+
+- Size the pool to concurrency. Ten concurrent requests on one static endpoint behave like a single burst from one IP; spread them across endpoints.
+- Keep a per-domain concurrency limit with `CONFIGURE_LOGGING` and the `DOWNLOAD_DELAY` or AutoThrottle extension rather than blasting the target.
+- Log proxy failures without writing credentials to disk.
+- Use `proxyjam.com` dashboard labels to map each endpoint to a region if your spider needs geo-specific data.
+- For a single long-running monitoring job that must keep one address, skip rotation and set one static endpoint in `request.meta["proxy"]` or the spider's `start_requests`.
+
+## FAQ
+
+**Is there a built-in rotating proxy setting in Scrapy?** No. Scrapy supports setting a proxy per request and provides `HttpProxyMiddleware`. Rotation is implemented in a custom middleware or a third-party package.
+
+**Why do retries keep hitting the same failing proxy?** Check the middleware order and whether your selector excludes cooling-down proxies. With a simple cycle, retries land on the next entry in the list, so a pool with one entry returns to the same endpoint.
+
+**Should I rotate proxies for a login-required site?** Usually no. Pin one static residential endpoint per account so the session stays consistent, and rotate only for anonymous public pages.

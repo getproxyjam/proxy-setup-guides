@@ -1,19 +1,19 @@
 ---
 title: "cURL with a Proxy: Flags, DNS Routing, and Troubleshooting"
 description: "Configure cURL to use HTTP, HTTPS, or SOCKS5 proxies, pass credentials safely, bypass the proxy for selected hosts, and diagnose common failures."
-slug: "curl-proxy-configuration"
 section: "scraping-data-extraction"
+slug: "proxy-setup/scraping-data-extraction/curl-proxy-configuration"
 primary_keyword: "curl proxy"
 search_intent: "informational"
 last_reviewed: "2026-12-16"
 sources:
   - "https://curl.se/docs/manpage.html"
-  - "https://curl.se/docs/https-proxy.html"
+  - "https://curl.se/docs/manpage.html#--proxy"
   - "https://proxyjam.com/isp-proxies/"
 related:
-  - "python-proxy-setup"
-  - "python-requests-proxy-rotation"
-  - "scrapy-rotating-proxies"
+  - "python-proxy-configuration-socks-http"
+  - "python-requests-rotating-proxy-pool"
+  - "scrapy-rotating-proxy-downloader-middleware"
 ---
 
 cURL accepts a proxy through the `-x` (`--proxy`) flag. A complete command looks like this:

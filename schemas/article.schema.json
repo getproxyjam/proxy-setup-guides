@@ -24,8 +24,8 @@
     },
     "slug": {
       "type": "string",
-      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
-      "description": "File name without .md; page path is /proxy-setup/<section>/<slug>/"
+      "pattern": "^proxy-setup/(proxy-routing-tunneling|scripting-workflow-automation|scraping-data-extraction|traffic-inspection-debugging|desktop-mobile-setup|messaging-apps|browsers-extensions|multi-profile-browsers|campaign-tracking-tools)/[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "description": "Nested route key; final segment is a lowercase kebab-case slug and the page path is /<slug>/"
     },
     "section": {
       "type": "string",

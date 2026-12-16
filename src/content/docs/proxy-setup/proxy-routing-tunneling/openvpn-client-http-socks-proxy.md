@@ -1,0 +1,117 @@
+---
+title: "OpenVPN Through a Proxy: http-proxy and socks-proxy Configuration"
+description: "Route an OpenVPN client's transport through an HTTP CONNECT or SOCKS5 proxy using command-line flags, client config files, and credential files, then verify the path."
+section: "proxy-routing-tunneling"
+slug: "proxy-setup/proxy-routing-tunneling/openvpn-client-http-socks-proxy"
+primary_keyword: "openvpn proxy"
+search_intent: "informational"
+last_reviewed: "2026-12-16"
+sources:
+  - "https://openvpn.net/community-resources/reference-manual-for-openvpn-2-6/"
+  - "https://openvpn.net/community-resources/how-to/"
+  - "https://proxyjam.com/isp-proxies/"
+related:
+  - "socks5-proxy-configuration-fields"
+  - "proxychains-linux-chain-configuration"
+  - "proxifier-proxy-rules-dns-setup"
+---
+
+OpenVPN is a tunnel protocol, not a proxy-aware application in the browser sense. When you tell an OpenVPN client to use a proxy, the proxy carries the OpenVPN transport connection between the client and the OpenVPN server. The inner tunnel still does the encryption and carries all traffic that the VPN configuration routes into it. This distinction matters because the proxy only sees the address and port of your OpenVPN server, not the sites you visit inside the tunnel.
+
+Typical uses are connecting from a network that only allows outbound traffic through an HTTP proxy, or chaining an OpenVPN connection over a SOCKS5 endpoint such as a static residential (ISP) proxy from [ProxyJam](https://proxyjam.com/isp-proxies/). The OpenVPN client supports both HTTP proxying and SOCKS5 proxying natively; you do not need a separate transparent proxy wrapper for the VPN handshake.
+
+## Which proxy options OpenVPN supports
+
+OpenVPN 2.6 documents two relevant client options:
+
+- `--http-proxy server port [authfile] [auth-method]` connects to the OpenVPN server through an HTTP proxy using the HTTP `CONNECT` method.
+- `--socks-proxy server [port] [authfile]` connects through a SOCKS5 proxy. The port defaults to 1080 if omitted.
+
+Both options accept credentials in a file containing the username and password on separate lines, or the keyword `stdin` to prompt interactively. The HTTP option also supports inline credentials with `--http-proxy-user-pass`, including inside an inline `<http-proxy-user-pass>` block in a config file. Authentication methods for the HTTP proxy include `none`, `basic`, `ntlm`, and several `auto` variants; choose the method your proxy expects.
+
+In a configuration file, write the options without the leading `--`, one directive per line. In a shell command, include the dashes. These names are case-sensitive in config files.
+
+## Command-line examples
+
+Connect directly through an HTTP proxy with basic authentication:
+
+```bash
+openvpn --config client.ovpn \
+  --http-proxy proxy.example.com 8080 \
+  --http-proxy-user-pass /path/to/proxy-credentials.txt
+```
+
+Create the credentials file with two lines, username first, password second, and restrict its permissions:
+
+```bash
+printf '%s\n%s\n' 'user' 'pass' > /path/to/proxy-credentials.txt
+chmod 600 /path/to/proxy-credentials.txt
+```
+
+Connect through a SOCKS5 proxy on the default port with a credentials file:
+
+```bash
+openvpn --config client.ovpn \
+  --socks-proxy proxy.example.com 1080 /path/to/proxy-credentials.txt
+```
+
+To avoid exposing credentials in a process listing, prefer the credentials file over typing them on the command line. Some desktop NetworkManager and OpenVPN GUI integrations do not expose every proxy option in the graphical editor, so placing the directives in the `.ovpn` file is often simpler than fighting the GUI.
+
+## Writing it into a client config
+
+A minimal client configuration with proxy settings looks like this:
+
+```text
+client
+dev tun
+proto tcp-client
+remote vpn.example.net 1194
+ca ca.crt
+cert client.crt
+key client.key
+http-proxy proxy.example.com 8080 auto
+http-proxy-user-pass proxy-credentials.txt
+```
+
+For SOCKS5, replace the HTTP lines with:
+
+```text
+socks-proxy proxy.example.com 1080 proxy-credentials.txt
+```
+
+The credentials path is resolved relative to the directory where OpenVPN is started, or you can use an absolute path. Quote paths with spaces. If you use an inline credential block, the syntax is:
+
+```text
+<http-proxy-user-pass>
+username
+password
+</http-proxy-user-pass>
+```
+
+Inline credentials make the config file sensitive; protect it with file permissions just as you would a private key.
+
+## Transport choice matters
+
+OpenVPN can carry its tunnel over UDP or TCP. Proxy support is most predictable with TCP transport (`proto tcp-client`), because both HTTP CONNECT and SOCKS5 are stream-oriented and the OpenVPN client can open a TCP connection to the proxy and ask it to reach the server. With UDP transport, behavior depends on the proxy's UDP support and the client's implementation details, and many HTTP proxies do not relay UDP at all. If you must go through an HTTP proxy, use `tcp-client` in the client config. With SOCKS5 and a server that supports UDP ASSOCIATE, verify the specific combination in a test before relying on it.
+
+Using TCP also interacts with performance: TCP over TCP can amplify retransmissions on lossy links. Expect slower throughput than a direct UDP connection, and keep the proxy path as short as practical.
+
+## Verify the chain and troubleshoot
+
+First confirm the proxy works independently from the OpenVPN client:
+
+```bash
+curl -x http://user:pass@proxy.example.com:8080 https://api.ipify.org
+```
+
+Then start OpenVPN with the proxy directives. In the client log, look for the proxy negotiation or connection lines near the start, followed by the TLS handshake with the VPN server. A successful log shows the initial connection moving from the proxy to the VPN server, then TLS session establishment and tunnel device configuration.
+
+Common failures:
+
+- **HTTP proxy returns 407.** Authentication failed. Confirm the auth method (`basic` versus `ntlm` or `auto`), check the credentials file has exactly two lines, and verify the proxy allows `CONNECT` to the VPN server's port.
+- **Proxy refuses the destination port.** Many HTTP proxies only allow `CONNECT` to ports 443 or 8443. If your OpenVPN server listens on another port, ask the proxy administrator or move the server to an allowed port over TCP.
+- **SOCKS5 handshake fails.** Confirm the port is a SOCKS5 port, that the username and password order in the file is correct, and that the proxy does not require IP allowlisting instead of authentication.
+- **Tunnel connects but no traffic flows.** This is a VPN routing or server-side push issue, not a proxy issue. Compare a direct connection to the same server without proxy directives.
+- **TLS handshake resets through the proxy.** An inspecting HTTP proxy may block or interfere with long-lived or non-HTTP-looking TLS flows. Check whether the proxy permits long-lived `CONNECT` tunnels.
+
+Remember that the proxy sees the VPN server address, and the VPN server sees the traffic exiting the tunnel. The two layers provide different visibility and control. Use an endpoint you are authorized to use, and follow your organization's network policy along with [ProxyJam](https://proxyjam.com/pricing/) terms when choosing an endpoint for the tunnel transport.

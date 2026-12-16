@@ -1,0 +1,101 @@
+/* ProxyJam visual system: soft neutral canvas, white surfaces, indigo accent. */
+:root,
+:root[data-theme='light'],
+:root[data-theme='dark'] {
+  color-scheme: light;
+  --pj-canvas: #efeff1;
+  --pj-surface: #fcfcfc;
+  --pj-surface-muted: #f2f2f3;
+  --pj-ink: #18181b;
+  --pj-muted: #505058;
+  --pj-border: #d9d9dd;
+  --pj-indigo: #5355d1;
+  --pj-indigo-fill: #747cfb;
+  --sl-color-white: #18181b;
+  --sl-color-gray-1: #333338;
+  --sl-color-gray-2: #45454c;
+  --sl-color-gray-3: #66666e;
+  --sl-color-gray-4: #c1c1c7;
+  --sl-color-gray-5: #d9d9dd;
+  --sl-color-gray-6: #efeff1;
+  --sl-color-gray-7: #f4f4f7;
+  --sl-color-black: #fcfcfc;
+  --sl-color-accent-low: #eeeeff;
+  --sl-color-accent: #5355d1;
+  --sl-color-accent-high: #33358e;
+  --sl-color-text: #333338;
+  --sl-color-text-accent: #5355d1;
+  --sl-color-text-invert: #fcfcfc;
+  --sl-color-bg: #efeff1;
+  --sl-color-bg-nav: #fcfcfc;
+  --sl-color-bg-sidebar: #efeff1;
+  --sl-color-bg-inline-code: #f2f2f3;
+  --sl-color-bg-accent: #747cfb;
+  --sl-color-hairline-light: #eaeaec;
+  --sl-color-hairline: #d9d9dd;
+  --sl-color-hairline-shade: #c1c1c7;
+  --sl-color-backdrop-overlay: rgb(24 24 27 / 45%);
+  --sl-font: 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --pj-font-display: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --sl-font-mono: ui-monospace, 'SF Mono', Menlo, monospace;
+  --sl-content-width: 52rem;
+  --sl-sidebar-width: 19rem;
+}
+
+html { background: var(--pj-canvas); }
+body { background: var(--pj-canvas); color: var(--pj-ink); }
+header.header { background: var(--pj-surface); border-bottom: 1px solid var(--pj-border); }
+.site-title { gap: 0.65rem; font-weight: 600; }
+.site-title img { width: 7rem; height: auto; }
+starlight-theme-select { display: none; }
+
+main { padding: 1.25rem 1.25rem 3rem !important; }
+main .content-panel {
+  background: var(--pj-surface);
+  border: 1px solid var(--pj-border);
+  border-radius: 1.25rem;
+  margin-block: 1rem;
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+}
+main .content-panel:first-child { padding-bottom: 1.5rem; }
+main .content-panel + .content-panel { padding-top: 1.5rem; }
+main .sl-markdown-content { color: var(--pj-ink); }
+.sl-markdown-content a { color: var(--pj-indigo); text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+.sl-markdown-content a:hover { color: #33358e; }
+.sl-markdown-content :is(h1, h2, h3, h4) { color: var(--pj-ink); font-family: var(--pj-font-display); letter-spacing: -0.025em; font-weight: 600; }
+.sl-markdown-content h2 { border-bottom-color: var(--pj-border); }
+.sl-markdown-content :is(code, pre) { border-color: var(--pj-border); }
+.sl-markdown-content :not(pre) > code { color: #33358e; }
+.sl-markdown-content blockquote,
+.sl-markdown-content .starlight-aside { border-radius: 0.75rem; }
+
+.sidebar-pane { background: var(--pj-canvas); }
+.sidebar-content a[aria-current='page'] { background: #777ffb1a; color: var(--pj-indigo); border-radius: 0.6rem; }
+starlight-toc a[aria-current='true'] { color: var(--pj-indigo); }
+.guide-meta { margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--pj-border); color: var(--pj-muted); }
+.guide-meta h2 { margin-top: 1.25rem; font-size: 1.1rem; }
+.guide-meta ul { margin-block: 0.5rem 0; }
+.guide-meta a { color: var(--pj-indigo); }
+.meta a[href^='https://github.com/getproxyjam/proxy-setup-guides/edit/'] {
+  padding: 0.45rem 0.7rem;
+  border: 1px solid var(--pj-border);
+  border-radius: 0.5rem;
+  color: var(--pj-ink);
+  background: var(--pj-surface);
+  text-decoration: none;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+.meta a[href^='https://github.com/getproxyjam/proxy-setup-guides/edit/']:hover {
+  border-color: var(--pj-indigo);
+  background: #f7f7ff;
+  color: var(--pj-indigo);
+}
+.meta a[href^='https://github.com/getproxyjam/proxy-setup-guides/edit/']:focus-visible {
+  outline: 2px solid var(--pj-indigo);
+  outline-offset: 2px;
+}
+
+@media (max-width: 50rem) {
+  main { padding: 0.5rem 0.5rem 2rem !important; }
+  main .content-panel { border-radius: 1rem; padding: 1.1rem; }
+}

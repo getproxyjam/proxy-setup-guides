@@ -1,0 +1,21 @@
+---
+import { getCollection } from 'astro:content';
+import DefaultMarkdownContent from '@astrojs/starlight/components/MarkdownContent.astro';
+const guides = await getCollection('docs');
+const data = Astro.locals.starlightRoute.entry.data;
+const sources = data.sources ?? [];
+const related = (data.related ?? [])
+  .map((slug) => guides.find((item) => item.id === `proxy-setup/${slug}` || item.id.endsWith(`/${slug}`)))
+  .filter((item) => item !== undefined);
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<DefaultMarkdownContent>
+  <slot />
+  {(sources.length > 0 || related.length > 0 || data.last_reviewed) && (
+    <aside class="guide-meta" aria-label="Guide references">
+      {data.last_reviewed && <p><strong>Last reviewed:</strong> <time datetime={data.last_reviewed}>{data.last_reviewed}</time></p>}
+      {sources.length > 0 && <section><h2>Sources</h2><ul>{sources.map((source) => <li><a href={source} rel="nofollow noopener">{new URL(source).hostname}</a></li>)}</ul></section>}
+      {related.length > 0 && <section><h2>Related guides</h2><ul>{related.map((item) => <li><a href={`${base}/${item.id.replace(/\.md$/, '')}/`}>{item.data.title}</a></li>)}</ul></section>}
+    </aside>
+  )}
+</DefaultMarkdownContent>

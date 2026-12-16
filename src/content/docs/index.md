@@ -1,8 +1,6 @@
 ---
 title: Proxy Setup Guides
-description: Original, vendor-neutral setup guides for proxies and related tools.
+description: Browse 88 practical proxy setup guides for browsers, computers, mobile devices, proxy clients, automation tools, and scraping workflows.
 ---
 
-Practical, source-backed guides for configuring proxies in browsers, operating systems, proxy clients, automation stacks, scraping tools, messaging apps, and multi-profile browser setups.
-
-Content is being added in category batches.
+Find practical, source-backed instructions for configuring proxies in browsers, operating systems, proxy clients, automation stacks, scraping tools, messaging apps, and multi-profile browser workflows.

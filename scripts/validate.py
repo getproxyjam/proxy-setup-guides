@@ -1,16 +1,66 @@
 #!/usr/bin/env python3
-"""Minimal repository checks; extend as content grows."""
-import csv, pathlib, re, sys
+"""Validate guide metadata, internal references, and repository boundaries."""
+import pathlib
+import re
+import sys
+
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-SECTIONS = {"proxy-routing-tunneling","scripting-workflow-automation","scraping-data-extraction","traffic-inspection-debugging","desktop-mobile-setup","messaging-apps","browsers-extensions","multi-profile-browsers","campaign-tracking-tools"}
+DOCS = ROOT / "src" / "content" / "docs" / "proxy-setup"
+SECTIONS = {
+    "proxy-routing-tunneling", "scripting-workflow-automation",
+    "scraping-data-extraction", "traffic-inspection-debugging",
+    "desktop-mobile-setup", "messaging-apps", "browsers-extensions",
+    "multi-profile-browsers", "campaign-tracking-tools",
+}
+articles = sorted(p for p in DOCS.glob("*/*.md") if p.name != "index.md")
+slugs = {p.stem for p in articles}
 errors = []
-for p in (ROOT / "src" / "content" / "docs" / "proxy-setup").glob("*/*.md"):
-    text = p.read_text(encoding="utf-8")
-    if p.stem != "_index":
-        if "\u2014" in text or "\u2013" in text: errors.append(f"long dash: {p}")
-        if p.parent.name not in SECTIONS: errors.append(f"bad section dir: {p}")
-for p in ROOT.rglob("*"):
-    if p.is_file() and "opencode.json" in p.name: errors.append(f"workspace config present: {p}")
+if len(slugs) != len(articles):
+    errors.append("duplicate guide filename slug")
+
+if len(articles) != 88:
+    errors.append(f"expected 88 guides, found {len(articles)}")
+
+for path in articles:
+    text = path.read_text(encoding="utf-8")
+    rel = path.relative_to(ROOT)
+    if "\u2014" in text or "\u2013" in text:
+        errors.append(f"long dash: {rel}")
+    if path.parent.name not in SECTIONS:
+        errors.append(f"bad section directory: {rel}")
+    if not text.startswith("---\n") or "\n---\n" not in text[4:]:
+        errors.append(f"missing frontmatter: {rel}")
+        continue
+    frontmatter = text.split("\n---\n", 1)[0]
+    for key in ("title", "description", "section", "slug", "primary_keyword", "search_intent", "sources", "related"):
+        if not re.search(rf"^{key}:\s*", frontmatter, re.M):
+            errors.append(f"missing frontmatter field {key}: {rel}")
+    section = path.parent.name
+    if not re.search(rf'^slug:\s*["\']?proxy-setup/{re.escape(section)}/{re.escape(path.stem)}["\']?\s*$', frontmatter, re.M):
+        errors.append(f"slug does not match nested route: {rel}")
+    if re.search(r"^sources:\s*\[\]\s*$", frontmatter, re.M):
+        errors.append(f"empty sources: {rel}")
+    related_block = frontmatter.split("related:", 1)[-1]
+    related_slugs = re.findall(r'^\s*-\s*["\']?([a-z0-9-]+)["\']?\s*$', related_block, re.M)
+    if len(related_slugs) != len(set(related_slugs)):
+        errors.append(f"duplicate related guide: {rel}")
+    for slug in related_slugs:
+        if slug not in slugs:
+            errors.append(f"unknown related guide {slug}: {rel}")
+    for target in re.findall(r"\]\(([^)]+)\)", text):
+        target = target.strip().split("#", 1)[0]
+        if not target or target.startswith(("https://", "http://", "mailto:", "#")):
+            continue
+        if target.startswith("/"):
+            errors.append(f"absolute internal link {target}: {rel}")
+        elif not (path.parent / target).resolve().exists():
+            errors.append(f"broken relative link {target}: {rel}")
+
+for path in ROOT.rglob("*"):
+    if path.is_file() and path.name == "opencode.json":
+        errors.append(f"workspace MCP config present: {path.relative_to(ROOT)}")
+
 if errors:
-    print("\n".join(errors)); sys.exit(1)
-print("ok")
+    print("\n".join(errors))
+    sys.exit(1)
+print(f"ok: {len(articles)} guides, metadata and internal links valid")

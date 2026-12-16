@@ -1,0 +1,90 @@
+---
+title: "Brave Proxy Settings: System Configuration, Launch Flags, and Extensions"
+description: "Configure Brave proxy settings on Windows, macOS, or Linux. Compare system settings, Chromium flags, and extensions, then check DNS and the public exit IP."
+section: "browsers-extensions"
+slug: "proxy-setup/browsers-extensions/brave-browser-proxy-configuration"
+primary_keyword: "brave proxy settings"
+search_intent: "informational"
+last_reviewed: "2026-12-16"
+sources:
+  - "https://chromium.googlesource.com/chromium/src/+/main/net/docs/proxy.md"
+  - "https://proxyjam.com/isp-proxies/"
+related:
+  - "browser-automation-studio-proxy-action"
+  - "choosing-browser-proxy-extension"
+  - "firefox-browser-proxy-configuration"
+  - "vivaldi-browser-proxy-configuration"
+  - "opera-browser-proxy-configuration"
+  - "switchyomega-zeroomega-browser-profiles"
+---
+
+Brave is a Chromium-based browser, so its proxy options mirror Chromium's: it follows the operating system by default, accepts `--proxy-server` launch switches, and allows extensions that use the browser proxy API. Brave's own settings pages do not include a dedicated proxy editor. The Shields panel controls content blocking and privacy features, not the network path, so blocking an ad tracker is a different action from routing requests through a proxy.
+
+This guide covers the three ways to set a proxy in Brave, how to verify it, and the small quirks that are specific to Brave.
+
+## Check the default: system or environment proxy
+
+Out of the box, Brave asks the operating system for proxy settings. On Windows, open Settings, Network and Internet, Proxy, then use Manual proxy setup to add the host and port. On macOS, open System Settings, Network, select the connected interface, click Details, then Proxies. Enable Web proxy, Secure web proxy, or SOCKS proxy according to the endpoint you received.
+
+On Linux, Brave checks the desktop environment's proxy settings and, depending on how it was launched, environment variables such as `http_proxy`, `https_proxy`, and `all_proxy`. Desktop launchers may not inherit variables from your terminal profile, so a browser started from the applications menu can behave differently from one started in a shell. That difference explains many "it works in Firefox but not Brave" reports.
+
+Brave also exposes a shortcut to the system dialog. Open `brave://settings/system` and look for the button that opens your computer's proxy settings. This saves navigation on Windows and macOS and makes clear that the actual values live outside the browser.
+
+The advantage of system-level configuration is consistency across applications. The disadvantage is scope: other programs use the same route, and a change made for one browser task can affect everything on the machine.
+
+## Use a launch flag for a Brave-only proxy
+
+Chromium's `--proxy-server` switch works in Brave. Quit every Brave window first, then start the browser from a terminal or a modified shortcut.
+
+Windows:
+
+```powershell
+"C:\Program Files\BraveSoftware\Brave-Browser\Application\brave.exe" --proxy-server="http://proxy.example.com:8080"
+```
+
+macOS:
+
+```bash
+open -a "Brave Browser" --args --proxy-server="http://proxy.example.com:8080"
+```
+
+Linux:
+
+```bash
+brave-browser --proxy-server="socks5://proxy.example.com:1080"
+```
+
+Use `http://`, `https://`, or `socks5://` to match the proxy scheme, not the target site's URL. A common mistake is choosing `https://` because the websites you visit use HTTPS. If the provider gave you an HTTP proxy listener, use `http://`. Add bypass rules with `--proxy-bypass-list="localhost;127.0.0.1;*.corp.example"` so local resources do not go through the endpoint.
+
+The flag overrides system settings for that process. It does not include proxy credentials, so Brave will prompt when the proxy responds with an authentication challenge. For a single test session that prompt is manageable, but for daily use with authenticated endpoints, an extension or system credential store is easier.
+
+If you use a launcher, verify that an existing Brave process is not still running in the background. A new invocation often forwards to the resident process and the new flag is ignored. Check the task manager or quit Brave completely from the menu before relaunching.
+
+## Use an extension for multiple endpoints
+
+When different tabs or tasks need different proxies, use a Chromium-compatible extension such as SwitchyOmega or ZeroOmega. Create a Proxy Profile containing the scheme, server, port, and authentication details, then a Switch Profile that offers that entry alongside Direct and System Proxy.
+
+Install it from the Chrome Web Store, which Brave supports with a warning that extensions are not reviewed by Brave. That warning is not a technical blocker, but it is a reminder to check the extension's publisher and permissions. A proxy extension can observe and modify browser requests, so only install one you trust.
+
+Extensions are useful for account separation: one switch entry can point to a static residential endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/) for a work portal, while another leaves local sites direct. Keep in mind that Brave profiles share the browser process. An extension's proxy setting applies to the whole profile unless it uses rules by hostname. Opening a second Brave profile does not automatically isolate network routes.
+
+## Verify the route and DNS behavior
+
+After any configuration, open a new window and visit `https://api.ipify.org` or `https://ipinfo.io/json`. Compare the returned address with the endpoint in your provider dashboard. If both your direct and proxied checks show the same address, the proxy is not in use.
+
+Then test name resolution if it matters. With SOCKS5, Chromium resolves hostnames through the proxy, so the proxy sees the requested domain and performs the lookup. With an HTTP proxy, the browser sends the target hostname in the request or `CONNECT` line, but local DNS may still be involved for some connections. A DNS leak test page shows which resolver the target observed. Do not assume every protocol hides local DNS; choose the protocol and settings that fit your goal.
+
+Other checks:
+
+- Open `brave://policy` to see whether an administrator policy overrides proxy settings. On a managed device, policy wins over flags and preferences.
+- If the proxy uses IP allowlisting, make sure your current public address is registered. A change of network or VPN changes your public address.
+- Look at the response code. A 407 comes from the proxy and indicates rejected credentials. A 403 or 429 usually comes from the target site and is unrelated to whether the proxy is connected.
+- Test outside the browser with `curl -x http://user:pass@host:port https://api.ipify.org`. If curl fails the same way, fix the endpoint before changing browser settings.
+
+## Brave-specific points worth knowing
+
+Brave's private windows with Tor are a separate feature from a conventional proxy. Do not confuse the two. An HTTP or SOCKS5 proxy you configure through system settings is used by regular Brave windows; the Tor window follows its own routing rules. If you need a specific commercial proxy for a task, use a normal or private window with the proxy configuration rather than assuming the Tor window will use it.
+
+Shields can change what a site sees locally, for example by blocking scripts or canvases, but it does not change your IP address or the proxy exit. Conversely, a proxy does not make your browser fingerprint identical to another user's. Use each tool for the job it actually performs.
+
+Finally, proxies do not override website terms, access controls, or local law. Use them for legitimate regional testing, privacy between your browser and the network, or separating work and personal sessions, and respect the limits of the sites you visit.

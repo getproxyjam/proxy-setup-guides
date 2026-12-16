@@ -1,4 +1,14 @@
 work/
-.DS_Store
+dist/
+.astro/
 node_modules/
+.DS_Store
 *.log
+opencode.json
+AGENTS.md
+CLAUDE.md
+.githooks/
+data/source-inventory.csv
+data/topic-map.csv
+data/serp-notes.md
+data/keyword-metrics.csv
