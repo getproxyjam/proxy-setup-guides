@@ -28,7 +28,7 @@ There are 88 guides across nine task-based sections. Start with a section index 
 
 ### Requirements
 
-- [Node.js 22](https://nodejs.org/)
+- [Node.js 22.23.4 or newer](https://nodejs.org/)
 - npm (included with Node.js)
 - Python 3 for the guide metadata and link validator
 
