@@ -13,7 +13,7 @@ export default defineConfig({
       editLink: {
         baseUrl: 'https://github.com/getproxyjam/proxy-setup-guides/edit/main/',
       },
-      components: { MarkdownContent: './src/components/MarkdownContent.astro' },
+      components: { Head: './src/components/Head.astro', MarkdownContent: './src/components/MarkdownContent.astro' },
       description: 'Original proxy setup guides for browsers, desktop and mobile devices, proxy clients, automation, and scraping, with practical steps and technical references.',
       social: [
         { icon: 'github', label: 'GitHub', href: 'https://github.com/getproxyjam/proxy-setup-guides' },
