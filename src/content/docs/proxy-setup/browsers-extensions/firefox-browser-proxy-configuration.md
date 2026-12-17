@@ -69,7 +69,7 @@ Organizations can lock proxy settings through a `policies.json` file or platform
 
 ## Verify the connection
 
-Visit `https://api.ipify.org` or `https://ipinfo.io/json` in a new tab. The returned address should match the endpoint in your provider dashboard. If you use a static residential address from [ProxyJam](https://proxyjam.com/isp-proxies/), compare the result with the host details shown there.
+Visit `https://api.ipify.org` or `https://ipinfo.io/json` in a new tab. The returned address should match the endpoint in your provider dashboard. If you use a static residential address from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=firefox-browser-proxy-configuration), compare the result with the host details shown there.
 
 Useful checks when something fails:
 

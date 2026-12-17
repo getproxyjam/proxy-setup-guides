@@ -40,7 +40,7 @@ Fill in the connection fields:
 - **Port:** the matching port number.
 - **Authentication:** enter username and password if the endpoint requires them, or select the no-authentication option for IP-allowlisted access.
 
-For SOCKS5, enable proxy DNS so hostnames are resolved through the proxy instead of your local resolver. If the endpoint is a static residential address from [ProxyJam](https://proxyjam.com/isp-proxies/), copy the host, port, and credentials exactly as they appear in the dashboard and do not add an `http://` prefix inside the server field; the protocol dropdown already supplies the scheme.
+For SOCKS5, enable proxy DNS so hostnames are resolved through the proxy instead of your local resolver. If the endpoint is a static residential address from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=switchyomega-zeroomega-browser-profiles), copy the host, port, and credentials exactly as they appear in the dashboard and do not add an `http://` prefix inside the server field; the protocol dropdown already supplies the scheme.
 
 Click Apply changes. A profile alone does nothing until a switch profile selects it.
 

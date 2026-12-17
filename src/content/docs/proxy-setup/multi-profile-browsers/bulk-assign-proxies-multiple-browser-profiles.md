@@ -32,7 +32,7 @@ A bulk import is a pairing problem. Every profile needs exactly one proxy row, a
 - `region` or `note`: the expected country or project so the result can be checked later.
 - `endpoint_id`: your provider's identifier for the endpoint, if it has one.
 
-For a setup where profiles represent separate accounts, one endpoint per profile is the safest default. Reusing the same address across unrelated profiles collapses the network separation you created in the browser. Static residential endpoints from [ProxyJam](https://proxyjam.com/isp-proxies/) work well for this model because each endpoint keeps a consistent address, making the pairing meaningful over time.
+For a setup where profiles represent separate accounts, one endpoint per profile is the safest default. Reusing the same address across unrelated profiles collapses the network separation you created in the browser. Static residential endpoints from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=bulk-assign-proxies-multiple-browser-profiles) work well for this model because each endpoint keeps a consistent address, making the pairing meaningful over time.
 
 If your provider supplies a list in its own format, keep the original export untouched and transform a copy so a broken import can be traced back to a specific row.
 
@@ -96,4 +96,4 @@ The usual culprits are two profiles mapped to one endpoint, wrong column order, 
 
 ## After the batch is live
 
-Treat the assignment sheet as living documentation. When an endpoint is replaced, update the sheet and the profile in the same session. When profiles are retired, release or reassign their endpoints intentionally instead of leaving dead entries in the inventory. If you need to grow beyond the initial batch, review current plans and [pricing](https://proxyjam.com/pricing/) and add endpoints in a planned batch rather than patching profiles ad hoc.
+Treat the assignment sheet as living documentation. When an endpoint is replaced, update the sheet and the profile in the same session. When profiles are retired, release or reassign their endpoints intentionally instead of leaving dead entries in the inventory. If you need to grow beyond the initial batch, review current plans and [pricing](https://proxyjam.com/pricing/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=bulk-assign-proxies-multiple-browser-profiles) and add endpoints in a planned batch rather than patching profiles ad hoc.

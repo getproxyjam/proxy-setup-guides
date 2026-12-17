@@ -67,7 +67,7 @@ The flag does not accept credentials the way a command-line tool does. When the 
 
 Extensions are the most flexible option for multiple endpoints. Install SwitchyOmega or the maintained ZeroOmega fork from the Chrome Web Store. Opera accepts Chromium extensions, though some stores and versions may request an extra confirmation when installing.
 
-Create a Proxy Profile with the protocol, host, port, and credentials. Then create a Switch Profile that lists that proxy alongside Direct and System Proxy. Pick the switch profile from the toolbar to activate it. If you use a static residential proxy from [ProxyJam](https://proxyjam.com/isp-proxies/), for example, you can keep one profile for that endpoint and a second for testing, without touching the computer's network settings.
+Create a Proxy Profile with the protocol, host, port, and credentials. Then create a Switch Profile that lists that proxy alongside Direct and System Proxy. Pick the switch profile from the toolbar to activate it. If you use a static residential proxy from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=opera-browser-proxy-configuration), for example, you can keep one profile for that endpoint and a second for testing, without touching the computer's network settings.
 
 Extensions can also use PAC files and hostname rules. That is handy when only a subset of sites should go through the endpoint. Remember that an extension only controls requests inside the browser profile, and its permissions allow it to observe or modify network requests. Install only extensions whose publisher you trust and review the permissions.
 

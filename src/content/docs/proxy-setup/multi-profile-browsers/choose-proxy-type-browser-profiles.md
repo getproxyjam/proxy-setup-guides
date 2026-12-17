@@ -36,7 +36,7 @@ Static residential proxies route through IP addresses registered to internet ser
 - Easy auditing: one profile equals one documented address.
 - Fewer mid-session network changes that trigger re-authentication.
 
-ProxyJam offers static residential (ISP) proxies, described on the [ISP proxies page](https://proxyjam.com/isp-proxies/). They suit profiles that represent a stable identity over time, such as a client's social media dashboard, a supplier portal, or a regional storefront account. They are a poor fit for high-volume tasks that need a new address on every request, because the endpoint keeps one address for the billing period.
+ProxyJam offers static residential (ISP) proxies, described on the [ISP proxies page](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=choose-proxy-type-browser-profiles). They suit profiles that represent a stable identity over time, such as a client's social media dashboard, a supplier portal, or a regional storefront account. They are a poor fit for high-volume tasks that need a new address on every request, because the endpoint keeps one address for the billing period.
 
 ## Rotating residential endpoints
 
@@ -72,7 +72,7 @@ Endpoint type is only half the choice. Check how the endpoint authenticates and 
 
 Confirm that the multi-profile browser can hold the credentials and protocol you plan to use before buying a batch of endpoints. Some browsers support only one protocol per profile, and some handle password special characters poorly.
 
-Review [ProxyJam pricing](https://proxyjam.com/pricing/) to compare available endpoint categories and current terms. There is no substitute for checking the actual product pages, since available locations and limits change.
+Review [ProxyJam pricing](https://proxyjam.com/pricing/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=choose-proxy-type-browser-profiles) to compare available endpoint categories and current terms. There is no substitute for checking the actual product pages, since available locations and limits change.
 
 ## Matching types to common profile tasks
 

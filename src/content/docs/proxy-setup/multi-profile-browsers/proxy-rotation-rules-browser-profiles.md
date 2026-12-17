@@ -28,7 +28,7 @@ Why this default matters:
 - Support and debugging become simpler when you know which profile used which address at a given time.
 - Profile isolation is easy to explain: one profile equals one address.
 
-ProxyJam static residential (ISP) endpoints keep one address per endpoint for the billing period, which makes this mapping straightforward. The [ISP proxies page](https://proxyjam.com/isp-proxies/) describes the option.
+ProxyJam static residential (ISP) endpoints keep one address per endpoint for the billing period, which makes this mapping straightforward. The [ISP proxies page](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=proxy-rotation-rules-browser-profiles) describes the option.
 
 ## When rotation is appropriate
 
@@ -79,7 +79,7 @@ For rotating endpoints, capture the observed address during each test so you can
 
 ## Play it safe on site rules
 
-Rotation is a network technique, not a way around a site's terms of service, rate limits, or access controls. Some sites prohibit automated access or account sharing, and some regions have laws about circumventing access restrictions. Use profiles and endpoints for allowed tasks, respect published limits, and review current proxy options and terms on the [ProxyJam pricing page](https://proxyjam.com/pricing/) when sizing a legitimate project.
+Rotation is a network technique, not a way around a site's terms of service, rate limits, or access controls. Some sites prohibit automated access or account sharing, and some regions have laws about circumventing access restrictions. Use profiles and endpoints for allowed tasks, respect published limits, and review current proxy options and terms on the [ProxyJam pricing page](https://proxyjam.com/pricing/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=proxy-rotation-rules-browser-profiles) when sizing a legitimate project.
 
 ## Summary
 

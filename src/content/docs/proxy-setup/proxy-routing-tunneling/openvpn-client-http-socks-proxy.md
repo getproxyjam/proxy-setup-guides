@@ -18,7 +18,7 @@ related:
 
 OpenVPN is a tunnel protocol, not a proxy-aware application in the browser sense. When you tell an OpenVPN client to use a proxy, the proxy carries the OpenVPN transport connection between the client and the OpenVPN server. The inner tunnel still does the encryption and carries all traffic that the VPN configuration routes into it. This distinction matters because the proxy only sees the address and port of your OpenVPN server, not the sites you visit inside the tunnel.
 
-Typical uses are connecting from a network that only allows outbound traffic through an HTTP proxy, or chaining an OpenVPN connection over a SOCKS5 endpoint such as a static residential (ISP) proxy from [ProxyJam](https://proxyjam.com/isp-proxies/). The OpenVPN client supports both HTTP proxying and SOCKS5 proxying natively; you do not need a separate transparent proxy wrapper for the VPN handshake.
+Typical uses are connecting from a network that only allows outbound traffic through an HTTP proxy, or chaining an OpenVPN connection over a SOCKS5 endpoint such as a static residential (ISP) proxy from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=openvpn-client-http-socks-proxy). The OpenVPN client supports both HTTP proxying and SOCKS5 proxying natively; you do not need a separate transparent proxy wrapper for the VPN handshake.
 
 ## Which proxy options OpenVPN supports
 
@@ -114,4 +114,4 @@ Common failures:
 - **Tunnel connects but no traffic flows.** This is a VPN routing or server-side push issue, not a proxy issue. Compare a direct connection to the same server without proxy directives.
 - **TLS handshake resets through the proxy.** An inspecting HTTP proxy may block or interfere with long-lived or non-HTTP-looking TLS flows. Check whether the proxy permits long-lived `CONNECT` tunnels.
 
-Remember that the proxy sees the VPN server address, and the VPN server sees the traffic exiting the tunnel. The two layers provide different visibility and control. Use an endpoint you are authorized to use, and follow your organization's network policy along with [ProxyJam](https://proxyjam.com/pricing/) terms when choosing an endpoint for the tunnel transport.
+Remember that the proxy sees the VPN server address, and the VPN server sees the traffic exiting the tunnel. The two layers provide different visibility and control. Use an endpoint you are authorized to use, and follow your organization's network policy along with [ProxyJam](https://proxyjam.com/pricing/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=openvpn-client-http-socks-proxy) terms when choosing an endpoint for the tunnel transport.

@@ -20,7 +20,7 @@ related:
 
 macOS stores proxy settings per network service, such as Wi-Fi and Ethernet, and supports HTTP, HTTPS, SOCKS5, FTP, and automatic PAC configuration. Apps built on Apple's system networking stack pick these settings up, while many command line tools and some third-party apps use environment variables or their own flags instead. That split is the main reason a proxy works in Safari but appears to be ignored in Terminal.
 
-For a static residential (ISP) endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/), have the host, port, and credentials from your dashboard. The steps below work on current macOS releases; older versions use **System Preferences > Network > Advanced > Proxies** with the same fields.
+For a static residential (ISP) endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=macos-network-proxy-setup), have the host, port, and credentials from your dashboard. The steps below work on current macOS releases; older versions use **System Preferences > Network > Advanced > Proxies** with the same fields.
 
 ## Configure through System Settings
 

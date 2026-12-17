@@ -87,4 +87,4 @@ IPv6 deserves its own check. A machine with IPv6 connectivity can sometimes reac
 
 ## Make it a habit
 
-Keep a one-line preflight log per new profile: date, endpoint ID, exit IP, resolver region, WebRTC result, and who checked it. For teams, store it next to the profile inventory. A static endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/) makes this repeatable because the expected address stays the same between sessions.
+Keep a one-line preflight log per new profile: date, endpoint ID, exit IP, resolver region, WebRTC result, and who checked it. For teams, store it next to the profile inventory. A static endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=test-proxy-before-launching-browser-profile) makes this repeatable because the expected address stays the same between sessions.

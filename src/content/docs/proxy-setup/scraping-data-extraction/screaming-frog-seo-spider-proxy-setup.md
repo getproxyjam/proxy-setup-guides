@@ -32,7 +32,7 @@ Open the configuration dialog from the menu. In current builds the path is **Con
 | Use Proxy Credentials | Enables username and password fields |
 | Username / Password | Authentication data sent to the proxy |
 
-Enter host and port exactly as they appear in the provider dashboard. For a static residential endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/), use the endpoint hostname, port, and account credentials. Click **OK**, then start or restart a crawl for the setting to take effect.
+Enter host and port exactly as they appear in the provider dashboard. For a static residential endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=screaming-frog-seo-spider-proxy-setup), use the endpoint hostname, port, and account credentials. Click **OK**, then start or restart a crawl for the setting to take effect.
 
 The SEO Spider expects an HTTP proxy. If your provider gives you separate HTTP and SOCKS ports, use the HTTP one. A SOCKS-only endpoint is not useful here unless you place a local converter in front of it.
 

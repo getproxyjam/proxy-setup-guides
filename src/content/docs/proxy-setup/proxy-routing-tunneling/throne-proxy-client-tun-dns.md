@@ -19,7 +19,7 @@ related:
 
 Throne is a cross-platform Qt desktop client that continues the NekoRay project after NekoRay was archived. It runs Sing-box as its core with optional Xray support, so it can manage SOCKS5 and HTTP proxies alongside modern protocols from one window. Two routing features matter most: system proxy mode, which points applications at a local port, and TUN mode, which creates a virtual interface so traffic from almost any process can be captured.
 
-This guide focuses on a plain SOCKS5 or HTTP outbound such as an ISP endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/), then covers TUN and DNS checks. Throne is community-maintained with a fast release cadence, so verify labels against your build and the documentation at `throneproj.github.io`.
+This guide focuses on a plain SOCKS5 or HTTP outbound such as an ISP endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=throne-proxy-client-tun-dns), then covers TUN and DNS checks. Throne is community-maintained with a fast release cadence, so verify labels against your build and the documentation at `throneproj.github.io`.
 
 ## Install and first launch
 
@@ -77,4 +77,4 @@ If DNS leaks while the IP is correct, inspect the routing profile for a DNS rule
 
 Keep a known-good direct profile so you can restore connectivity after a routing change, and export profiles before major upgrades. Throne changes quickly, and community profiles may assume options that only exist in newer cores. When a profile stops working after an update, check the release notes and current documentation before editing rules.
 
-For stable browsing and long-lived sessions, a single static endpoint is appropriate. If you need different exit addresses for different apps or regions, plan how you will select profiles and review available [ProxyJam](https://proxyjam.com/pricing/) plans rather than cycling one endpoint unpredictably. Use proxies only where authorized and in line with the target service's terms.
+For stable browsing and long-lived sessions, a single static endpoint is appropriate. If you need different exit addresses for different apps or regions, plan how you will select profiles and review available [ProxyJam](https://proxyjam.com/pricing/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=throne-proxy-client-tun-dns) plans rather than cycling one endpoint unpredictably. Use proxies only where authorized and in line with the target service's terms.

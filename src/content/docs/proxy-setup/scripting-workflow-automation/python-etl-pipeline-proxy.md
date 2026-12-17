@@ -50,7 +50,7 @@ session.proxies = {
 session.headers["User-Agent"] = "my-etl-pipeline/1.0"
 ```
 
-Using a `Session` keeps connections alive, which reduces latency and TLS handshakes across paged API calls. If the source requires a fixed exit address for the whole run, a static residential endpoint such as those offered by [ProxyJam](https://proxyjam.com/isp-proxies/) is a natural fit. If the source is better accessed from many addresses, rotate per batch rather than per request, so pagination and `ETag` checks stay consistent.
+Using a `Session` keeps connections alive, which reduces latency and TLS handshakes across paged API calls. If the source requires a fixed exit address for the whole run, a static residential endpoint such as those offered by [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=python-etl-pipeline-proxy) is a natural fit. If the source is better accessed from many addresses, rotate per batch rather than per request, so pagination and `ETag` checks stay consistent.
 
 Set explicit timeouts. The `requests` default timeout is `None`, which means a stalled proxy connection can hold a worker forever. Use a tuple such as `timeout=(5, 30)` for connect and read timeouts. For paginated endpoints, also cap total pages and total records so a looping cursor cannot run forever.
 

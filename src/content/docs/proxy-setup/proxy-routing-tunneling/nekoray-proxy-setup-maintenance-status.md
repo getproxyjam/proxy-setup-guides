@@ -31,7 +31,7 @@ The original interface and the Throne interface are similar but not identical. T
 
 In NekoRay, choose "Preferences" or "Server" from the menu and select "Add server from clipboard" if you copied a share link, or "New server" to enter fields manually. The server dialog asks for a name, type, address, port, and the credentials or protocol-specific fields such as UUID, password, or SNI.
 
-For a plain SOCKS5 or HTTP proxy such as a static residential (ISP) endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/), pick the matching type and enter:
+For a plain SOCKS5 or HTTP proxy such as a static residential (ISP) endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=nekoray-proxy-setup-maintenance-status), pick the matching type and enter:
 
 - **Address:** the proxy hostname or IP.
 - **Port:** the assigned SOCKS5 or HTTP port.
@@ -66,4 +66,4 @@ If your old configuration relied on a core binary that is no longer bundled or u
 
 ## Practical recommendation
 
-For a stable, maintained setup, use Throne with a static ISP or SOCKS5 endpoint from ProxyJam and verify both the IP and DNS path after each major update. If you specifically need an older behavior that only NekoRay provided, isolate it and accept that it will not receive fixes. Do not download repackaged NekoRay installers from third-party sites, because archived projects attract unofficial builds. Check [ProxyJam plans](https://proxyjam.com/pricing/) when planning endpoint capacity, and use proxy routing only where you are authorized and within the target service's terms.
+For a stable, maintained setup, use Throne with a static ISP or SOCKS5 endpoint from ProxyJam and verify both the IP and DNS path after each major update. If you specifically need an older behavior that only NekoRay provided, isolate it and accept that it will not receive fixes. Do not download repackaged NekoRay installers from third-party sites, because archived projects attract unofficial builds. Check [ProxyJam plans](https://proxyjam.com/pricing/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=nekoray-proxy-setup-maintenance-status) when planning endpoint capacity, and use proxy routing only where you are authorized and within the target service's terms.

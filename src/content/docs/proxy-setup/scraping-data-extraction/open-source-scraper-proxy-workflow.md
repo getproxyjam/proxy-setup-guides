@@ -19,7 +19,7 @@ related:
 
 An open-source scraping stack gives you full control over requests, parsing, and storage. It also means you own the proxy layer. Whether you use plain HTTP requests, a browser automation engine, or a framework, the proxy must be wired into the client correctly, validated against an exit IP service, and protected from credential leaks.
 
-This guide shows a vendor-neutral workflow using Python, `requests`, and Playwright with static residential endpoints from [ProxyJam](https://proxyjam.com/isp-proxies/). The same structure applies if you prefer httpx, curl, or another open-source tool.
+This guide shows a vendor-neutral workflow using Python, `requests`, and Playwright with static residential endpoints from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=open-source-scraper-proxy-workflow). The same structure applies if you prefer httpx, curl, or another open-source tool.
 
 ## Choose the collection method
 
@@ -155,7 +155,7 @@ Validate the configuration inside the container as well. Container DNS and outbo
 
 ## Staying within the rules
 
-Open-source tools and proxies make collection technically possible, not automatically permitted. Check each target's terms of service and robots directives, avoid personal data unless you have a lawful basis, and keep request volumes reasonable. ProxyJam's [pricing page](https://proxyjam.com/pricing/) lists current product options so you can plan endpoint count and bandwidth before a production run.
+Open-source tools and proxies make collection technically possible, not automatically permitted. Check each target's terms of service and robots directives, avoid personal data unless you have a lawful basis, and keep request volumes reasonable. ProxyJam's [pricing page](https://proxyjam.com/pricing/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=open-source-scraper-proxy-workflow) lists current product options so you can plan endpoint count and bandwidth before a production run.
 
 ## FAQ
 

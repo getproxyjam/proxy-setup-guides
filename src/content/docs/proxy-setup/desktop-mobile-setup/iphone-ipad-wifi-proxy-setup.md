@@ -19,7 +19,7 @@ related:
 
 iOS and iPadOS keep proxy configuration inside each Wi-Fi network. There is no switch that applies a proxy to cellular data, and there is no SOCKS5 field in the standard interface. The built-in form is designed for HTTP and HTTPS proxies, with optional authentication and a bypass list. This matters when your proxy provider expects credentials or a specific protocol, so it is worth checking your endpoint details before changing anything.
 
-For a static residential (ISP) endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/), the host, port, and login come from your dashboard. Have them ready, then follow the steps below.
+For a static residential (ISP) endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=iphone-ipad-wifi-proxy-setup), the host, port, and login come from your dashboard. Have them ready, then follow the steps below.
 
 ## Add a manual proxy to a Wi-Fi network
 

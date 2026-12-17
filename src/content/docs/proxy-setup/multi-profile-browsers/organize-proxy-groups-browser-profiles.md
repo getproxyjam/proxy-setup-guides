@@ -83,7 +83,7 @@ Even if the primary group is by client, knowing the endpoint type at a glance pr
 - **Mobile:** cellular network range.
 - **Datacenter:** obvious datacenter range, fine for internal tools.
 
-Keep datacenter and residential profiles visually separate, ideally in different groups. A datacenter endpoint that gets assigned to a client profile expecting a residential location is one of the easiest errors to make when everything looks alike. ProxyJam's [ISP proxy page](https://proxyjam.com/isp-proxies/) describes the static residential option if that is your standard endpoint type.
+Keep datacenter and residential profiles visually separate, ideally in different groups. A datacenter endpoint that gets assigned to a client profile expecting a residential location is one of the easiest errors to make when everything looks alike. ProxyJam's [ISP proxy page](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=organize-proxy-groups-browser-profiles) describes the static residential option if that is your standard endpoint type.
 
 ## Group-level proxy defaults
 
@@ -111,4 +111,4 @@ Do not rename profiles while automation or scripts refer to them by name. Update
 
 Mark retired profiles and endpoints clearly rather than deleting their history immediately. Archived profiles do not clutter the active list if the browser supports archiving. In the sheet, set a status such as active, paused, or retired and note the retire date. If you later reuse an endpoint for a new profile, create a new row instead of overwriting the old one.
 
-For capacity planning as groups grow, review current endpoint options and terms on the [ProxyJam pricing page](https://proxyjam.com/pricing/). Always use profiles for legitimate tasks and in line with the terms of the sites you access.
+For capacity planning as groups grow, review current endpoint options and terms on the [ProxyJam pricing page](https://proxyjam.com/pricing/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=organize-proxy-groups-browser-profiles). Always use profiles for legitimate tasks and in line with the terms of the sites you access.

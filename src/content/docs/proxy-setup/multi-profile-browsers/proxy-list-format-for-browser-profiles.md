@@ -117,7 +117,7 @@ Note the `split(":", 3)` which limits the split to three delimiters so that a pa
 
 Check a sample row in the profile editor. The host field should contain only the hostname or IP, the port should be numeric, and the username and password fields should be populated exactly as issued. Launch one profile and query an IP echo page to confirm the endpoint is reachable and authenticating.
 
-If you are using static residential endpoints from [ProxyJam](https://proxyjam.com/isp-proxies/), the dashboard shows the host, port, and credentials for each endpoint. Copy them into your structured source file once, then generate import files from that source rather than pasting from the dashboard repeatedly. That keeps your input clean and makes it easy to regenerate after adding endpoints from the [pricing page](https://proxyjam.com/pricing/).
+If you are using static residential endpoints from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=proxy-list-format-for-browser-profiles), the dashboard shows the host, port, and credentials for each endpoint. Copy them into your structured source file once, then generate import files from that source rather than pasting from the dashboard repeatedly. That keeps your input clean and makes it easy to regenerate after adding endpoints from the [pricing page](https://proxyjam.com/pricing/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=proxy-list-format-for-browser-profiles).
 
 ## Quick checklist
 

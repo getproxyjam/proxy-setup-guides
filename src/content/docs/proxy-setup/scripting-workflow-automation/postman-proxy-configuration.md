@@ -37,7 +37,7 @@ For a custom proxy, turn on "Use custom proxy configuration" and fill in:
 
 Postman only supports sending HTTP and HTTPS requests through a SOCKS proxy. That covers normal API requests, but it is worth remembering if you are testing other protocols through the same endpoint.
 
-For a static residential endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/), select HTTP if you were given an HTTP proxy host and port, enter the host and port without a scheme, and enable proxy auth with the credentials from the dashboard. A static endpoint is a good fit for API testing where you want stable results across repeated runs and saved examples.
+For a static residential endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=postman-proxy-configuration), select HTTP if you were given an HTTP proxy host and port, enter the host and port without a scheme, and enable proxy auth with the credentials from the dashboard. A static endpoint is a good fit for API testing where you want stable results across repeated runs and saved examples.
 
 ## Choose deliberate bypass entries
 

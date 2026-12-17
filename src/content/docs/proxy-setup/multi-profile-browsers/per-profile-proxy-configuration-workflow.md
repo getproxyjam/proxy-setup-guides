@@ -32,7 +32,7 @@ Start with a clean list of endpoints in a spreadsheet with these columns:
 - Assigned profile (leave blank initially)
 - Status (available, assigned, retired)
 
-Store passwords in a password manager or secure field, not in the spreadsheet. If you use ProxyJam static residential endpoints, the dashboard provides the connection details; copy them once into the inventory and reuse them accurately. See [ProxyJam ISP proxies](https://proxyjam.com/isp-proxies/) for what those endpoints are.
+Store passwords in a password manager or secure field, not in the spreadsheet. If you use ProxyJam static residential endpoints, the dashboard provides the connection details; copy them once into the inventory and reuse them accurately. See [ProxyJam ISP proxies](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=per-profile-proxy-configuration-workflow) for what those endpoints are.
 
 Keeping the inventory separate from the browser means you can reassign endpoints later without hunting through profile settings one by one.
 
@@ -108,6 +108,6 @@ Do not reuse a retired endpoint for a different client without clearing the old 
 
 ## Planning endpoints for the workflow
 
-Decide how many distinct addresses the project needs before creating profiles. Static residential endpoints are a natural fit for each long-lived profile that must keep one address, while short checks can share or rotate. The [ProxyJam pricing page](https://proxyjam.com/pricing/) lists current endpoint options and terms to help size the setup.
+Decide how many distinct addresses the project needs before creating profiles. Static residential endpoints are a natural fit for each long-lived profile that must keep one address, while short checks can share or rotate. The [ProxyJam pricing page](https://proxyjam.com/pricing/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=per-profile-proxy-configuration-workflow) lists current endpoint options and terms to help size the setup.
 
 Use the workflow for lawful multi-profile tasks and respect each site's terms of service. A proxy changes the network path; it does not authorize access that a site prohibits.

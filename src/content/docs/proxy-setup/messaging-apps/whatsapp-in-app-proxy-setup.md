@@ -20,7 +20,7 @@ WhatsApp includes its own proxy setting inside the mobile app. Unlike a device-w
 
 The built-in form asks for a proxy host and port. It is not a Telegram-style SOCKS5 or MTProto proxy selector, and it should not be confused with a full tunnel. This guide covers where to find the setting, what traffic it affects, and how to verify it is working.
 
-A static residential (ISP) endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/) can serve as the HTTP proxy if your dashboard lists the host, port, and any credentials. Read the authentication note below before you start, because the WhatsApp form has limited fields.
+A static residential (ISP) endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=whatsapp-in-app-proxy-setup) can serve as the HTTP proxy if your dashboard lists the host, port, and any credentials. Read the authentication note below before you start, because the WhatsApp form has limited fields.
 
 ## Where to find the proxy setting
 

@@ -34,7 +34,7 @@ Copy the link verbatim from the provider dashboard rather than retyping fields b
 A browser profile configured with an HTTP, HTTPS, or SOCKS5 proxy cannot speak VLESS. The browser only knows the standard proxy schemes. To route a profile through VLESS you have two practical options:
 
 1. **Run a local client that exposes SOCKS5 or HTTP on localhost.** The client holds the VLESS configuration and listens on a local port. Each browser profile then points to `127.0.0.1` and that port. This is the usual pattern because profile-level proxy fields only understand standard protocols.
-2. **Use the browser's built-in proxy support only for profiles that do not need VLESS.** If a profile only needs a stable residential address, a standard HTTP or SOCKS5 endpoint from a provider such as [ProxyJam](https://proxyjam.com/isp-proxies/) avoids the extra local process entirely.
+2. **Use the browser's built-in proxy support only for profiles that do not need VLESS.** If a profile only needs a stable residential address, a standard HTTP or SOCKS5 endpoint from a provider such as [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=vless-proxy-routing-browser-profiles) avoids the extra local process entirely.
 
 Option 1 is powerful but introduces a subtle trap: every profile pointed at the same local port shares one outbound connection and one exit address. If you need separate identities, run separate local clients on different ports, or use a provider that gives each profile its own standard endpoint.
 
@@ -71,7 +71,7 @@ After wiring a profile to a VLESS-backed local port, confirm behavior instead of
 4. Load a site that uses HTTP/3 and observe whether it hangs; if it does, test with QUIC disabled in the client or browser profile.
 5. Restart the local client and reload the page to confirm the profile recovers and reconnects.
 
-For workflows that need long-lived identities, pair each profile with a static endpoint rather than a rotating VLESS server. A stable address keeps sessions valid and avoids re-authentication prompts. Review available endpoint options on the [ProxyJam pricing page](https://proxyjam.com/pricing/) if you are planning how many distinct addresses you need.
+For workflows that need long-lived identities, pair each profile with a static endpoint rather than a rotating VLESS server. A stable address keeps sessions valid and avoids re-authentication prompts. Review available endpoint options on the [ProxyJam pricing page](https://proxyjam.com/pricing/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=vless-proxy-routing-browser-profiles) if you are planning how many distinct addresses you need.
 
 ## Common failure patterns
 

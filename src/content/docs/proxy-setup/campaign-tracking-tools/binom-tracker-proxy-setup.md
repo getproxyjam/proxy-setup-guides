@@ -37,7 +37,7 @@ This feature belongs to Binom v1. If you are on v2 and cannot find the menu, che
 
 ## Add and use a proxy in Binom v1
 
-1. Collect the host, port, username, password, and protocol from your provider. A static residential (ISP) endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/) keeps the exit address stable over the billing period, which suits repeated API calls.
+1. Collect the host, port, username, password, and protocol from your provider. A static residential (ISP) endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=binom-tracker-proxy-setup) keeps the exit address stable over the billing period, which suits repeated API calls.
 2. In Binom v1, open **Traffic Sources**, choose the ad source, open **Accounts**, then **Proxies**.
 3. Create a new proxy entry. Give it a recognizable name that does not embed secrets, then enter the host, port, username, password, and protocol.
 4. Save the entry and use the built-in **Check** function if your build offers it. In demo installs the check may report an inactive state even when the proxy works, so treat a failure as a prompt to verify, not as proof.

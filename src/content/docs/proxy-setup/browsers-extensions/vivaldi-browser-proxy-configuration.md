@@ -37,7 +37,7 @@ On macOS, open System Settings, Network, select the active interface, open Detai
 
 On Linux, the proxy comes from the desktop environment. GNOME and KDE expose their own proxy panels, and independent desktop setups may need environment variables such as `http_proxy` and `https_proxy` when launching Vivaldi. Since those variables are inherited by processes started from a terminal, they affect other programs launched the same way.
 
-Username and password handling varies by platform dialog. Some versions prompt once on the first request, while others require a separate credentials dialog. If the endpoint is a static residential proxy from [ProxyJam](https://proxyjam.com/isp-proxies/), test both the authenticated host and port combination and any IP-allowlist option your plan describes, and watch for repeated 407 prompts.
+Username and password handling varies by platform dialog. Some versions prompt once on the first request, while others require a separate credentials dialog. If the endpoint is a static residential proxy from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=vivaldi-browser-proxy-configuration), test both the authenticated host and port combination and any IP-allowlist option your plan describes, and watch for repeated 407 prompts.
 
 ## Method B: Chromium launch flags
 

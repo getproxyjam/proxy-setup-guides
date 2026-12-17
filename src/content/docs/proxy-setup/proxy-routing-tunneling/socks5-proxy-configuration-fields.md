@@ -19,7 +19,7 @@ related:
 
 A "SOCKS5 configurator" usually means a proxy settings form in an application or operating system, or a small utility that generates a SOCKS5 profile from host, port, and credentials. Both ask for the same handful of values. Confusion starts when an app labels the protocol differently, offers SOCKS4 and SOCKS5 side by side, or adds a remote DNS checkbox that changes how hostnames are resolved.
 
-This guide explains each field and how to test a configuration. Examples use a static residential (ISP) endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/), with host, port, username, and password from the dashboard.
+This guide explains each field and how to test a configuration. Examples use a static residential (ISP) endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=socks5-proxy-configuration-fields), with host, port, username, and password from the dashboard.
 
 ## The SOCKS5 protocol in brief
 
@@ -91,4 +91,4 @@ To check UDP, remember that SOCKS5 UDP requires server support and client suppor
 
 **App ignores the system proxy.** Many games, updates services, and terminal programs ignore OS proxy settings. Configure them individually or use a transparent routing client.
 
-A static SOCKS5 endpoint suits stable sessions and apps that need a consistent exit address. For varying exit addresses, plan endpoints separately instead of rotating credentials on one endpoint. Review [ProxyJam](https://proxyjam.com/pricing/) plans for current options, and use the proxy only as permitted by the target service and applicable law.
+A static SOCKS5 endpoint suits stable sessions and apps that need a consistent exit address. For varying exit addresses, plan endpoints separately instead of rotating credentials on one endpoint. Review [ProxyJam](https://proxyjam.com/pricing/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=socks5-proxy-configuration-fields) plans for current options, and use the proxy only as permitted by the target service and applicable law.

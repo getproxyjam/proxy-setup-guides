@@ -87,7 +87,7 @@ The `-m socket` rule catches established connections that already belong to the 
 
 ## Verify and debug
 
-Start a ping or curl from a LAN client and query an IP echo service such as `https://api.ipify.org`. The result should be the proxy's exit IP, for example a static residential address from [ProxyJam](https://proxyjam.com/isp-proxies/), not your ISP address. Check that the proxy logs show the connection.
+Start a ping or curl from a LAN client and query an IP echo service such as `https://api.ipify.org`. The result should be the proxy's exit IP, for example a static residential address from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=linux-iptables-transparent-proxy), not your ISP address. Check that the proxy logs show the connection.
 
 Useful inspection commands:
 

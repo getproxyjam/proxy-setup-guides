@@ -56,4 +56,4 @@ Write a short note in the profile's log: date and time, old endpoint, detected a
 - Keep proxy extensions out of profiles that already have a profile-level proxy.
 - Do not share one profile between two machines at different locations.
 
-A stable static residential address from [ProxyJam](https://proxyjam.com/isp-proxies/) keeps the network identity consistent across sessions, which makes an unexpected IP change easier to spot and easier to explain to a site or a client.
+A stable static residential address from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=recover-browser-profile-after-ip-change) keeps the network identity consistent across sessions, which makes an unexpected IP change easier to spot and easier to explain to a site or a client.

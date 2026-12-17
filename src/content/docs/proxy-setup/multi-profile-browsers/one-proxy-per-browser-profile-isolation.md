@@ -51,7 +51,7 @@ A simple inventory sheet is enough:
 
 The `endpoint_id` column matters more than it looks. Different host/port pairs can route through the same exit, so tracking the provider's identifier lets you spot reuse even when connection details differ.
 
-For endpoints that keep one address per endpoint, such as static residential proxies from [ProxyJam](https://proxyjam.com/isp-proxies/), the table doubles as a record of expected public IPs. Add a column for the verified exit IP once you test the profile.
+For endpoints that keep one address per endpoint, such as static residential proxies from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=one-proxy-per-browser-profile-isolation), the table doubles as a record of expected public IPs. Add a column for the verified exit IP once you test the profile.
 
 ## Apply the mapping in the browser
 
@@ -86,7 +86,7 @@ Endpoints do not live forever. Billing periods end, addresses change, and provid
 4. Retire the old endpoint record so it cannot be assigned to a new profile by mistake.
 5. If another profile needs a fresh endpoint, pick a new row rather than reusing the old credentials.
 
-When a profile is deleted, mark its endpoint free or retired according to provider rules and your policy. Do not reassign an address tied to a closed account without considering the site's terms and the address's reputation. Check [plans and pricing](https://proxyjam.com/pricing/) when expanding capacity.
+When a profile is deleted, mark its endpoint free or retired according to provider rules and your policy. Do not reassign an address tied to a closed account without considering the site's terms and the address's reputation. Check [plans and pricing](https://proxyjam.com/pricing/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=one-proxy-per-browser-profile-isolation) when expanding capacity.
 
 ## Quick audit
 

@@ -59,4 +59,4 @@ WebRTC can use UDP directly even when pages load through a proxy, which is why a
 - Use SOCKS5 when you need TCP to arbitrary destinations or remote DNS with `socks5h`, and verify UDP support with the provider before relying on media or WebRTC.
 - Check transport and WebRTC behavior on launch, not only the exit IP.
 
-If you need stable addresses for long-lived profiles, static residential [ProxyJam](https://proxyjam.com/isp-proxies/) endpoints work over TCP-based proxy protocols; confirm the protocol you need before configuring the profile.
+If you need stable addresses for long-lived profiles, static residential [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=quic-http3-udp-proxy-profiles) endpoints work over TCP-based proxy protocols; confirm the protocol you need before configuring the profile.

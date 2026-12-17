@@ -52,4 +52,4 @@ Browser profiles are only one consumer. Update Selenium, Playwright, Puppeteer, 
 
 Keep the previous password documented in a sealed secrets entry with an expiry date. If a site starts rejecting the new address or a provider issue blocks some regions, you can restore the old credential quickly. If you replaced a credential instead of rotating both at once, ask the provider whether the old one can be re-enabled before you begin.
 
-Static residential endpoints from [ProxyJam](https://proxyjam.com/isp-proxies/) keep the same address across a credential rotation, so the site sees the same exit IP while the login changes. That keeps session verification noise low.
+Static residential endpoints from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=rotate-proxy-credentials-browser-profiles) keep the same address across a credential rotation, so the site sees the same exit IP while the login changes. That keeps session verification noise low.

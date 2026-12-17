@@ -25,7 +25,7 @@ This guide focuses on keeping a profile session stable once the proxy is configu
 
 Session stability begins with the network address. A profile that uses a rotating gateway can see its exit IP change between connections, between tabs, or after a short idle period. Even if the browser fingerprint is unchanged, an account that moves countries in the middle of a session is no longer presenting a coherent story.
 
-For any profile that should stay logged in or hold a long-lived session, assign a static endpoint. With static residential proxies such as those from [ProxyJam](https://proxyjam.com/isp-proxies/), one endpoint keeps its address through the billing period, which removes address churn as a cause of session resets. Keep the mapping between profile and endpoint written down so a later edit does not accidentally point the profile at a different gateway.
+For any profile that should stay logged in or hold a long-lived session, assign a static endpoint. With static residential proxies such as those from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=keep-browser-profile-session-stable-proxy), one endpoint keeps its address through the billing period, which removes address churn as a cause of session resets. Keep the mapping between profile and endpoint written down so a later edit does not accidentally point the profile at a different gateway.
 
 Verify the address from inside the profile at least once after assignment and again after any maintenance. If you use `curl` on the same machine, remember that the command-line test bypasses any browser-specific settings and only tells you what the endpoint returns.
 
@@ -57,7 +57,7 @@ A simple routine helps:
 
 Static endpoints are stable, but renewal, plan changes, or provider maintenance can affect one. Check the provider dashboard if a profile stable for weeks suddenly shows a different exit IP or fails to connect. Compare the observed IP with the dashboard entry before editing the profile.
 
-If an endpoint is replaced or expired, update the profile once with the new details and verify the exit IP inside the profile. Then update the inventory and leave the profile closed for a short period rather than immediately hammering the site with retries. Review [pricing](https://proxyjam.com/pricing/) if you need to add or replace endpoints for a group of profiles.
+If an endpoint is replaced or expired, update the profile once with the new details and verify the exit IP inside the profile. Then update the inventory and leave the profile closed for a short period rather than immediately hammering the site with retries. Review [pricing](https://proxyjam.com/pricing/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=keep-browser-profile-session-stable-proxy) if you need to add or replace endpoints for a group of profiles.
 
 For SOCKS5 profiles, also watch DNS behavior. A session can feel inconsistent if name resolution starts hitting a different resolver or fails intermittently. Keep the profile's DNS mode fixed to whatever you verified at setup and retest after any network change.
 

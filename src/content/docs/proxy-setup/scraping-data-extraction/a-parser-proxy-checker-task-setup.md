@@ -19,7 +19,7 @@ related:
 
 A-Parser is a desktop scraping platform with prebuilt parsers for search engines, marketplaces, and SEO metrics. Its proxy model is different from tools that take a flat list on the main screen: proxies are loaded and tested by a **proxy checker**, and tasks then reference that checker. Understanding this two-layer design prevents most setup confusion.
 
-This guide walks through creating a proxy checker for endpoints from a provider such as [ProxyJam](https://proxyjam.com/isp-proxies/), checking the live count, and tuning task settings.
+This guide walks through creating a proxy checker for endpoints from a provider such as [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=a-parser-proxy-checker-task-setup), checking the live count, and tuning task settings.
 
 ## How proxy checkers work
 

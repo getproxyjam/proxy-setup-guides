@@ -21,7 +21,7 @@ related:
 
 Windows does not have one proxy setting that every program obeys. The Settings app changes a per-user configuration that WinINet and many desktop applications read. Services and command line tools may use WinHTTP, .NET, curl, or environment variables instead, and each looks in a different place. If you set the proxy in Settings and a terminal command still connects directly, the endpoint is usually fine and the client is reading a different configuration layer.
 
-This guide covers the three main layers for a static residential (ISP) endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/): Windows Settings, WinHTTP, and process environment variables. Keep the proxy host, port, and credentials from your dashboard available.
+This guide covers the three main layers for a static residential (ISP) endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=windows-system-proxy-setup): Windows Settings, WinHTTP, and process environment variables. Keep the proxy host, port, and credentials from your dashboard available.
 
 ## Layer 1: the Settings app (WinINet and user apps)
 

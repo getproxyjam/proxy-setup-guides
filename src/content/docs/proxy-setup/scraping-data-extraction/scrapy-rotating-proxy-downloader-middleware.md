@@ -18,7 +18,7 @@ related:
 
 Scrapy does not rotate proxies out of the box. It supports a single proxy per request through `request.meta["proxy"]` and leaves pool management to you or to a third-party package. A small custom downloader middleware gives you full control over how endpoints are selected, how credentials are attached, and what happens when one fails.
 
-This guide builds a production-friendly middleware for HTTP proxies sourced from a provider such as [ProxyJam](https://proxyjam.com/isp-proxies/), wires it into `settings.py`, and covers verification and tuning.
+This guide builds a production-friendly middleware for HTTP proxies sourced from a provider such as [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=scrapy-rotating-proxy-downloader-middleware), wires it into `settings.py`, and covers verification and tuning.
 
 ## How Scrapy applies proxies
 

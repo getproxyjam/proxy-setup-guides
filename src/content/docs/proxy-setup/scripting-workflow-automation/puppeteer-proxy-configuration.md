@@ -50,7 +50,7 @@ Chrome separates bypass entries with semicolons, not commas. The bypass list acc
 
 For SOCKS5, change the scheme to `socks5://proxy.example.com:1080`. Chromium sends the hostname to the proxy for remote resolution when using a proxy of this type. Keep in mind that Chrome's SOCKS5 implementation does not prompt for or accept username and password from a SOCKS endpoint. Authenticated SOCKS5 needs a different client strategy, so check whether your provider offers authenticated HTTP endpoints or IP allowlisting instead.
 
-A static residential endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/) works here the same way as any HTTP proxy: use the host, port, and credentials from the dashboard in the argument and the authentication call below.
+A static residential endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=puppeteer-proxy-configuration) works here the same way as any HTTP proxy: use the host, port, and credentials from the dashboard in the argument and the authentication call below.
 
 ## Handle proxy authentication
 

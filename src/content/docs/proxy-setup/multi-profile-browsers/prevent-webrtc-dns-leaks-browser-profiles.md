@@ -60,7 +60,7 @@ SOCKS5 relayed UDP requires provider support for `UDP ASSOCIATE`. Where it is un
 
 ## Verify the proxy exit with an independent source
 
-After closing leaks, verify that the public address matches your provider dashboard and stays consistent over several minutes. With static residential endpoints from [ProxyJam](https://proxyjam.com/isp-proxies/), the expected address is fixed, so anything else in a leak test (other than a private candidate address) is a finding. Review [pricing](https://proxyjam.com/pricing/) if your profiles require IPv6 or specific regional exits.
+After closing leaks, verify that the public address matches your provider dashboard and stays consistent over several minutes. With static residential endpoints from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=prevent-webrtc-dns-leaks-browser-profiles), the expected address is fixed, so anything else in a leak test (other than a private candidate address) is a finding. Review [pricing](https://proxyjam.com/pricing/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=prevent-webrtc-dns-leaks-browser-profiles) if your profiles require IPv6 or specific regional exits.
 
 ## Quick audit
 

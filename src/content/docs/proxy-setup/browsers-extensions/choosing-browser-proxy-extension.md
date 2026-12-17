@@ -18,7 +18,7 @@ related:
   - "microsoft-edge-proxy-configuration"
 ---
 
-A browser proxy extension changes your browser's proxy settings, usually with a toolbar menu and named profiles. It is useful when you want one browser to use a specific endpoint while the rest of the computer stays direct, or when different sites and accounts need different routes. The extension does not provide proxy servers itself. It connects the browser to an endpoint you already have, such as a static residential proxy from [ProxyJam](https://proxyjam.com/isp-proxies/).
+A browser proxy extension changes your browser's proxy settings, usually with a toolbar menu and named profiles. It is useful when you want one browser to use a specific endpoint while the rest of the computer stays direct, or when different sites and accounts need different routes. The extension does not provide proxy servers itself. It connects the browser to an endpoint you already have, such as a static residential proxy from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=choosing-browser-proxy-extension).
 
 Because a proxy extension can access browser traffic and often stores proxy credentials, choosing one deserves care. This guide covers the capabilities to compare, permissions to inspect, and setup steps that apply to any extension.
 
@@ -81,4 +81,4 @@ The proxy operator can see connection metadata such as destination hosts and tim
 Use proxy extensions for legitimate tasks such as regional quality testing and account separation, and respect each site's terms of service. A proxy changes the route; it does not change the rules of the service you access.
 
 
-For Chrome, Edge, and Firefox, ProxyJam Connector is a free browser extension for managing proxy connections. See the [ProxyJam Connector page](https://proxyjam.com/browser-extension/).
+For Chrome, Edge, and Firefox, ProxyJam Connector is a free browser extension for managing proxy connections. See the [ProxyJam Connector page](https://proxyjam.com/browser-extension/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=choosing-browser-proxy-extension).

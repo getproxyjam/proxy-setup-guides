@@ -41,7 +41,7 @@ without authentication. The protocol can be `http`, `socks4`, or `socks5`. If yo
 
 The action also has a variant that lets you fill in type, address, port, login, and password in separate fields if you prefer not to build a string. That can be easier for a single fixed proxy, while a formatted string from a provider is easier to pass through a variable.
 
-If you use a static residential endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/), copy the host, port, username, and password into the string. For example:
+If you use a static residential endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=zennoposter-proxy-action-setup), copy the host, port, username, and password into the string. For example:
 
 ```
 http://user:pass@proxy.example.com:8080

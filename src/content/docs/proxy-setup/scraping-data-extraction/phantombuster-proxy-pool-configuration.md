@@ -48,7 +48,7 @@ For a single Phantom, choose **HTTP** instead and paste the address with its por
 
 ### Credential format warning
 
-PhantomBuster's documentation warns that usernames and passwords containing characters such as `@` or `#` can cause a Phantom to malfunction. When you order proxies from [ProxyJam](https://proxyjam.com/isp-proxies/), check the generated credentials in your dashboard before pasting them into PhantomBuster. If a credential contains a reserved character and your provider allows regenerating credentials, generate a value without it.
+PhantomBuster's documentation warns that usernames and passwords containing characters such as `@` or `#` can cause a Phantom to malfunction. When you order proxies from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=phantombuster-proxy-pool-configuration), check the generated credentials in your dashboard before pasting them into PhantomBuster. If a credential contains a reserved character and your provider allows regenerating credentials, generate a value without it.
 
 Phantoms run in the cloud, so IP allowlisting tied to your office address will not work. Use username and password authentication for external endpoints.
 

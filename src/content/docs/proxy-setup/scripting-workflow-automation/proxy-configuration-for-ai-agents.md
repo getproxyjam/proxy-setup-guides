@@ -83,7 +83,7 @@ Use placeholders in documentation and inject real values from your secret store 
 
 Agents that execute generated code need stronger boundaries than a proxy variable. A sandbox should not be able to reach the host network arbitrarily, should not read the proxy credentials directly if it does not need them, and should have resource and time limits. Where the sandbox reuses the host proxy, ensure its tool calls are logged by destination host and status code, not by full request body, so tokens and personal data are not persisted.
 
-A static residential endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/) can be useful for an agent that inspects a public site and needs a stable address across a multi-step session. It does not make the agent anonymous or exempt from rate limits. Keep per-domain concurrency low, honor `robots.txt` and terms of service, and add human approval for actions that change state on external services.
+A static residential endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=proxy-configuration-for-ai-agents) can be useful for an agent that inspects a public site and needs a stable address across a multi-step session. It does not make the agent anonymous or exempt from rate limits. Keep per-domain concurrency low, honor `robots.txt` and terms of service, and add human approval for actions that change state on external services.
 
 ## Verify the route and handle failures
 

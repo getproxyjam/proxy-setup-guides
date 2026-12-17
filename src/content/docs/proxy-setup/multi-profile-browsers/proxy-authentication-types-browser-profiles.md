@@ -93,4 +93,4 @@ Do not remove the old method before the new one is verified. A short overlap win
 - **One profile fails, others work.** Compare that profile's username and password with the dashboard. A typo in one stored field is common after cloning.
 - **All profiles fail after moving networks.** The source IP changed or the local firewall blocks outbound proxy ports. Test with a basic TCP connection to the host and port.
 
-ProxyJam endpoint credentials and configuration are shown in the dashboard; use the values exactly as issued for [static residential endpoints](https://proxyjam.com/isp-proxies/) and confirm which authentication method is enabled before changing profile fields in bulk.
+ProxyJam endpoint credentials and configuration are shown in the dashboard; use the values exactly as issued for [static residential endpoints](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=proxy-authentication-types-browser-profiles) and confirm which authentication method is enabled before changing profile fields in bulk.

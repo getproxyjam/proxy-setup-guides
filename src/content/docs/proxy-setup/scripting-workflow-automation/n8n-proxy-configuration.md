@@ -55,7 +55,7 @@ One subtlety called out in the n8n documentation: `proxy-from-env` gives lowerca
 
 ## Choosing an endpoint
 
-A workflow that calls a partner API on a schedule and depends on a stable source address can use one static residential endpoint, for example a ProxyJam static residential proxy from [ProxyJam](https://proxyjam.com/isp-proxies/). Bandwidth-heavy workflows that pull many public pages may be better served by a pool, but n8n's process-level variables describe one proxy URL at a time. To use different endpoints per workflow, handle the proxy inside an HTTP Request node's own configuration where supported, or call a small Code node or sub-workflow that selects an endpoint per tenant. Keep credentials in n8n's credential store or environment, not in node parameters visible to all editors.
+A workflow that calls a partner API on a schedule and depends on a stable source address can use one static residential endpoint, for example a ProxyJam static residential proxy from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=n8n-proxy-configuration). Bandwidth-heavy workflows that pull many public pages may be better served by a pool, but n8n's process-level variables describe one proxy URL at a time. To use different endpoints per workflow, handle the proxy inside an HTTP Request node's own configuration where supported, or call a small Code node or sub-workflow that selects an endpoint per tenant. Keep credentials in n8n's credential store or environment, not in node parameters visible to all editors.
 
 ## Verifying outbound routing
 

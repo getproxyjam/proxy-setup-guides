@@ -19,7 +19,7 @@ related:
 
 Fiddler Classic is a local interception proxy. It registers itself as the system proxy on Windows so browsers and other WinINet-aware apps send their requests to Fiddler on `127.0.0.1:8888`, where you can inspect, rewrite, and replay them. Often you also want those outbound requests to leave from a different network location, either to test geo-specific behavior, to debug a corporate gateway, or to compare responses from a clean exit. That is the upstream proxy or gateway feature.
 
-This guide uses a static residential (ISP) endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/) as the upstream example. Keep the host, port, protocol, and credentials from your dashboard at hand.
+This guide uses a static residential (ISP) endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=fiddler-classic-upstream-proxy) as the upstream example. Keep the host, port, protocol, and credentials from your dashboard at hand.
 
 ## How chaining works
 

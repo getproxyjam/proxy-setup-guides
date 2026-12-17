@@ -35,7 +35,7 @@ Keep unrelated accounts or tasks in separate profiles when the browser supports 
 
 Open the profile's network or proxy settings. Enter the hostname, port, protocol, and authentication details supplied by the proxy service. An HTTP proxy URL often starts with `http://`; a SOCKS endpoint uses a SOCKS scheme only when the browser or extension supports it. Do not guess the protocol from the port number.
 
-For a static residential endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/), use the hostname, port, and credentials shown in the account dashboard. Store credentials in the browser's credential field or a trusted secret manager. Avoid putting passwords in profile names, exported lists, or screenshots.
+For a static residential endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=assign-proxy-to-browser-profiles), use the hostname, port, and credentials shown in the account dashboard. Store credentials in the browser's credential field or a trusted secret manager. Avoid putting passwords in profile names, exported lists, or screenshots.
 
 If the manager offers a profile-level assignment, give the profile a clear label and save the endpoint there. If it only changes browser-wide settings, use a separate browser installation or profile only when the browser actually keeps those proxy settings separate. Record which configuration controls the route so another extension or system setting does not silently override it.
 

@@ -27,7 +27,7 @@ Across languages, the proxy object accepts the same fields:
 - `username` and `password`: credentials for HTTP and HTTPS proxies.
 - `bypass`: a comma-separated list of hosts that connect directly.
 
-Playwright handles proxy authentication itself when username and password are provided, so there is no separate auth dialog step as there often is in Selenium or Puppeteer. For a static residential endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/), use the host, port, and username and password from the dashboard in these fields.
+Playwright handles proxy authentication itself when username and password are provided, so there is no separate auth dialog step as there often is in Selenium or Puppeteer. For a static residential endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=playwright-browser-proxy-setup), use the host, port, and username and password from the dashboard in these fields.
 
 ## Global proxy at browser launch
 

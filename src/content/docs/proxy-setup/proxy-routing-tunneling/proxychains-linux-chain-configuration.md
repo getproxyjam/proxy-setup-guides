@@ -20,7 +20,7 @@ ProxyChains is a Linux and Unix tool that forces dynamically linked programs to 
 
 The maintained implementation is ProxyChains-NG (`proxychains4`). It supports SOCKS4, SOCKS4a, SOCKS5, and HTTP proxies and handles TCP only. UDP and ICMP are not proxied, DNS behavior depends on the `proxy_dns` option and the program, and statically linked binaries cannot be captured.
 
-This guide covers installation, the configuration file, chain modes, DNS, and verification on a typical Debian or Ubuntu system. Proxy endpoints can be local proxies or a remote SOCKS5/HTTP endpoint such as a static residential (ISP) proxy from [ProxyJam](https://proxyjam.com/isp-proxies/).
+This guide covers installation, the configuration file, chain modes, DNS, and verification on a typical Debian or Ubuntu system. Proxy endpoints can be local proxies or a remote SOCKS5/HTTP endpoint such as a static residential (ISP) proxy from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=proxychains-linux-chain-configuration).
 
 ## Installation and config file location
 
@@ -109,4 +109,4 @@ Useful checks:
 - `file $(which program)` and `getcap $(which program)` help identify static or capability-bearing binaries.
 - For a chain that fails in strict mode, test each proxy in the list individually by temporarily reducing the list to one entry.
 
-ProxyChains is a per-command wrapper, not a system-wide VPN. Each command needs the `proxychains4` prefix, it provides no encryption beyond the proxy protocol, and it does not hide local metadata such as traffic volume. Review [ProxyJam plans](https://proxyjam.com/pricing/) when you need multiple static endpoints for different chains.
+ProxyChains is a per-command wrapper, not a system-wide VPN. Each command needs the `proxychains4` prefix, it provides no encryption beyond the proxy protocol, and it does not hide local metadata such as traffic volume. Review [ProxyJam plans](https://proxyjam.com/pricing/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=proxychains-linux-chain-configuration) when you need multiple static endpoints for different chains.
