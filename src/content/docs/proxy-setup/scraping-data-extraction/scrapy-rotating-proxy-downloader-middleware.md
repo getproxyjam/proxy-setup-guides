@@ -1,5 +1,5 @@
 ---
-title: "Scrapy Rotating Proxies with a Custom Downloader Middleware"
+title: "Scrapy Rotating Proxy Middleware"
 description: "Write a downloader middleware that assigns rotating proxies to Scrapy requests, handles authentication, retries failed tunnels, and avoids retry storms."
 section: "scraping-data-extraction"
 slug: "proxy-setup/scraping-data-extraction/scrapy-rotating-proxy-downloader-middleware"

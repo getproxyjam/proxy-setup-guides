@@ -1,5 +1,5 @@
 ---
-title: "Using json.dumps in Python for Proxy Configs, Payloads, and Safe Logs"
+title: "Python json.dumps for Proxy Configs and Logs"
 description: "Learn json.dumps options, handle non-serializable values, send JSON through a proxy, and redact proxy credentials before logging."
 section: "scripting-workflow-automation"
 slug: "proxy-setup/scripting-workflow-automation/python-json-dumps-proxy-payloads"

@@ -1,89 +1,89 @@
-slug,section,primary_keyword,us_en_volume,kd,intent,metric_status,priority,status
-binom-tracker-proxy-setup,campaign-tracking-tools,binom proxy setup,,,,no_data,D,written
-shadowrocket-proxy-server-setup,proxy-routing-tunneling,shadowrocket proxy,70,20,informational,measured,C,written
-throne-proxy-client-tun-dns,proxy-routing-tunneling,throne proxy,20,,informational,measured,C,written
-socks5-proxy-configuration-fields,proxy-routing-tunneling,socks5 configurator,1900,0,navigational,measured,B,written
-nekoray-proxy-setup-maintenance-status,proxy-routing-tunneling,nekoray,1000,0,informational,measured,B,written
-v2rayn-windows-proxy-routing,proxy-routing-tunneling,v2rayn proxy,10,,navigational,measured,C,written
-openvpn-client-http-socks-proxy,proxy-routing-tunneling,openvpn proxy,40,0,informational,measured,C,written
-microsoft-edge-proxy-configuration,browsers-extensions,microsoft edge proxy settings,140,4,informational,measured,A,written
-win2socks-transparent-proxy-windows,proxy-routing-tunneling,win2socks,40,20,navigational,measured,C,written
-sockscap64-legacy-app-proxy-setup,proxy-routing-tunneling,sockscap64,90,0,transactional,measured,C,written
-proxycap-proxy-rules-setup,proxy-routing-tunneling,proxycap,320,0,informational,measured,A,written
-proxifier-proxy-rules-dns-setup,proxy-routing-tunneling,proxifier proxy,50,5,informational,measured,C,written
-proxychains-linux-chain-configuration,proxy-routing-tunneling,proxychains,480,20,informational,measured,A,written
-embedding-proxy-in-application-code,scripting-workflow-automation,proxy server code,320,46,informational,measured,B,written
-python-etl-pipeline-proxy,scripting-workflow-automation,etl pipeline python,110,16,informational,measured,C,written
-run-python-script-from-terminal,scripting-workflow-automation,how to run python script,4400,14,informational,measured,B,written
-proxy-configuration-for-ai-agents,scripting-workflow-automation,proxy for ai agents,,,,no_data,D,written
-model-context-protocol-server-basics,scripting-workflow-automation,what is an mcp server,12100,35,informational,measured,B,written
-check-python-syntax-before-running,scripting-workflow-automation,python syntax checker,210,3,informational,measured,A,written
-playwright-mcp-claude-code-proxy,scripting-workflow-automation,playwright mcp claude code,480,16,navigational,measured,A,written
-http-402-payment-required-x402-l402,scripting-workflow-automation,http 402 payment required,30,,informational,measured,C,written
-python-json-dumps-proxy-payloads,scripting-workflow-automation,python json dumps,1000,8,informational,measured,B,written
-n8n-proxy-configuration,scripting-workflow-automation,n8n proxy,10,,navigational,measured,C,written
-selenium-proxy-authentication,scripting-workflow-automation,selenium proxy,50,7,informational,measured,C,written
-puppeteer-proxy-configuration,scripting-workflow-automation,puppeteer proxy,70,16,informational,measured,C,written
-playwright-browser-proxy-setup,scripting-workflow-automation,playwright proxy,70,2,informational,measured,C,written
-human-emulator-proxy-setup,scripting-workflow-automation,human emulator,90,0,informational,measured,C,written
-postman-proxy-configuration,scripting-workflow-automation,postman proxy,140,2,informational,measured,A,written
-google-custom-search-api-alternative-serp-scraping,scraping-data-extraction,google custom search api alternative,10,,commercial,measured,C,written
-curl-proxy-configuration,scraping-data-extraction,curl proxy,1600,14,informational,measured,A,written
-claude-assisted-web-scraping-proxy-setup,scraping-data-extraction,claude web scraping,,,,no_data,D,written
-chatgpt-assisted-web-scraping-proxy-setup,scraping-data-extraction,chatgpt web scraping,70,2,informational,measured,C,written
-scrapebox-proxy-manager-setup,scraping-data-extraction,scrapebox proxies,10,2,informational,measured,C,written
-scrapy-rotating-proxy-downloader-middleware,scraping-data-extraction,scrapy rotating proxies,10,0,informational,measured,C,written
-open-source-scraper-proxy-workflow,scraping-data-extraction,open scraper,70,33,transactional,measured,C,written
-magadan-location-proxy-guide,scraping-data-extraction,magadan proxy,,,,no_data,D,written
-phantombuster-proxy-pool-configuration,scraping-data-extraction,phantombuster proxy,10,,navigational,measured,C,written
-screaming-frog-seo-spider-proxy-setup,scraping-data-extraction,screaming frog proxy,20,16,informational,measured,C,written
-python-requests-rotating-proxy-pool,scraping-data-extraction,python requests proxy rotation,10,,informational,measured,C,written
-python-proxy-configuration-socks-http,scraping-data-extraction,python proxy,140,17,informational,measured,C,written
-a-parser-proxy-checker-task-setup,scraping-data-extraction,a-parser,70,0,informational,measured,C,written
-fiddler-classic-upstream-proxy,traffic-inspection-debugging,fiddler proxy,90,17,informational,measured,C,written
-charles-proxy-upstream-setup,traffic-inspection-debugging,charles proxy setup,10,38,informational,measured,B,written
-samsung-galaxy-wifi-proxy-setup,desktop-mobile-setup,samsung proxy settings,20,0,informational,measured,C,written
-iphone-ipad-wifi-proxy-setup,desktop-mobile-setup,ios proxy settings,170,35,informational,measured,B,written
-linux-iptables-transparent-proxy,desktop-mobile-setup,iptables transparent proxy,10,23,informational,measured,C,written
-android-wifi-proxy-setup,desktop-mobile-setup,android proxy settings,210,6,informational,measured,A,written
-windows-system-proxy-setup,desktop-mobile-setup,windows proxy settings,110,8,informational,measured,A,written
-macos-network-proxy-setup,desktop-mobile-setup,mac proxy settings,140,4,informational,measured,A,written
-linux-desktop-proxy-setup,desktop-mobile-setup,linux proxy settings,90,0,informational,measured,C,written
-whatsapp-in-app-proxy-setup,messaging-apps,whatsapp proxy,390,2,navigational,measured,A,written
-viber-built-in-proxy-setup,messaging-apps,viber proxy,10,23,navigational,measured,C,written
-telegram-mtproto-socks5-proxy,messaging-apps,telegram proxy,2900,9,navigational,measured,B,written
-switchyomega-zeroomega-browser-profiles,browsers-extensions,switchyomega proxy,70,6,navigational,measured,C,written
-vivaldi-browser-proxy-configuration,browsers-extensions,vivaldi proxy settings,10,,navigational,measured,C,written
-brave-browser-proxy-configuration,browsers-extensions,brave proxy settings,10,,informational,measured,C,written
-ghost-browser-proxy-manager-setup,browsers-extensions,ghost browser proxy,40,13,informational,measured,C,written
-opera-browser-proxy-configuration,browsers-extensions,opera proxy settings,10,15,informational,measured,C,written
-yandex-browser-proxy-configuration,browsers-extensions,yandex browser proxy settings,,,,no_data,D,written
-firefox-browser-proxy-configuration,browsers-extensions,firefox proxy settings,170,0,informational,measured,A,written
-choosing-browser-proxy-extension,browsers-extensions,proxy extension chrome,140,20,informational,measured,C,written
-safari-macos-system-proxy-setup,browsers-extensions,safari proxy settings,20,0,informational,measured,C,written
-zennoposter-proxy-action-setup,browsers-extensions,zennoposter proxy,10,40,navigational,measured,B,written
-browser-automation-studio-proxy-action,browsers-extensions,browser automation studio proxy,10,,navigational,measured,C,written
-vless-proxy-routing-browser-profiles,multi-profile-browsers,vless udp,10,9,navigational,measured,C,written
-change-proxy-existing-browser-profile,multi-profile-browsers,afina browser proxy,,,,no_data,D,written
-shared-browser-state-profile-isolation,multi-profile-browsers,aurorium browser,10,,navigational,measured,C,written
-choose-proxy-type-browser-profiles,multi-profile-browsers,wade x,140,4,informational,measured,C,written
-per-profile-proxy-configuration-workflow,multi-profile-browsers,adspower proxy,50,34,commercial,measured,C,written
-import-proxy-list-into-browser-profiles,multi-profile-browsers,genlogin proxy,10,0,navigational,measured,C,written
-rotate-proxy-credentials-browser-profiles,multi-profile-browsers,dicloak proxy,90,11,informational,measured,C,written
-browser-profile-bypass-lists-direct-routing,multi-profile-browsers,hidemium proxy,10,0,informational,measured,C,written
-organize-proxy-groups-browser-profiles,multi-profile-browsers,mulogin,320,16,informational,measured,B,written
-udp-streaming-browser-profiles-proxy,multi-profile-browsers,antbrowser,40,0,informational,measured,C,written
-quic-http3-udp-proxy-profiles,multi-profile-browsers,vektor t13,50,1,informational,measured,C,written
-proxy-rotation-rules-browser-profiles,multi-profile-browsers,clonbrowser,90,9,informational,measured,C,written
-add-proxy-to-isolated-browser-profile,multi-profile-browsers,kameleo proxy,10,2,navigational,measured,C,written
-test-proxy-before-launching-browser-profile,multi-profile-browsers,adspower proxy setup,10,,informational,measured,C,written
-bulk-assign-proxies-multiple-browser-profiles,multi-profile-browsers,dolphin anty proxy,30,1,informational,measured,C,written
-proxy-authentication-types-browser-profiles,multi-profile-browsers,undetectable browser,480,40,informational,measured,B,written
-one-proxy-per-browser-profile-isolation,multi-profile-browsers,multilogin proxy,40,6,navigational,measured,C,written
-proxy-list-format-for-browser-profiles,multi-profile-browsers,morelogin proxy,30,4,navigational,measured,C,written
-fix-proxy-connection-errors-browser-profiles,multi-profile-browsers,octo browser proxy,10,9,navigational,measured,C,written
-http-vs-socks5-proxy-browser-profile,multi-profile-browsers,gologin proxy,70,6,navigational,measured,C,written
-recover-browser-profile-after-ip-change,multi-profile-browsers,incogniton proxy,10,9,informational,measured,C,written
-prevent-webrtc-dns-leaks-browser-profiles,multi-profile-browsers,linken sphere proxy,10,,navigational,measured,C,written
-keep-browser-profile-session-stable-proxy,multi-profile-browsers,vision browser,170,16,navigational,measured,C,written
-backup-export-profile-proxy-mappings,multi-profile-browsers,indigo browser,110,13,navigational,measured,C,written
+slug,section,primary_keyword,us_en_volume,kd,intent,metric_date,metric_status,priority,status
+binom-tracker-proxy-setup,campaign-tracking-tools,binom proxy setup,,,,,no_data,D,written
+shadowrocket-proxy-server-setup,proxy-routing-tunneling,shadowrocket proxy,70,20,informational,2026-12-16,measured,C,written
+throne-proxy-client-tun-dns,proxy-routing-tunneling,throne proxy,20,,informational,2026-12-16,measured,C,written
+socks5-proxy-configuration-fields,proxy-routing-tunneling,socks5 configurator,1900,0,navigational,2026-12-16,measured,B,written
+nekoray-proxy-setup-maintenance-status,proxy-routing-tunneling,nekoray,1000,0,informational,2026-12-16,measured,B,written
+v2rayn-windows-proxy-routing,proxy-routing-tunneling,v2rayn proxy,10,,navigational,2026-12-16,measured,C,written
+openvpn-client-http-socks-proxy,proxy-routing-tunneling,openvpn proxy,40,0,informational,2026-12-16,measured,C,written
+microsoft-edge-proxy-configuration,browsers-extensions,microsoft edge proxy settings,140,4,informational,2026-12-16,measured,A,written
+win2socks-transparent-proxy-windows,proxy-routing-tunneling,win2socks,40,20,navigational,2026-12-16,measured,C,written
+sockscap64-legacy-app-proxy-setup,proxy-routing-tunneling,sockscap64,90,0,transactional,2026-12-16,measured,C,written
+proxycap-proxy-rules-setup,proxy-routing-tunneling,proxycap,320,0,informational,2026-12-16,measured,A,written
+proxifier-proxy-rules-dns-setup,proxy-routing-tunneling,proxifier proxy,50,5,informational,2026-12-16,measured,C,written
+proxychains-linux-chain-configuration,proxy-routing-tunneling,proxychains,480,20,informational,2026-12-16,measured,A,written
+embedding-proxy-in-application-code,scripting-workflow-automation,proxy server code,320,46,informational,2026-12-16,measured,B,written
+python-etl-pipeline-proxy,scripting-workflow-automation,etl pipeline python,110,16,informational,2026-12-16,measured,C,written
+run-python-script-from-terminal,scripting-workflow-automation,how to run python script,4400,14,informational,2026-12-16,measured,B,written
+proxy-configuration-for-ai-agents,scripting-workflow-automation,proxy for ai agents,,,,,no_data,D,written
+model-context-protocol-server-basics,scripting-workflow-automation,what is an mcp server,12100,35,informational,2026-12-16,measured,B,written
+check-python-syntax-before-running,scripting-workflow-automation,python syntax checker,210,3,informational,2026-12-16,measured,A,written
+playwright-mcp-claude-code-proxy,scripting-workflow-automation,playwright mcp claude code,480,16,navigational,2026-12-16,measured,A,written
+http-402-payment-required-x402-l402,scripting-workflow-automation,http 402 payment required,30,,informational,2026-12-16,measured,C,written
+python-json-dumps-proxy-payloads,scripting-workflow-automation,python json dumps,1000,8,informational,2026-12-16,measured,B,written
+n8n-proxy-configuration,scripting-workflow-automation,n8n proxy,10,,navigational,2026-12-16,measured,C,written
+selenium-proxy-authentication,scripting-workflow-automation,selenium proxy,50,7,informational,2026-12-16,measured,C,written
+puppeteer-proxy-configuration,scripting-workflow-automation,puppeteer proxy,70,16,informational,2026-12-16,measured,C,written
+playwright-browser-proxy-setup,scripting-workflow-automation,playwright proxy,70,2,informational,2026-12-16,measured,C,written
+human-emulator-proxy-setup,scripting-workflow-automation,human emulator,90,0,informational,2026-12-16,measured,C,written
+postman-proxy-configuration,scripting-workflow-automation,postman proxy,140,2,informational,2026-12-16,measured,A,written
+google-custom-search-api-alternative-serp-scraping,scraping-data-extraction,google custom search api alternative,10,,commercial,2026-12-16,measured,C,written
+curl-proxy-configuration,scraping-data-extraction,curl proxy,1600,14,informational,2026-12-16,measured,A,written
+claude-assisted-web-scraping-proxy-setup,scraping-data-extraction,claude web scraping,,,,,no_data,D,written
+chatgpt-assisted-web-scraping-proxy-setup,scraping-data-extraction,chatgpt web scraping,70,2,informational,2026-12-16,measured,C,written
+scrapebox-proxy-manager-setup,scraping-data-extraction,scrapebox proxies,10,2,informational,2026-12-16,measured,C,written
+scrapy-rotating-proxy-downloader-middleware,scraping-data-extraction,scrapy rotating proxies,10,0,informational,2026-12-16,measured,C,written
+open-source-scraper-proxy-workflow,scraping-data-extraction,open scraper,70,33,transactional,2026-12-16,measured,C,written
+magadan-location-proxy-guide,scraping-data-extraction,magadan proxy,,,,,no_data,D,written
+phantombuster-proxy-pool-configuration,scraping-data-extraction,phantombuster proxy,10,,navigational,2026-12-16,measured,C,written
+screaming-frog-seo-spider-proxy-setup,scraping-data-extraction,screaming frog proxy,20,16,informational,2026-12-16,measured,C,written
+python-requests-rotating-proxy-pool,scraping-data-extraction,python requests proxy rotation,10,,informational,2026-12-16,measured,C,written
+python-proxy-configuration-socks-http,scraping-data-extraction,python proxy,140,17,informational,2026-12-16,measured,C,written
+a-parser-proxy-checker-task-setup,scraping-data-extraction,a-parser,70,0,informational,2026-12-16,measured,C,written
+fiddler-classic-upstream-proxy,traffic-inspection-debugging,fiddler proxy,90,17,informational,2026-12-16,measured,C,written
+charles-proxy-upstream-setup,traffic-inspection-debugging,charles proxy setup,10,38,informational,2026-12-16,measured,B,written
+samsung-galaxy-wifi-proxy-setup,desktop-mobile-setup,samsung proxy settings,20,0,informational,2026-12-16,measured,C,written
+iphone-ipad-wifi-proxy-setup,desktop-mobile-setup,ios proxy settings,170,35,informational,2026-12-16,measured,B,written
+linux-iptables-transparent-proxy,desktop-mobile-setup,iptables transparent proxy,10,23,informational,2026-12-16,measured,C,written
+android-wifi-proxy-setup,desktop-mobile-setup,android proxy settings,210,6,informational,2026-12-16,measured,A,written
+windows-system-proxy-setup,desktop-mobile-setup,windows proxy settings,110,8,informational,2026-12-16,measured,A,written
+macos-network-proxy-setup,desktop-mobile-setup,mac proxy settings,140,4,informational,2026-12-16,measured,A,written
+linux-desktop-proxy-setup,desktop-mobile-setup,linux proxy settings,90,0,informational,2026-12-16,measured,C,written
+whatsapp-in-app-proxy-setup,messaging-apps,whatsapp proxy,390,2,navigational,2026-12-16,measured,A,written
+viber-built-in-proxy-setup,messaging-apps,viber proxy,10,23,navigational,2026-12-16,measured,C,written
+telegram-mtproto-socks5-proxy,messaging-apps,telegram proxy,2900,9,navigational,2026-12-16,measured,B,written
+switchyomega-zeroomega-browser-profiles,browsers-extensions,switchyomega proxy,70,6,navigational,2026-12-16,measured,C,written
+vivaldi-browser-proxy-configuration,browsers-extensions,vivaldi proxy settings,10,,navigational,2026-12-16,measured,C,written
+brave-browser-proxy-configuration,browsers-extensions,brave proxy settings,10,,informational,2026-12-16,measured,C,written
+ghost-browser-proxy-manager-setup,browsers-extensions,ghost browser proxy,40,13,informational,2026-12-16,measured,C,written
+opera-browser-proxy-configuration,browsers-extensions,opera proxy settings,10,15,informational,2026-12-16,measured,C,written
+yandex-browser-proxy-configuration,browsers-extensions,yandex browser proxy settings,,,,,no_data,D,written
+firefox-browser-proxy-configuration,browsers-extensions,firefox proxy settings,170,0,informational,2026-12-16,measured,A,written
+choosing-browser-proxy-extension,browsers-extensions,proxy extension chrome,140,20,informational,2026-12-16,measured,C,written
+safari-macos-system-proxy-setup,browsers-extensions,safari proxy settings,20,0,informational,2026-12-16,measured,C,written
+zennoposter-proxy-action-setup,browsers-extensions,zennoposter proxy,10,40,navigational,2026-12-16,measured,B,written
+browser-automation-studio-proxy-action,browsers-extensions,browser automation studio proxy,10,,navigational,2026-12-16,measured,C,written
+vless-proxy-routing-browser-profiles,multi-profile-browsers,vless udp,10,9,navigational,2026-12-16,measured,C,written
+change-proxy-existing-browser-profile,multi-profile-browsers,afina browser proxy,,,,,no_data,D,written
+shared-browser-state-profile-isolation,multi-profile-browsers,aurorium browser,10,,navigational,2026-12-16,measured,C,written
+choose-proxy-type-browser-profiles,multi-profile-browsers,wade x,140,4,informational,2026-12-16,measured,C,written
+per-profile-proxy-configuration-workflow,multi-profile-browsers,adspower proxy,50,34,commercial,2026-12-16,measured,C,written
+import-proxy-list-into-browser-profiles,multi-profile-browsers,genlogin proxy,10,0,navigational,2026-12-16,measured,C,written
+rotate-proxy-credentials-browser-profiles,multi-profile-browsers,dicloak proxy,90,11,informational,2026-12-16,measured,C,written
+browser-profile-bypass-lists-direct-routing,multi-profile-browsers,hidemium proxy,10,0,informational,2026-12-16,measured,C,written
+organize-proxy-groups-browser-profiles,multi-profile-browsers,mulogin,320,16,informational,2026-12-16,measured,B,written
+udp-streaming-browser-profiles-proxy,multi-profile-browsers,antbrowser,40,0,informational,2026-12-16,measured,C,written
+quic-http3-udp-proxy-profiles,multi-profile-browsers,vektor t13,50,1,informational,2026-12-16,measured,C,written
+proxy-rotation-rules-browser-profiles,multi-profile-browsers,clonbrowser,90,9,informational,2026-12-16,measured,C,written
+add-proxy-to-isolated-browser-profile,multi-profile-browsers,kameleo proxy,10,2,navigational,2026-12-16,measured,C,written
+test-proxy-before-launching-browser-profile,multi-profile-browsers,adspower proxy setup,10,,informational,2026-12-16,measured,C,written
+bulk-assign-proxies-multiple-browser-profiles,multi-profile-browsers,dolphin anty proxy,30,1,informational,2026-12-16,measured,C,written
+proxy-authentication-types-browser-profiles,multi-profile-browsers,undetectable browser,480,40,informational,2026-12-16,measured,B,written
+one-proxy-per-browser-profile-isolation,multi-profile-browsers,multilogin proxy,40,6,navigational,2026-12-16,measured,C,written
+proxy-list-format-for-browser-profiles,multi-profile-browsers,morelogin proxy,30,4,navigational,2026-12-16,measured,C,written
+fix-proxy-connection-errors-browser-profiles,multi-profile-browsers,octo browser proxy,10,9,navigational,2026-12-16,measured,C,written
+http-vs-socks5-proxy-browser-profile,multi-profile-browsers,gologin proxy,70,6,navigational,2026-12-16,measured,C,written
+recover-browser-profile-after-ip-change,multi-profile-browsers,incogniton proxy,10,9,informational,2026-12-16,measured,C,written
+prevent-webrtc-dns-leaks-browser-profiles,multi-profile-browsers,linken sphere proxy,10,,navigational,2026-12-16,measured,C,written
+keep-browser-profile-session-stable-proxy,multi-profile-browsers,vision browser,170,16,navigational,2026-12-16,measured,C,written
+backup-export-profile-proxy-mappings,multi-profile-browsers,indigo browser,110,13,navigational,2026-12-16,measured,C,written

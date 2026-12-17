@@ -1,5 +1,5 @@
 ---
-title: "Selenium Proxy Setup: Authenticated HTTP and SOCKS5 Proxies in Python"
+title: "Selenium Proxy Setup with Authentication"
 description: "Configure a proxy in Selenium WebDriver for Chrome and Firefox, handle proxy authentication, and verify the browser exit address."
 section: "scripting-workflow-automation"
 slug: "proxy-setup/scripting-workflow-automation/selenium-proxy-authentication"

@@ -1,5 +1,5 @@
 ---
-title: "Proxy in Application Code: Configuration Patterns for Backends and Scripts"
+title: "Proxy Server Code: Safe Configuration"
 description: "Learn how to embed proxy settings in Python, Node.js, and shell-backed code safely, with credential handling, timeouts, and verification steps."
 section: "scripting-workflow-automation"
 slug: "proxy-setup/scripting-workflow-automation/embedding-proxy-in-application-code"

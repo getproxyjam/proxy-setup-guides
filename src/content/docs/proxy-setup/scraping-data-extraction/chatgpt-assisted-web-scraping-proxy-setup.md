@@ -1,5 +1,5 @@
 ---
-title: "ChatGPT for Web Scraping Workflows: Practical Setup with Proxied Fetches"
+title: "ChatGPT Web Scraping with Proxy Workflows"
 description: "Use ChatGPT to generate and debug scraping code while a Python collector handles proxy routing, retries, and structured extraction."
 section: "scraping-data-extraction"
 slug: "proxy-setup/scraping-data-extraction/chatgpt-assisted-web-scraping-proxy-setup"

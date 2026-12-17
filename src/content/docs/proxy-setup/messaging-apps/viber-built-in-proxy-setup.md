@@ -1,5 +1,5 @@
 ---
-title: "How to Set Up a Proxy Server in Viber on Phone and Desktop"
+title: "Viber Proxy Setup for Phone and Desktop"
 description: "Configure Viber's built-in proxy setting with SOCKS5 or supported tunnel types on Android, iOS, and desktop, then verify calls and messages."
 section: "messaging-apps"
 slug: "proxy-setup/messaging-apps/viber-built-in-proxy-setup"

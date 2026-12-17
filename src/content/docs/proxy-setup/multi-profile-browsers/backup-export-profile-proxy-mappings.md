@@ -1,5 +1,5 @@
 ---
-title: "Back Up and Export Browser Profiles with Their Proxy Mappings"
+title: "Export Browser Profiles and Proxy Mappings"
 description: "Export browser profiles safely, keep proxy assignments documented, protect credentials, and test restores without exposing endpoint secrets."
 section: "multi-profile-browsers"
 slug: "proxy-setup/multi-profile-browsers/backup-export-profile-proxy-mappings"

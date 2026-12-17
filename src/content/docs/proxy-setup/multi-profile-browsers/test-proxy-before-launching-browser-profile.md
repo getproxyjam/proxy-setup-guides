@@ -1,6 +1,6 @@
 ---
 title: "Test a Proxy Before Launching a Browser Profile"
-description: "Run a preflight check on a browser profile proxy: confirm TCP access, authentication, exit IP, DNS behavior, and leak settings before the profile touches a site."
+description: "Check TCP access, authentication, exit IP, DNS behavior, and leak settings before opening a site in a browser profile."
 section: "multi-profile-browsers"
 slug: "proxy-setup/multi-profile-browsers/test-proxy-before-launching-browser-profile"
 primary_keyword: "test proxy browser profile"

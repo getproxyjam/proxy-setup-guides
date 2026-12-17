@@ -1,5 +1,5 @@
 ---
-title: "Fiddler Classic with an Upstream Proxy: Capture Through a Remote Exit"
+title: "Fiddler Proxy Setup with an Upstream Proxy"
 description: "Chain Fiddler Classic to an upstream HTTP or SOCKS5 proxy, decrypt HTTPS locally, and verify that capture traffic leaves through the remote endpoint."
 section: "traffic-inspection-debugging"
 slug: "proxy-setup/traffic-inspection-debugging/fiddler-classic-upstream-proxy"

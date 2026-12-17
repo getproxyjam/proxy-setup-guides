@@ -1,5 +1,5 @@
 ---
-title: "Choosing the Right Proxy Type for Multi-Profile Browsers"
+title: "Choose a Proxy Type for Browser Profiles"
 description: "Compare static residential, rotating residential, mobile, and datacenter endpoints for isolated browser profiles, and match each type to a real workflow need."
 section: "multi-profile-browsers"
 slug: "proxy-setup/multi-profile-browsers/choose-proxy-type-browser-profiles"

@@ -1,6 +1,6 @@
 ---
-title: "Firefox Proxy Settings: Connection Settings, about:config, and Policies"
-description: "Configure Firefox with an HTTP, HTTPS, or SOCKS5 proxy using Connection Settings, about:config, PAC files, or enterprise policy. Test the route and troubleshoot common issues."
+title: "Firefox Proxy Settings: HTTP, SOCKS5, and PAC"
+description: "Configure Firefox proxy settings with HTTP, HTTPS, SOCKS5, PAC, or enterprise policy. Test the route and troubleshoot connection issues."
 section: "browsers-extensions"
 slug: "proxy-setup/browsers-extensions/firefox-browser-proxy-configuration"
 primary_keyword: "firefox proxy settings"

@@ -1,5 +1,5 @@
 ---
-title: "Charles Proxy Setup with an External Proxy for HTTP and SOCKS5"
+title: "Charles Proxy Setup with an Upstream Proxy"
 description: "Configure Charles Proxy's listener, chain it to an external HTTP or SOCKS5 proxy, enable SSL inspection, and verify the remote exit."
 section: "traffic-inspection-debugging"
 slug: "proxy-setup/traffic-inspection-debugging/charles-proxy-upstream-setup"

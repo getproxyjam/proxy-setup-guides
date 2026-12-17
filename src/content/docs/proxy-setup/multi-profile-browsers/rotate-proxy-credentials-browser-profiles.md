@@ -1,5 +1,5 @@
 ---
-title: "Rotate Proxy Credentials Across Browser Profiles Without Breaking Sessions"
+title: "Rotate Proxy Credentials Across Browser Profiles"
 description: "Plan proxy password changes across many browser profiles: inventory credentials, avoid 407 errors, update in batches, and keep a rollback path."
 section: "multi-profile-browsers"
 slug: "proxy-setup/multi-profile-browsers/rotate-proxy-credentials-browser-profiles"

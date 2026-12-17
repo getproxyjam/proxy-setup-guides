@@ -1,6 +1,6 @@
 ---
 title: "How to Add a Proxy to an Isolated Browser Profile"
-description: "Enter a proxy in a multi-profile browser correctly: choose the protocol, fill host and credentials, save the profile, and confirm the exit IP before opening a site."
+description: "Add a proxy to a browser profile: choose the protocol, enter host and credentials, save, and confirm the exit IP before browsing."
 section: "multi-profile-browsers"
 slug: "proxy-setup/multi-profile-browsers/add-proxy-to-isolated-browser-profile"
 primary_keyword: "add proxy to browser profile"

@@ -1,5 +1,5 @@
 ---
-title: "Screaming Frog SEO Spider Proxy Setup for Crawls and Rendering"
+title: "Screaming Frog Proxy Setup"
 description: "Configure an HTTP proxy in Screaming Frog SEO Spider, verify the exit address, and fix timeouts, authentication errors, and blocked crawls."
 section: "scraping-data-extraction"
 slug: "proxy-setup/scraping-data-extraction/screaming-frog-seo-spider-proxy-setup"

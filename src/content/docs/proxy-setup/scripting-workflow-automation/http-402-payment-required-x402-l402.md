@@ -1,5 +1,5 @@
 ---
-title: "HTTP 402 Payment Required: x402 and L402 in Scripted API Workflows"
+title: "HTTP 402 Payment Required: x402 and L402"
 description: "Understand HTTP 402 responses, how x402 and L402 machine payment protocols use them, and how to debug payment challenges that pass through a proxy."
 section: "scripting-workflow-automation"
 slug: "proxy-setup/scripting-workflow-automation/http-402-payment-required-x402-l402"

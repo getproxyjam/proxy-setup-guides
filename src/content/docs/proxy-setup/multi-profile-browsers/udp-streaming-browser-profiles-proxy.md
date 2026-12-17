@@ -1,5 +1,5 @@
 ---
-title: "UDP, Streaming, and Real-Time Traffic Through Browser Proxies"
+title: "UDP and Streaming Through Browser Proxies"
 description: "See which browser workloads use UDP, how HTTP and SOCKS5 proxies handle it, and how to test streaming, voice, and WebRTC traffic in a profile."
 section: "multi-profile-browsers"
 slug: "proxy-setup/multi-profile-browsers/udp-streaming-browser-profiles-proxy"

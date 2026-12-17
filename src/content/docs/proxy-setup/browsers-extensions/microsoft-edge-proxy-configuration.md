@@ -1,6 +1,6 @@
 ---
-title: "Microsoft Edge Proxy Settings: System, Command Line, and Policies"
-description: "Set up an HTTP, HTTPS, or SOCKS5 proxy in Microsoft Edge through Windows or macOS settings, launch flags, extensions, or enterprise policy. Verify the connection."
+title: "Microsoft Edge Proxy Settings: Setup Guide"
+description: "Set Microsoft Edge proxy settings through Windows, macOS, launch flags, extensions, or enterprise policy. Verify the connection."
 section: "browsers-extensions"
 slug: "proxy-setup/browsers-extensions/microsoft-edge-proxy-configuration"
 primary_keyword: "microsoft edge proxy settings"

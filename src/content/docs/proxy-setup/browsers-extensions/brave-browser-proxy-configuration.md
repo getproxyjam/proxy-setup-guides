@@ -1,5 +1,5 @@
 ---
-title: "Brave Proxy Settings: System Configuration, Launch Flags, and Extensions"
+title: "Brave Proxy Settings: System and Extensions"
 description: "Configure Brave proxy settings on Windows, macOS, or Linux. Compare system settings, Chromium flags, and extensions, then check DNS and the public exit IP."
 section: "browsers-extensions"
 slug: "proxy-setup/browsers-extensions/brave-browser-proxy-configuration"

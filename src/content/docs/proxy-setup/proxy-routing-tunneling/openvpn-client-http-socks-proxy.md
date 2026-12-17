@@ -1,6 +1,6 @@
 ---
-title: "OpenVPN Through a Proxy: http-proxy and socks-proxy Configuration"
-description: "Route an OpenVPN client's transport through an HTTP CONNECT or SOCKS5 proxy using command-line flags, client config files, and credential files, then verify the path."
+title: "OpenVPN Proxy Setup with HTTP or SOCKS5"
+description: "Route OpenVPN traffic through an HTTP CONNECT or SOCKS5 proxy with client flags and credential files. Verify the network path."
 section: "proxy-routing-tunneling"
 slug: "proxy-setup/proxy-routing-tunneling/openvpn-client-http-socks-proxy"
 primary_keyword: "openvpn proxy"

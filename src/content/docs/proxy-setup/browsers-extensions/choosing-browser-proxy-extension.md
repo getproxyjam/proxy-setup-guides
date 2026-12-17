@@ -1,6 +1,6 @@
 ---
-title: "How to Choose and Configure a Browser Proxy Extension"
-description: "Compare browser proxy extensions by permissions, protocol support, profile controls, and credential handling. Then configure a suitable extension in Chrome, Firefox, or Edge."
+title: "Chrome Proxy Extension Setup and Selection"
+description: "Compare Chrome proxy extensions by permissions, protocol support, profile controls, and credential handling. Set one up in Chrome, Firefox, or Edge."
 section: "browsers-extensions"
 slug: "proxy-setup/browsers-extensions/choosing-browser-proxy-extension"
 primary_keyword: "proxy extension chrome"

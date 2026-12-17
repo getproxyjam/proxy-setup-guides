@@ -1,5 +1,5 @@
 ---
-title: "SwitchyOmega and ZeroOmega: Browser Proxy Profiles That Actually Switch"
+title: "SwitchyOmega and ZeroOmega Proxy Setup"
 description: "Set up SwitchyOmega or its ZeroOmega fork with proxy profiles, switch rules, authentication, and backups, and learn where extension-based routing stops."
 section: "browsers-extensions"
 slug: "proxy-setup/browsers-extensions/switchyomega-zeroomega-browser-profiles"

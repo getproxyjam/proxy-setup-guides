@@ -1,5 +1,5 @@
 ---
-title: "What Is an MCP Server? Model Context Protocol Architecture and Setup"
+title: "What Is an MCP Server? Basics and Setup"
 description: "Understand MCP hosts, clients, servers, transports, and tools, plus how to install a server safely and connect it through your network."
 section: "scripting-workflow-automation"
 slug: "proxy-setup/scripting-workflow-automation/model-context-protocol-server-basics"

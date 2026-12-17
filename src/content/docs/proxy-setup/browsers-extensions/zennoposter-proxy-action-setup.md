@@ -1,6 +1,6 @@
 ---
-title: "ZennoPoster Proxy Setup: Set Proxy Action, Formats, and Per-Thread Lists"
-description: "Configure proxies in ZennoPoster and ProjectMaker using the Set proxy action, correct proxy string formats, proxy lists for multiple threads, and verification steps."
+title: "ZennoPoster Proxy Setup: Set Proxy Action"
+description: "Configure ZennoPoster proxies with the Set proxy action, valid string formats, and per-thread lists. Test the route and troubleshoot failures."
 section: "browsers-extensions"
 slug: "proxy-setup/browsers-extensions/zennoposter-proxy-action-setup"
 primary_keyword: "zennoposter proxy"

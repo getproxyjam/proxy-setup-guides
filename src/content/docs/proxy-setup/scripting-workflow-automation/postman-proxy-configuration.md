@@ -1,5 +1,5 @@
 ---
-title: "Postman Proxy Setup: Custom Proxy, Authentication, and Bypass Rules"
+title: "Postman Proxy Setup: Authentication and Bypass"
 description: "Configure a custom HTTP or SOCKS proxy in the Postman desktop app, handle authentication, respect environment variables, and verify the exit IP."
 section: "scripting-workflow-automation"
 slug: "proxy-setup/scripting-workflow-automation/postman-proxy-configuration"

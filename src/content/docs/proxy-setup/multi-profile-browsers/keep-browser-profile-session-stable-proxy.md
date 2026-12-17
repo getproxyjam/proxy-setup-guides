@@ -1,5 +1,5 @@
 ---
-title: "Keep a Browser Profile Session Stable Through Its Proxy"
+title: "Keep Browser Sessions Stable with a Proxy"
 description: "Reduce session resets in multi-profile browsers by keeping the exit IP, locale, and profile state consistent across launches and long-running sessions."
 section: "multi-profile-browsers"
 slug: "proxy-setup/multi-profile-browsers/keep-browser-profile-session-stable-proxy"

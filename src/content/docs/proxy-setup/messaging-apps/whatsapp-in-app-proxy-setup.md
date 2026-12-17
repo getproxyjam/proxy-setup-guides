@@ -1,5 +1,5 @@
 ---
-title: "How to Configure a Proxy in WhatsApp for Android and iOS"
+title: "WhatsApp Proxy Setup for iOS and Android"
 description: "Use WhatsApp's built-in proxy setting to connect through an HTTP proxy, understand what the proxy can see, and troubleshoot stalled connections."
 section: "messaging-apps"
 slug: "proxy-setup/messaging-apps/whatsapp-in-app-proxy-setup"

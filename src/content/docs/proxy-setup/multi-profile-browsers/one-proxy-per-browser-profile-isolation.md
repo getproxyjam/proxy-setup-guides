@@ -1,5 +1,5 @@
 ---
-title: "One Proxy per Browser Profile: Keeping Network Identity Isolated"
+title: "One Proxy per Browser Profile: Setup"
 description: "Plan and enforce a one-to-one mapping between browser profiles and proxy endpoints so accounts do not share an exit address by accident."
 section: "multi-profile-browsers"
 slug: "proxy-setup/multi-profile-browsers/one-proxy-per-browser-profile-isolation"

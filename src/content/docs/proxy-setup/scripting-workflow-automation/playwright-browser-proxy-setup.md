@@ -1,5 +1,5 @@
 ---
-title: "Playwright Proxy Setup: Per Browser and Per Context Configuration"
+title: "Playwright Proxy Setup: Browser and Context"
 description: "Configure HTTP, HTTPS, and SOCKS5 proxies in Playwright for Node.js and Python, isolate sessions per proxy, bypass hosts, and verify the exit address."
 section: "scripting-workflow-automation"
 slug: "proxy-setup/scripting-workflow-automation/playwright-browser-proxy-setup"

@@ -1,5 +1,5 @@
 ---
-title: "Human Emulator Proxy Setup: Per-Copy and Per-Script Configuration"
+title: "Human Emulator Proxy Setup"
 description: "Configure a proxy in Human Emulator through the settings dialog or the browser enable_proxy function, verify the exit IP, and handle authentication."
 section: "scripting-workflow-automation"
 slug: "proxy-setup/scripting-workflow-automation/human-emulator-proxy-setup"

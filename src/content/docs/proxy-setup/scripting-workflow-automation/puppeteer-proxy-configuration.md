@@ -1,5 +1,5 @@
 ---
-title: "Puppeteer Proxy Configuration: Launch Arguments and Authentication"
+title: "Puppeteer Proxy Setup: Launch and Authentication"
 description: "Set an HTTP or SOCKS5 proxy in Puppeteer with Chrome launch flags, authenticate proxy challenges, bypass local hosts, and confirm the exit IP."
 section: "scripting-workflow-automation"
 slug: "proxy-setup/scripting-workflow-automation/puppeteer-proxy-configuration"

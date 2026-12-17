@@ -1,6 +1,6 @@
 ---
 title: "Proxy List Formats for Browser Profile Importers"
-description: "Learn the common proxy string formats, why credentials and delimiters break imports, and how to convert and validate lists before loading them into browser profiles."
+description: "Compare proxy list formats, delimiters, and credential fields. Convert and validate lists before importing them into browser profiles."
 section: "multi-profile-browsers"
 slug: "proxy-setup/multi-profile-browsers/proxy-list-format-for-browser-profiles"
 primary_keyword: "proxy list format browser profile"

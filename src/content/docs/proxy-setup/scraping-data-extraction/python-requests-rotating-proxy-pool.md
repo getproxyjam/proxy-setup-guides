@@ -1,5 +1,5 @@
 ---
-title: "Rotating Proxies in Python requests: Pool Patterns and Failure Handling"
+title: "Python Requests Proxy Rotation"
 description: "Build a reusable rotating proxy pool for Python requests with sessions, retries, cooldowns, and clear logging, and avoid common auth and timeout errors."
 section: "scraping-data-extraction"
 slug: "proxy-setup/scraping-data-extraction/python-requests-rotating-proxy-pool"

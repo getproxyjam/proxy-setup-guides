@@ -1,6 +1,6 @@
 ---
-title: "SocksCap64 Setup for Legacy Windows Apps: How It Works and Its Limits"
-description: "Learn how SocksCap64 launched selected Windows programs through a SOCKS5 proxy, why the project is no longer maintained, and which caveats and alternatives to consider."
+title: "SocksCap64 Proxy Setup"
+description: "Learn how SocksCap64 routed Windows programs through SOCKS5, why it is unmaintained, and what to consider when replacing it."
 section: "proxy-routing-tunneling"
 slug: "proxy-setup/proxy-routing-tunneling/sockscap64-legacy-app-proxy-setup"
 primary_keyword: "sockscap64"

@@ -1,5 +1,5 @@
 ---
-title: "Linux Desktop Proxy Settings and Shell Environment Variables"
+title: "Linux Proxy Settings and Environment Variables"
 description: "Configure proxies for GNOME or KDE, package managers, and shell sessions on Linux, and avoid the common mismatch between GUI and CLI."
 section: "desktop-mobile-setup"
 slug: "proxy-setup/desktop-mobile-setup/linux-desktop-proxy-setup"

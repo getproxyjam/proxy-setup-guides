@@ -1,5 +1,5 @@
 ---
-title: "Opera Proxy Settings: Custom HTTP and SOCKS5 Setup Beyond the Built-in VPN"
+title: "Opera Proxy Settings: HTTP and SOCKS5"
 description: "Learn how to route Opera through your own proxy using system settings, launch flags, or extensions, and how the built-in VPN differs from a standard proxy."
 section: "browsers-extensions"
 slug: "proxy-setup/browsers-extensions/opera-browser-proxy-configuration"

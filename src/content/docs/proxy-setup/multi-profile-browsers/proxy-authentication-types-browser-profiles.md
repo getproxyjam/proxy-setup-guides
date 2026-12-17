@@ -1,6 +1,6 @@
 ---
-title: "Proxy Authentication in Multi-Profile Browsers: Credentials vs IP Allowlists"
-description: "Compare username-password authentication with IP allowlisting for browser profiles, enter credentials safely, and switch methods without breaking existing profiles."
+title: "Browser Profile Proxy Authentication Methods"
+description: "Compare username-password authentication with IP allowlisting for browser profiles. Enter credentials safely and switch methods without breaking profiles."
 section: "multi-profile-browsers"
 slug: "proxy-setup/multi-profile-browsers/proxy-authentication-types-browser-profiles"
 primary_keyword: "proxy authentication browser profile"

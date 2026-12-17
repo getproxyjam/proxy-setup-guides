@@ -1,5 +1,5 @@
 ---
-title: "How to Organize Proxies and Groups in Multi-Profile Browsers"
+title: "Organize Proxies in Browser Profiles"
 description: "Group browser profiles and endpoints by client, region, or purpose, label them consistently, and keep mappings auditable as the profile list grows."
 section: "multi-profile-browsers"
 slug: "proxy-setup/multi-profile-browsers/organize-proxy-groups-browser-profiles"

@@ -1,6 +1,6 @@
 ---
-title: "Browser Automation Studio Proxy Setup: The Proxy Action and Per-Thread Lists"
-description: "Configure the Proxy action in Browser Automation Studio, route HTTP or SOCKS5 traffic, and load proxy lists for multithreaded tasks. Verify the route and avoid common setup errors."
+title: "Browser Automation Studio Proxy Setup"
+description: "Configure the Proxy action in Browser Automation Studio, route HTTP or SOCKS5 traffic, and load lists for multithreaded tasks."
 section: "browsers-extensions"
 slug: "proxy-setup/browsers-extensions/browser-automation-studio-proxy-action"
 primary_keyword: "browser automation studio proxy"

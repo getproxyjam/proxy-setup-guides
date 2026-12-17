@@ -1,5 +1,5 @@
 ---
-title: "Scrapebox Proxy Manager: Load, Test, and Use Proxies Correctly"
+title: "Scrapebox Proxy Setup: Load and Test Proxies"
 description: "Prepare proxy lines in the format Scrapebox accepts, test them in Proxy Manager, configure SOCKS flags, and tune threads for stable harvesting."
 section: "scraping-data-extraction"
 slug: "proxy-setup/scraping-data-extraction/scrapebox-proxy-manager-setup"

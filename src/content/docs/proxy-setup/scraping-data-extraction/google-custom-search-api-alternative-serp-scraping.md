@@ -1,5 +1,5 @@
 ---
-title: "Replacing the Google Custom Search JSON API with a Proxied SERP Pipeline"
+title: "Google Custom Search API Alternative: Migration"
 description: "Plan a migration away from the Google Custom Search JSON API before its January 2027 shutdown, including architecture options and proxy-backed SERP collection."
 section: "scraping-data-extraction"
 slug: "proxy-setup/scraping-data-extraction/google-custom-search-api-alternative-serp-scraping"

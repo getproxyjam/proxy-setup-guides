@@ -1,5 +1,5 @@
 ---
-title: "PhantomBuster Proxy Pools: Per-Phantom Setup and Troubleshooting"
+title: "PhantomBuster Proxy Setup and Proxy Pools"
 description: "Assign internal, pooled, or single HTTP proxies to PhantomBuster Phantoms, match proxy location to the account, and fix common connection failures."
 section: "scraping-data-extraction"
 slug: "proxy-setup/scraping-data-extraction/phantombuster-proxy-pool-configuration"

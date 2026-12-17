@@ -1,5 +1,5 @@
 ---
-title: "Configuring Proxies for Python: Environment Variables, Requests, httpx, and SOCKS"
+title: "Python Proxy Setup: Requests, HTTPX, and SOCKS"
 description: "Route Python HTTP clients through HTTP(S) and SOCKS5 proxies using environment variables, requests, httpx, aiohttp, and urllib, then verify the exit address."
 section: "scraping-data-extraction"
 slug: "proxy-setup/scraping-data-extraction/python-proxy-configuration-socks-http"

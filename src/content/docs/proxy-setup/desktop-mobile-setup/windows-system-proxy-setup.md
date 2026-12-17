@@ -1,5 +1,5 @@
 ---
-title: "Windows Proxy Settings for Apps, WinHTTP, and Terminals"
+title: "Windows Proxy Settings: Apps and WinHTTP"
 description: "Configure the Windows system proxy, WinHTTP, and environment variables, then verify which apps actually use the endpoint."
 section: "desktop-mobile-setup"
 slug: "proxy-setup/desktop-mobile-setup/windows-system-proxy-setup"

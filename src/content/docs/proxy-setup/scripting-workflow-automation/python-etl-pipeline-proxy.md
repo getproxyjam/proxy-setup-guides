@@ -1,5 +1,5 @@
 ---
-title: "ETL Pipelines in Python: Where Proxies Fit in Extract, Transform, and Load"
+title: "Python ETL Pipeline: Proxy Setup and Retries"
 description: "Design a reliable Python ETL pipeline, decide which stages need a proxy, and add retries, logging, idempotency, and exit IP checks."
 section: "scripting-workflow-automation"
 slug: "proxy-setup/scripting-workflow-automation/python-etl-pipeline-proxy"

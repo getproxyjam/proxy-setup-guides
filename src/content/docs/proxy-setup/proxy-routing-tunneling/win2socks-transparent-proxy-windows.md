@@ -1,5 +1,5 @@
 ---
-title: "Win2Socks Setup on Windows: Transparent Proxy Rules, Protocol Support, and DNS"
+title: "Win2Socks Proxy Setup for Windows Apps"
 description: "Add a SOCKS5 or HTTPS proxy in Win2Socks, redirect Windows apps that ignore proxy settings by process, domain, or port, and verify routing with encrypted DNS."
 section: "proxy-routing-tunneling"
 slug: "proxy-setup/proxy-routing-tunneling/win2socks-transparent-proxy-windows"

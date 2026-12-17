@@ -1,5 +1,5 @@
 ---
-title: "Configuring Proxies for an Open-Source Scraper Workflow"
+title: "Proxy Setup for Open-Source Scrapers"
 description: "Wire proxy endpoints into an open-source Python and Playwright scraper, validate the exit address, and run the collector reliably in Docker."
 section: "scraping-data-extraction"
 slug: "proxy-setup/scraping-data-extraction/open-source-scraper-proxy-workflow"

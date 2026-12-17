@@ -1,5 +1,5 @@
 ---
-title: "ProxyCap Setup: Proxy Servers, Routing Rules, Chains, and Verification"
+title: "ProxyCap Setup: Routing Rules and Chains"
 description: "Configure ProxyCap servers and rules for selected apps or destinations. Set up HTTP or SOCKS5 routing, understand chaining, and review the move to NetDetour."
 section: "proxy-routing-tunneling"
 slug: "proxy-setup/proxy-routing-tunneling/proxycap-proxy-rules-setup"

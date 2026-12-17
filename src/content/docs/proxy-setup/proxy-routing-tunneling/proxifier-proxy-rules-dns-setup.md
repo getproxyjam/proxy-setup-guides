@@ -1,6 +1,6 @@
 ---
-title: "Proxifier Setup: Proxy Servers, Proxification Rules, and DNS Through Proxy"
-description: "Add a SOCKS5 or HTTPS proxy in Proxifier, build rules for selected applications and destinations, enable proxy-side DNS resolution, and read the log to verify routing."
+title: "Proxifier Proxy Setup: Rules and DNS"
+description: "Set up a SOCKS5 or HTTPS proxy in Proxifier, add application rules, configure proxy DNS, and verify routing in the log."
 section: "proxy-routing-tunneling"
 slug: "proxy-setup/proxy-routing-tunneling/proxifier-proxy-rules-dns-setup"
 primary_keyword: "proxifier proxy"

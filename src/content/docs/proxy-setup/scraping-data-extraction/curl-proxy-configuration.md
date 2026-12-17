@@ -1,5 +1,5 @@
 ---
-title: "cURL with a Proxy: Flags, DNS Routing, and Troubleshooting"
+title: "cURL Proxy Setup: Options and DNS Routing"
 description: "Configure cURL to use HTTP, HTTPS, or SOCKS5 proxies, pass credentials safely, bypass the proxy for selected hosts, and diagnose common failures."
 section: "scraping-data-extraction"
 slug: "proxy-setup/scraping-data-extraction/curl-proxy-configuration"

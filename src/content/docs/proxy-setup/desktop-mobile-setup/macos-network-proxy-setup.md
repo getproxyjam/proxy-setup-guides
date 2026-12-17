@@ -1,5 +1,5 @@
 ---
-title: "Set Up a Proxy on macOS in System Settings or Terminal"
+title: "Mac Proxy Settings: System and Terminal"
 description: "Configure HTTP, HTTPS, and SOCKS5 proxies on macOS, script network service changes with networksetup, and verify with scutil."
 section: "desktop-mobile-setup"
 slug: "proxy-setup/desktop-mobile-setup/macos-network-proxy-setup"

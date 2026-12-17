@@ -1,5 +1,5 @@
 ---
-title: "NekoRay Proxy Setup and Current Maintenance Status (Now Throne)"
+title: "NekoRay Proxy Setup and Throne Migration"
 description: "Set up a proxy profile in archived NekoRay or move to its active continuation, Throne. Review maintenance status, current builds, and practical migration notes."
 section: "proxy-routing-tunneling"
 slug: "proxy-setup/proxy-routing-tunneling/nekoray-proxy-setup-maintenance-status"

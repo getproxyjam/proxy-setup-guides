@@ -1,5 +1,5 @@
 ---
-title: "Check Python Syntax Before Running: py_compile, ast, and Linters"
+title: "Python Syntax Checker: py_compile"
 description: "Catch syntax errors early with Python's built-in compiler tools, AST parsing, and linters, and understand what each check can and cannot detect."
 section: "scripting-workflow-automation"
 slug: "proxy-setup/scripting-workflow-automation/check-python-syntax-before-running"

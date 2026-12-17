@@ -1,5 +1,5 @@
 ---
-title: "v2rayN Proxy Setup on Windows: Importing Servers, System Proxy, and Routing"
+title: "v2rayN Proxy Setup on Windows"
 description: "Add a proxy server to v2rayN on Windows, select an active outbound, enable the system proxy or TUN listener, and test which route an application actually takes."
 section: "proxy-routing-tunneling"
 slug: "proxy-setup/proxy-routing-tunneling/v2rayn-windows-proxy-routing"

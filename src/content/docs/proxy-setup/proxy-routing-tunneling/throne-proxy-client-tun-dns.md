@@ -1,5 +1,5 @@
 ---
-title: "Throne Proxy Client: Server Setup, TUN Mode Routing, and DNS Leak Checks"
+title: "Throne Proxy Setup: TUN Mode and DNS"
 description: "Configure an outbound in Throne, decide between system proxy and TUN mode, and check that DNS queries follow the tunnel instead of leaking to the local network."
 section: "proxy-routing-tunneling"
 slug: "proxy-setup/proxy-routing-tunneling/throne-proxy-client-tun-dns"

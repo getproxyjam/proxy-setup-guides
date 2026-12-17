@@ -1,6 +1,6 @@
 ---
-title: "How to Import a Proxy List into Multi-Profile Browser Profiles"
-description: "Prepare a clean proxy list, map it to browser profiles in bulk, validate the imported settings, and avoid the column and authentication errors that break imports."
+title: "Import Proxy Lists into Browser Profiles"
+description: "Prepare a proxy list, map it to browser profiles, and validate imported settings. Avoid common column and authentication errors."
 section: "multi-profile-browsers"
 slug: "proxy-setup/multi-profile-browsers/import-proxy-list-into-browser-profiles"
 primary_keyword: "import proxy list browser profiles"

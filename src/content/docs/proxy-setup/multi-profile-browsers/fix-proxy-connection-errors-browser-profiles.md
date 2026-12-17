@@ -1,5 +1,5 @@
 ---
-title: "Fix Proxy Connection Errors in Multi-Profile Browsers"
+title: "Fix Proxy Errors in Browser Profiles"
 description: "Diagnose failed proxy checks, authentication errors, timeouts, and DNS failures in browser profiles with a step-by-step isolation method."
 section: "multi-profile-browsers"
 slug: "proxy-setup/multi-profile-browsers/fix-proxy-connection-errors-browser-profiles"

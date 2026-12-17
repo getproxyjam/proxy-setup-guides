@@ -1,5 +1,5 @@
 ---
-title: "How to Run a Python Script in the Terminal on Linux, macOS, and Windows"
+title: "How to Run a Python Script in a Terminal"
 description: "Run Python scripts from the command line on any major operating system, manage virtual environments, pass arguments, and fix common startup errors."
 section: "scripting-workflow-automation"
 slug: "proxy-setup/scripting-workflow-automation/run-python-script-from-terminal"

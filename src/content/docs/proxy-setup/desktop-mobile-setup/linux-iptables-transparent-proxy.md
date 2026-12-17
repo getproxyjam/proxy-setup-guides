@@ -1,5 +1,5 @@
 ---
-title: "Transparent Proxy with iptables: Redirecting Traffic on Linux"
+title: "Iptables Transparent Proxy Setup"
 description: "Route Linux clients through a local proxy without per-app settings using iptables NAT redirects or TPROXY, with verification and rollback."
 section: "desktop-mobile-setup"
 slug: "proxy-setup/desktop-mobile-setup/linux-iptables-transparent-proxy"

@@ -1,5 +1,5 @@
 ---
-title: "Playwright MCP with Claude Code: Configure Browser Proxy Access"
+title: "Playwright MCP and Claude Code Proxy Setup"
 description: "Add the Playwright MCP server to Claude Code and send its browser traffic through an HTTP or SOCKS5 proxy using launch flags and environment variables."
 section: "scripting-workflow-automation"
 slug: "proxy-setup/scripting-workflow-automation/playwright-mcp-claude-code-proxy"

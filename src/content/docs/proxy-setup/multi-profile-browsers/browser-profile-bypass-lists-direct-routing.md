@@ -1,5 +1,5 @@
 ---
-title: "Bypass Lists, Localhost, and Direct Routing in Browser Profiles"
+title: "Browser Profile Proxy Bypass Lists"
 description: "Control which hosts skip a browser profile proxy: localhost, internal services, PAC rules, extension exceptions, and split-routing mistakes."
 section: "multi-profile-browsers"
 slug: "proxy-setup/multi-profile-browsers/browser-profile-bypass-lists-direct-routing"

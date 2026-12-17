@@ -1,5 +1,5 @@
 ---
-title: "Recover a Browser Profile After Its Exit IP Changes"
+title: "Recover a Browser Profile After an IP Change"
 description: "Detect an unexpected proxy IP change mid-session, reduce account damage, re-verify the profile, and decide whether to restore or retire the endpoint."
 section: "multi-profile-browsers"
 slug: "proxy-setup/multi-profile-browsers/recover-browser-profile-after-ip-change"

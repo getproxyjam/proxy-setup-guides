@@ -1,5 +1,5 @@
 ---
-title: "Per-Profile Proxy Configuration Workflow for Multi-Profile Browsers"
+title: "Set Up a Proxy for Each Browser Profile"
 description: "Follow a repeatable workflow to assign, save, and document proxy settings for each browser profile so new profiles are consistent and easy to audit."
 section: "multi-profile-browsers"
 slug: "proxy-setup/multi-profile-browsers/per-profile-proxy-configuration-workflow"

@@ -1,6 +1,6 @@
 ---
-title: "ProxyChains on Linux: Configuration, Chain Modes, and DNS Behavior"
-description: "Configure ProxyChains-NG in Linux, choose dynamic, strict, or random chain mode, control DNS resolution, and know which binaries cannot be routed with LD_PRELOAD."
+title: "ProxyChains Setup on Linux: Modes and DNS"
+description: "Configure ProxyChains-NG on Linux, choose a chain mode, control DNS, and check which programs cannot use LD_PRELOAD."
 section: "proxy-routing-tunneling"
 slug: "proxy-setup/proxy-routing-tunneling/proxychains-linux-chain-configuration"
 primary_keyword: "proxychains"

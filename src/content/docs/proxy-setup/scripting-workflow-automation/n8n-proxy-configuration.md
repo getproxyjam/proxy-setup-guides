@@ -1,5 +1,5 @@
 ---
-title: "n8n Proxy Configuration: Outbound Node Traffic and Reverse Proxy Setup"
+title: "n8n Proxy Setup"
 description: "Route n8n workflow HTTP requests through a proxy with environment variables, bypass internal hosts, and configure n8n behind a reverse proxy."
 section: "scripting-workflow-automation"
 slug: "proxy-setup/scripting-workflow-automation/n8n-proxy-configuration"

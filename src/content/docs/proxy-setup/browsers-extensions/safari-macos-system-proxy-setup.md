@@ -1,6 +1,6 @@
 ---
-title: "Safari Proxy Settings on macOS and iOS: System Configuration and Verification"
-description: "Route Safari traffic through an HTTP, HTTPS, or SOCKS5 proxy using macOS network settings or an iOS Wi-Fi configuration. Learn about PAC files, checks, and troubleshooting."
+title: "Safari Proxy Settings for Mac and iPhone"
+description: "Configure Safari proxy settings through macOS network settings or iPhone Wi-Fi. Learn where PAC files apply and how to verify the route."
 section: "browsers-extensions"
 slug: "proxy-setup/browsers-extensions/safari-macos-system-proxy-setup"
 primary_keyword: "safari proxy settings"

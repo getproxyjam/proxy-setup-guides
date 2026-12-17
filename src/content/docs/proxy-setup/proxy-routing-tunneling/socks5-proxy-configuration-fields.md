@@ -1,5 +1,5 @@
 ---
-title: "SOCKS5 Proxy Configuration: Fields, DNS Modes, and App Setup"
+title: "SOCKS5 Configurator: Setup and DNS"
 description: "Learn the SOCKS5 fields used by proxy clients, choose local or remote DNS, and configure authentication. Test an endpoint from desktop apps or the command line."
 section: "proxy-routing-tunneling"
 slug: "proxy-setup/proxy-routing-tunneling/socks5-proxy-configuration-fields"

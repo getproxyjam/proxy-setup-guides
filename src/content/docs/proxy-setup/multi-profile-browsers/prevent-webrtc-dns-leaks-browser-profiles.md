@@ -1,5 +1,5 @@
 ---
-title: "Prevent WebRTC, DNS, and IPv6 Leaks in Browser Profiles"
+title: "Prevent WebRTC and DNS Leaks in Browser Profiles"
 description: "Find and close network leaks in multi-profile browsers by testing WebRTC candidates, DNS resolvers, and IPv6 paths against the configured proxy exit."
 section: "multi-profile-browsers"
 slug: "proxy-setup/multi-profile-browsers/prevent-webrtc-dns-leaks-browser-profiles"

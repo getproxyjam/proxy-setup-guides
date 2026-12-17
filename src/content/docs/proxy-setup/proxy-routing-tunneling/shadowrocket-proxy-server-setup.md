@@ -1,6 +1,6 @@
 ---
-title: "Shadowrocket Proxy Setup on iOS: Servers, Routing Rules, and Leak Checks"
-description: "Add an HTTP or SOCKS5 proxy server in Shadowrocket on iPhone or iPad, choose a routing mode, and verify that DNS and traffic leave through the intended endpoint."
+title: "Shadowrocket Proxy Setup on iOS"
+description: "Add an HTTP or SOCKS5 proxy in Shadowrocket on iPhone or iPad. Choose a routing mode and verify DNS and traffic routing."
 section: "proxy-routing-tunneling"
 slug: "proxy-setup/proxy-routing-tunneling/shadowrocket-proxy-server-setup"
 primary_keyword: "shadowrocket proxy"

@@ -1,5 +1,5 @@
 ---
-title: "Vivaldi Proxy Settings: How to Route Traffic Through an HTTP or SOCKS5 Proxy"
+title: "Vivaldi Proxy Settings: Setup and Routing"
 description: "Configure Vivaldi to use a proxy through system network settings, launch flags, or an extension, with practical verification and troubleshooting steps."
 section: "browsers-extensions"
 slug: "proxy-setup/browsers-extensions/vivaldi-browser-proxy-configuration"

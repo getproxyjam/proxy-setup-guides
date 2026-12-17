@@ -1,5 +1,5 @@
 ---
-title: "A-Parser Proxy Setup: Checkers, Sources, and Per-Task Assignment"
+title: "A-Parser Proxy Setup: Checkers and Tasks"
 description: "Add proxies to A-Parser through a proxy checker, test them, assign the checker to tasks, and troubleshoot auth, DNS, and dead-proxy handling."
 section: "scraping-data-extraction"
 slug: "proxy-setup/scraping-data-extraction/a-parser-proxy-checker-task-setup"
