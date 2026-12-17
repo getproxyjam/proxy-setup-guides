@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Validate guide metadata, internal references, and repository boundaries."""
 import pathlib
+import posixpath
 import re
 import sys
 
@@ -14,6 +15,11 @@ SECTIONS = {
 }
 articles = sorted(p for p in DOCS.glob("*/*.md") if p.name != "index.md")
 slugs = {p.stem for p in articles}
+routes = {
+    re.search(r'^slug:\s*["\']?([^"\'\n]+)', p.read_text(encoding="utf-8"), re.M).group(1): p
+    for p in articles
+    if re.search(r'^slug:\s*["\']?([^"\'\n]+)', p.read_text(encoding="utf-8"), re.M)
+}
 errors = []
 if len(slugs) != len(articles):
     errors.append("duplicate guide filename slug")
@@ -53,7 +59,9 @@ for path in articles:
             continue
         if target.startswith("/"):
             errors.append(f"absolute internal link {target}: {rel}")
-        elif not (path.parent / target).resolve().exists():
+        elif not (path.parent / target).resolve().exists() and posixpath.normpath(
+            re.search(r'^slug:\s*["\']?([^"\'\n]+)', frontmatter, re.M).group(1) + "/" + target
+        ).rstrip("/") not in routes:
             errors.append(f"broken relative link {target}: {rel}")
 
 for path in ROOT.rglob("*"):

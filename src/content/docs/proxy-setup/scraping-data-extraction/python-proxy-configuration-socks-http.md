@@ -153,7 +153,7 @@ If both addresses are identical, the request did not use the proxy. Common cause
 - Set timeouts on every request. Residential proxies add latency, but an unbounded request can hang a worker forever.
 - Do not disable TLS verification to make a proxy work. A certificate error after a successful tunnel points to the target or system trust store, not the proxy.
 - Log the proxy host (never the password) and the HTTP status for failed requests so you can separate proxy errors from target errors.
-- For a single stable address per task, use a static residential endpoint. For high-volume crawling, rotate endpoints with the patterns covered in the [Python requests rotation guide](python-requests-rotating-proxy-pool.md).
+- For a single stable address per task, use a static residential endpoint. For high-volume crawling, rotate endpoints with the patterns covered in the [Python requests rotation guide](../python-requests-rotating-proxy-pool/).
 
 ## FAQ
 
