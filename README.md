@@ -10,7 +10,7 @@ The documentation site uses Astro and [Starlight](https://starlight.astro.build/
 
 ## Guide collection
 
-There are 88 guides across nine task-based sections. Start with a section index or open its source directory:
+There are 100 guides across nine task-based sections. Start with a section index or open its source directory:
 
 | Section | Guides | Browse |
 | --- | --- | --- |
@@ -57,7 +57,7 @@ npm run preview
 src/
   assets/                 ProxyJam logo used in the site header
   components/             Starlight content components, including guide references
-  content/docs/           Home page, section indexes, and the 88 guides
+  content/docs/           Home page, section indexes, and the 100 guides
   styles/                 ProxyJam visual styling for Starlight
 public/                   Static assets such as the favicon
 schemas/                  Guide frontmatter schema

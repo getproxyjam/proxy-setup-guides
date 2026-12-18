@@ -24,8 +24,8 @@ errors = []
 if len(slugs) != len(articles):
     errors.append("duplicate guide filename slug")
 
-if len(articles) != 88:
-    errors.append(f"expected 88 guides, found {len(articles)}")
+if len(articles) != 100:
+    errors.append(f"expected 100 guides, found {len(articles)}")
 
 for path in articles:
     text = path.read_text(encoding="utf-8")

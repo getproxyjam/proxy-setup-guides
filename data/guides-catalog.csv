@@ -87,3 +87,15 @@ recover-browser-profile-after-ip-change,multi-profile-browsers,incogniton proxy,
 prevent-webrtc-dns-leaks-browser-profiles,multi-profile-browsers,linken sphere proxy,10,,navigational,2026-12-16,measured,C,written
 keep-browser-profile-session-stable-proxy,multi-profile-browsers,vision browser,170,16,navigational,2026-12-16,measured,C,written
 backup-export-profile-proxy-mappings,multi-profile-browsers,indigo browser,110,13,navigational,2026-12-16,measured,C,written
+tor-browser-upstream-proxy-setup,browsers-extensions,tor browser proxy,390,10,informational,2026-12-18,measured,B,written
+google-chrome-proxy-configuration,browsers-extensions,chrome proxy settings,720,23,informational,2026-12-18,measured,B,written
+foxyproxy-browser-extension-setup,browsers-extensions,foxyproxy chrome,1300,27,informational,2026-12-18,measured,A,written
+mitmproxy-upstream-proxy-setup,traffic-inspection-debugging,mitmproxy,3600,18,informational,2026-12-18,measured,A,written
+discord-proxy-configuration,messaging-apps,discord proxy,480,0,informational,2026-12-18,measured,B,written
+axios-nodejs-proxy-configuration,scraping-data-extraction,axios proxy,40,1,informational,2026-12-18,measured,C,written
+wget-proxy-configuration,scraping-data-extraction,wget proxy,170,4,informational,2026-12-18,measured,C,written
+potatso-ios-proxy-client-setup,proxy-routing-tunneling,potatso,480,0,informational,2026-12-18,measured,B,written
+super-proxy-android-app-setup,proxy-routing-tunneling,super proxy,880,14,informational,2026-12-18,measured,B,written
+socksdroid-android-socks5-setup,proxy-routing-tunneling,socksdroid,3600,0,transactional,2026-12-18,measured,A,written
+git-http-ssh-proxy-configuration,scripting-workflow-automation,git proxy,1300,25,informational,2026-12-18,measured,A,written
+docker-daemon-container-proxy-setup,desktop-mobile-setup,docker proxy,390,19,informational,2026-12-18,measured,B,written
