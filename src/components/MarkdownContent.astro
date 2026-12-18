@@ -8,8 +8,36 @@ const related = (data.related ?? [])
   .map((slug) => guides.find((item) => item.id === `proxy-setup/${slug}` || item.id.endsWith(`/${slug}`)))
   .filter((item) => item !== undefined);
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const entry = Astro.locals.starlightRoute.entry;
+const isGuide = Boolean(data.section);
+const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
+const rawUrl = entry.filePath
+  ? `https://raw.githubusercontent.com/getproxyjam/proxy-setup-guides/main/${entry.filePath}`
+  : '';
+const agentPrompt = [
+  `Configure the proxy setup described in this guide: "${data.title}".`,
+  '',
+  `Guide (rendered): ${pageUrl}`,
+  rawUrl ? `Guide (raw Markdown, easier to parse): ${rawUrl}` : '',
+  '',
+  'Instructions:',
+  '1. Fetch and read the whole guide first. Follow its steps and commands in order; do not substitute steps from memory.',
+  '2. Ask me for the proxy details you need (protocol, host, port, username, password) and for anything about my OS, app version, or environment that the guide depends on. Never invent or guess credentials.',
+  '3. Before changing any config, file, or system setting, tell me what you will change, and back up or note the previous value so it can be reverted.',
+  '4. Keep the password out of shell history, process lists, logs, and committed files. Use the safer method the guide describes when it gives one.',
+  '5. Apply the setup, then run the verification step from the guide and show me the result (for example the exit IP seen through the proxy).',
+  '6. If the guide says a protocol or option is unsupported, stop and tell me the alternative it lists instead of working around it.',
+  '7. Finish with a short summary: what you changed, how to undo it, and any warnings from the guide.',
+].join('\n');
 ---
 <DefaultMarkdownContent>
+  {isGuide && (
+    <div class="agent-prompt">
+      <button type="button" class="agent-prompt__button" data-agent-prompt={agentPrompt}>Copy prompt for AI agent</button>
+      <span class="agent-prompt__hint">Paste it into Claude Code, Codex, Cursor, or any coding agent. It will follow this guide to configure the proxy for you.</span>
+      <span class="agent-prompt__status" role="status" aria-live="polite"></span>
+    </div>
+  )}
   <slot />
   {(sources.length > 0 || related.length > 0 || data.last_reviewed) && (
     <aside class="guide-meta" aria-label="Guide references">
@@ -19,3 +47,26 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     </aside>
   )}
 </DefaultMarkdownContent>
+
+<script is:inline>
+  document.querySelectorAll('[data-agent-prompt]').forEach((button) => {
+    button.addEventListener('click', async () => {
+      const status = button.parentElement.querySelector('.agent-prompt__status');
+      const text = button.getAttribute('data-agent-prompt');
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        const area = document.createElement('textarea');
+        area.value = text;
+        area.style.position = 'fixed';
+        area.style.opacity = '0';
+        document.body.appendChild(area);
+        area.select();
+        document.execCommand('copy');
+        area.remove();
+      }
+      status.textContent = 'Copied';
+      setTimeout(() => { status.textContent = ''; }, 2500);
+    });
+  });
+</script>

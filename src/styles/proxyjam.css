@@ -95,6 +95,16 @@ starlight-toc a[aria-current='true'] { color: var(--pj-indigo); }
   outline-offset: 2px;
 }
 
+.agent-prompt { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; margin: 0 0 1.5rem; }
+.agent-prompt__button {
+  cursor: pointer; border: 1px solid var(--pj-indigo); border-radius: 0.5rem; background: var(--pj-indigo);
+  color: #fff; font: inherit; font-weight: 600; padding: 0.45rem 0.9rem;
+}
+.agent-prompt__button:hover { background: #fff; color: var(--pj-indigo); }
+.agent-prompt__button:focus-visible { outline: 2px solid var(--pj-indigo); outline-offset: 2px; }
+.agent-prompt__hint { font-size: 0.85rem; color: var(--sl-color-gray-3); flex: 1 1 16rem; }
+.agent-prompt__status { font-size: 0.85rem; font-weight: 600; color: var(--pj-indigo); }
+
 @media (max-width: 50rem) {
   main { padding: 0.5rem 0.5rem 2rem !important; }
   main .content-panel { border-radius: 1rem; padding: 1.1rem; }
