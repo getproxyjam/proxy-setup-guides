@@ -7,7 +7,7 @@ export default defineConfig({
   integrations: [
     starlight({
       title: 'ProxyJam',
-      favicon: '/favicon.svg',
+      favicon: '/favicon.png',
       logo: { src: './src/assets/proxyjam-logo.png', alt: 'ProxyJam', replacesTitle: true },
       customCss: ['./src/styles/proxyjam.css'],
       editLink: {
