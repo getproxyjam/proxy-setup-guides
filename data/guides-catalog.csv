@@ -99,3 +99,15 @@ super-proxy-android-app-setup,proxy-routing-tunneling,super proxy,880,14,informa
 socksdroid-android-socks5-setup,proxy-routing-tunneling,socksdroid,3600,0,transactional,2026-12-18,measured,A,written
 git-http-ssh-proxy-configuration,scripting-workflow-automation,git proxy,1300,25,informational,2026-12-18,measured,A,written
 docker-daemon-container-proxy-setup,desktop-mobile-setup,docker proxy,390,19,informational,2026-12-18,measured,B,written
+tun2tap-android-proxy-setup,proxy-routing-tunneling,tun2tap,170,5,informational,2026-12-21,measured,C,written
+wingate-windows-proxy-server-setup,proxy-routing-tunneling,wingate proxy,70,4,navigational,2026-12-21,measured,C,written
+go-net-http-proxy-configuration,scripting-workflow-automation,golang proxy,260,26,informational,2026-12-21,measured,C,written
+csharp-httpclient-proxy-configuration,scripting-workflow-automation,c# httpclient proxy,10,14,informational,2026-12-21,measured,C,written
+php-curl-proxy-configuration,scripting-workflow-automation,php curl proxy,10,5,informational,2026-12-21,measured,C,written
+apt-proxy-configuration,scripting-workflow-automation,apt proxy,110,7,informational,2026-12-21,measured,C,written
+pip-proxy-configuration,scripting-workflow-automation,pip proxy,70,9,informational,2026-12-21,measured,C,written
+nodejs-undici-fetch-proxy-configuration,scripting-workflow-automation,node fetch proxy,10,0,informational,2026-12-21,measured,C,written
+npm-yarn-proxy-configuration,scripting-workflow-automation,npm proxy,170,16,informational,2026-12-21,measured,C,written
+java-httpclient-proxy-configuration,scripting-workflow-automation,java httpclient proxy,10,13,informational,2026-12-21,measured,C,written
+aiohttp-proxy-configuration,scripting-workflow-automation,aiohttp proxy,20,0,informational,2026-12-21,measured,C,written
+httpx-proxy-configuration,scripting-workflow-automation,httpx proxy,30,18,informational,2026-12-21,measured,C,written
