@@ -8,7 +8,7 @@ search_intent: "informational"
 last_reviewed: "2026-12-16"
 sources:
   - "https://wiki.bablosoft.com/doku.php?id=how_to_set_proxy"
-  - "https://proxyjam.com/isp-proxies/"
+  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=browser-automation-studio-proxy-action"
 related:
   - "zennoposter-proxy-action-setup"
   - "brave-browser-proxy-configuration"

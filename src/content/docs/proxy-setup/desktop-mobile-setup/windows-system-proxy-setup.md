@@ -10,7 +10,7 @@ sources:
   - "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-winhttp"
   - "https://learn.microsoft.com/en-us/windows/win32/wininet/using-wininet"
   - "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/invoke-webrequest"
-  - "https://proxyjam.com/isp-proxies/"
+  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=windows-system-proxy-setup"
 related:
   - "samsung-galaxy-wifi-proxy-setup"
   - "macos-network-proxy-setup"

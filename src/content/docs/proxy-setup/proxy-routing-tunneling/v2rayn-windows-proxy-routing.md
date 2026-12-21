@@ -10,7 +10,7 @@ sources:
   - "https://github.com/2dust/v2rayN"
   - "https://github.com/2dust/v2rayN/wiki"
   - "https://github.com/XTLS/Xray-core"
-  - "https://proxyjam.com/isp-proxies/"
+  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=v2rayn-windows-proxy-routing"
 related:
   - "throne-proxy-client-tun-dns"
   - "nekoray-proxy-setup-maintenance-status"

@@ -9,7 +9,7 @@ last_reviewed: "2026-12-16"
 sources:
   - "https://curl.se/docs/manpage.html"
   - "https://www.rfc-editor.org/rfc/rfc1928"
-  - "https://proxyjam.com/isp-proxies/"
+  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=fix-proxy-connection-errors-browser-profiles"
 related:
   - "choose-proxy-type-browser-profiles"
   - "import-proxy-list-into-browser-profiles"

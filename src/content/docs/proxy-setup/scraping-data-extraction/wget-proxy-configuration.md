@@ -9,7 +9,7 @@ last_reviewed: "2026-12-18"
 sources:
   - "https://www.gnu.org/software/wget/manual/html_node/Proxies.html"
   - "https://www.gnu.org/software/wget/manual/html_node/Wgetrc-Commands.html"
-  - "https://proxyjam.com/isp-proxies/"
+  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=wget-proxy-configuration"
 related:
   - "curl-proxy-configuration"
   - "proxychains-linux-chain-configuration"

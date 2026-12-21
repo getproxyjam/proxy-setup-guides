@@ -10,7 +10,7 @@ sources:
   - "https://docs.python.org/3/using/windows.html"
   - "https://docs.python.org/3/library/venv.html"
   - "https://docs.python.org/3/using/cmdline.html"
-  - "https://proxyjam.com/isp-proxies/"
+  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=run-python-script-from-terminal"
 related:
   - "check-python-syntax-before-running"
   - "embedding-proxy-in-application-code"

@@ -10,7 +10,7 @@ sources:
   - "https://playwright.dev/docs/network#http-proxy"
   - "https://playwright.dev/docs/api/class-browsertype"
   - "https://playwright.dev/docs/api/class-browser#browser-new-context"
-  - "https://proxyjam.com/isp-proxies/"
+  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=playwright-browser-proxy-setup"
 related:
   - "playwright-mcp-claude-code-proxy"
   - "puppeteer-proxy-configuration"

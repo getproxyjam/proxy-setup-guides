@@ -10,7 +10,7 @@ sources:
   - "https://pptr.dev/api/puppeteer.launchoptions"
   - "https://pptr.dev/api/puppeteer.page.authenticate"
   - "https://chromium.googlesource.com/chromium/src/+/main/net/docs/proxy.md"
-  - "https://proxyjam.com/isp-proxies/"
+  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=puppeteer-proxy-configuration"
 related:
   - "playwright-browser-proxy-setup"
   - "selenium-proxy-authentication"

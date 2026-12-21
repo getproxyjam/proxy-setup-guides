@@ -9,7 +9,7 @@ last_reviewed: "2026-12-16"
 sources:
   - "https://support.mozilla.org/en-US/kb/connection-settings-firefox"
   - "https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/proxy"
-  - "https://proxyjam.com/isp-proxies/"
+  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=firefox-browser-proxy-configuration"
 related:
   - "choosing-browser-proxy-extension"
   - "assign-proxy-to-browser-profiles"

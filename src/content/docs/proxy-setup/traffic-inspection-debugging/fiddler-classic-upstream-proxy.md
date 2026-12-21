@@ -10,7 +10,7 @@ sources:
   - "https://www.telerik.com/fiddler/fiddler-classic/documentation/knowledge-base/proxy"
   - "https://www.telerik.com/fiddler/fiddler-classic/documentation/knowledge-base/optionsui"
   - "https://www.telerik.com/fiddler/fiddler-classic/documentation/configure-fiddler/advanced-options/chaintoupstreamproxy"
-  - "https://proxyjam.com/isp-proxies/"
+  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=fiddler-classic-upstream-proxy"
 related:
   - "charles-proxy-upstream-setup"
   - "windows-system-proxy-setup"

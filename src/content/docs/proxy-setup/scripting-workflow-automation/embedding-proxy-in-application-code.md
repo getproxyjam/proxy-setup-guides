@@ -11,7 +11,7 @@ sources:
   - "https://www.rfc-editor.org/rfc/rfc9110"
   - "https://axios-http.com/docs/req_config"
   - "https://nodejs.org/api/http.html"
-  - "https://proxyjam.com/isp-proxies/"
+  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=embedding-proxy-in-application-code"
 related:
   - "python-etl-pipeline-proxy"
   - "run-python-script-from-terminal"

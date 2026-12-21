@@ -9,7 +9,7 @@ last_reviewed: "2026-12-21"
 sources:
   - "https://pkg.go.dev/net/http"
   - "https://pkg.go.dev/golang.org/x/net/proxy"
-  - "https://proxyjam.com/isp-proxies/"
+  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=go-net-http-proxy-configuration"
 related:
   - "curl-proxy-configuration"
   - "python-proxy-configuration-socks-http"

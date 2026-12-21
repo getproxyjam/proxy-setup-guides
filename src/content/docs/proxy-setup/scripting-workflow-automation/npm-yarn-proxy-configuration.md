@@ -11,7 +11,7 @@ sources:
   - "https://docs.npmjs.com/cli/v11/configuring-npm/npmrc"
   - "https://yarnpkg.com/configuration/yarnrc"
   - "https://pnpm.io/settings/network"
-  - "https://proxyjam.com/isp-proxies/"
+  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=npm-yarn-proxy-configuration"
 related:
   - "git-http-ssh-proxy-configuration"
   - "curl-proxy-configuration"

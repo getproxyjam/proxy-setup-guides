@@ -9,8 +9,8 @@ last_reviewed: "2026-12-18"
 sources:
   - "https://chromium.googlesource.com/chromium/src/+/HEAD/net/docs/proxy.md"
   - "https://chromeenterprise.google/policies/#ProxySettings"
-  - "https://proxyjam.com/isp-proxies/"
-  - "https://proxyjam.com/browser-extension/"
+  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=google-chrome-proxy-configuration"
+  - "https://proxyjam.com/browser-extension/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=google-chrome-proxy-configuration"
 related:
   - "foxyproxy-browser-extension-setup"
   - "choosing-browser-proxy-extension"

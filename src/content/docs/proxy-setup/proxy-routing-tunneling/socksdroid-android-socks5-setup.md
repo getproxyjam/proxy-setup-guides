@@ -9,8 +9,8 @@ last_reviewed: "2026-12-18"
 sources:
   - "https://github.com/bndeff/socksdroid"
   - "https://developer.android.com/reference/android/net/VpnService"
-  - "https://proxyjam.com/socks5-proxies/"
-  - "https://proxyjam.com/isp-proxies/"
+  - "https://proxyjam.com/socks5-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=socksdroid-android-socks5-setup"
+  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=socksdroid-android-socks5-setup"
 related:
   - "android-wifi-proxy-setup"
   - "super-proxy-android-app-setup"

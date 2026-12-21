@@ -9,7 +9,7 @@ last_reviewed: "2026-12-16"
 sources:
   - "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies"
   - "https://chromium.googlesource.com/chromium/src/+/main/net/docs/proxy.md"
-  - "https://proxyjam.com/isp-proxies/"
+  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=microsoft-edge-proxy-configuration"
 related:
   - "assign-proxy-to-browser-profiles"
   - "opera-browser-proxy-configuration"

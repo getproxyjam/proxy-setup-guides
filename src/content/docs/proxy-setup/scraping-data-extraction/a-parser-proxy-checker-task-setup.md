@@ -10,7 +10,7 @@ sources:
   - "https://a-parser.com/docs/en/getting-started/proxy-settings"
   - "https://a-parser.com/docs/en/guides/proxy-checkers"
   - "https://a-parser.com/docs/en/guides/config-txt"
-  - "https://proxyjam.com/isp-proxies/"
+  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=a-parser-proxy-checker-task-setup"
 related:
   - "scrapebox-proxy-manager-setup"
   - "python-requests-rotating-proxy-pool"

@@ -10,7 +10,7 @@ sources:
   - "https://humanemulator.net/wiki/doku.php?id=en%3Ageneral-settings"
   - "https://humanemulator.net/wiki/doku.php?id=en%3Aobjects%3Abrowser%3Aproxy%3Aenable_proxy"
   - "https://humanemulator.net/wiki/doku.php?id=en%3Aobjects%3Abrowser"
-  - "https://proxyjam.com/isp-proxies/"
+  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=human-emulator-proxy-setup"
 related:
   - "selenium-proxy-authentication"
   - "puppeteer-proxy-configuration"

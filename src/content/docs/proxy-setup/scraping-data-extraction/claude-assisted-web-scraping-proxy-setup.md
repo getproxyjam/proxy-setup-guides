@@ -9,7 +9,7 @@ last_reviewed: "2026-12-16"
 sources:
   - "https://docs.anthropic.com/en/docs/build-with-claude/overview"
   - "https://requests.readthedocs.io/en/latest/user/advanced/#proxies"
-  - "https://proxyjam.com/isp-proxies/"
+  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=claude-assisted-web-scraping-proxy-setup"
 related:
   - "python-proxy-configuration-socks-http"
   - "python-requests-rotating-proxy-pool"

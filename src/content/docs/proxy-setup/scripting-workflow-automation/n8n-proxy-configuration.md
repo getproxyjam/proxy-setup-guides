@@ -10,7 +10,7 @@ sources:
   - "https://docs.n8n.io/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/deployment/"
   - "https://www.npmjs.com/package/proxy-from-env"
   - "https://docs.n8n.io/hosting/"
-  - "https://proxyjam.com/isp-proxies/"
+  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=n8n-proxy-configuration"
 related:
   - "proxy-configuration-for-ai-agents"
   - "http-402-payment-required-x402-l402"

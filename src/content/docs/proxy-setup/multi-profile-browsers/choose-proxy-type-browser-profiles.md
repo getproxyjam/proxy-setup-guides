@@ -7,8 +7,8 @@ primary_keyword: "proxy type for browser profiles"
 search_intent: "informational"
 last_reviewed: "2026-12-16"
 sources:
-  - "https://proxyjam.com/isp-proxies/"
-  - "https://proxyjam.com/pricing/"
+  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=choose-proxy-type-browser-profiles"
+  - "https://proxyjam.com/pricing/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=choose-proxy-type-browser-profiles"
 related:
   - "fix-proxy-connection-errors-browser-profiles"
   - "bulk-assign-proxies-multiple-browser-profiles"

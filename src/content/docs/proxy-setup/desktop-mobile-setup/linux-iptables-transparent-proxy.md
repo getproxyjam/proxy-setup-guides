@@ -10,7 +10,7 @@ sources:
   - "https://www.netfilter.org/documentation/HOWTO/packet-filtering-HOWTO-7.html"
   - "https://wiki.nftables.org/wiki-nftables/index.php/Main_Page"
   - "https://docs.mitmproxy.org/stable/concepts/modes/"
-  - "https://proxyjam.com/isp-proxies/"
+  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=linux-iptables-transparent-proxy"
 related:
   - "linux-desktop-proxy-setup"
   - "macos-network-proxy-setup"

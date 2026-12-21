@@ -9,7 +9,7 @@ last_reviewed: "2026-12-16"
 sources:
   - "https://learning.postman.com/docs/getting-started/installation/proxy"
   - "https://learning.postman.com/docs/getting-started/installation/settings/settings-overview"
-  - "https://proxyjam.com/isp-proxies/"
+  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=postman-proxy-configuration"
 related:
   - "http-402-payment-required-x402-l402"
   - "python-json-dumps-proxy-payloads"

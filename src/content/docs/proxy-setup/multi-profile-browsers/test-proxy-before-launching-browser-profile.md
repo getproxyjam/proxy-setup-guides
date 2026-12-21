@@ -9,7 +9,7 @@ last_reviewed: "2026-12-16"
 sources:
   - "https://curl.se/docs/manpage.html"
   - "https://www.w3.org/TR/webrtc/"
-  - "https://proxyjam.com/isp-proxies/"
+  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=test-proxy-before-launching-browser-profile"
 related:
   - "add-proxy-to-isolated-browser-profile"
   - "fix-proxy-connection-errors-browser-profiles"

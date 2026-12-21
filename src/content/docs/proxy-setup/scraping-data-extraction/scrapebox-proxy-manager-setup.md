@@ -8,8 +8,8 @@ search_intent: "informational"
 last_reviewed: "2026-12-16"
 sources:
   - "https://www.scrapebox.com/proxy-harvester"
-  - "https://proxyjam.com/isp-proxies/"
-  - "https://proxyjam.com/pricing/"
+  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=scrapebox-proxy-manager-setup"
+  - "https://proxyjam.com/pricing/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=scrapebox-proxy-manager-setup"
 related:
   - "curl-proxy-configuration"
   - "a-parser-proxy-checker-task-setup"

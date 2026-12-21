@@ -11,7 +11,7 @@ sources:
   - "https://www.proxifier.com/docs/win-v4/proxy.html"
   - "https://www.proxifier.com/docs/win-v4/rules.html"
   - "https://www.proxifier.com/docs/win-v4/dns.html"
-  - "https://proxyjam.com/isp-proxies/"
+  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=proxifier-proxy-rules-dns-setup"
 related:
   - "proxycap-proxy-rules-setup"
   - "win2socks-transparent-proxy-windows"

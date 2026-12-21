@@ -9,7 +9,7 @@ last_reviewed: "2026-12-16"
 sources:
   - "https://www.rfc-editor.org/rfc/rfc1928"
   - "https://curl.se/docs/manpage.html"
-  - "https://proxyjam.com/isp-proxies/"
+  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=http-vs-socks5-proxy-browser-profile"
 related:
   - "fix-proxy-connection-errors-browser-profiles"
   - "import-proxy-list-into-browser-profiles"

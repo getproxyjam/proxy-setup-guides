@@ -10,7 +10,7 @@ sources:
   - "https://docs.binom.org/facebook-integration.php"
   - "https://docs.binom.org/binom-protection-v2.php"
   - "https://docs.binom.org/faq-v2.php"
-  - "https://proxyjam.com/isp-proxies/"
+  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=binom-tracker-proxy-setup"
 related:
   - "fiddler-classic-upstream-proxy"
   - "whatsapp-in-app-proxy-setup"

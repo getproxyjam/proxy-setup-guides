@@ -9,7 +9,7 @@ last_reviewed: "2026-12-16"
 sources:
   - "https://support.apple.com/guide/iphone/use-a-proxy-iphf3b1c1c0b/ios"
   - "https://developer.apple.com/documentation/cfnetwork"
-  - "https://proxyjam.com/isp-proxies/"
+  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=iphone-ipad-wifi-proxy-setup"
 related:
   - "android-wifi-proxy-setup"
   - "samsung-galaxy-wifi-proxy-setup"

@@ -11,7 +11,7 @@ sources:
   - "https://learn.microsoft.com/en-us/dotnet/api/system.net.http.httpclienthandler.proxy"
   - "https://learn.microsoft.com/en-us/dotnet/api/system.net.webproxy"
   - "https://learn.microsoft.com/en-us/dotnet/fundamentals/networking/http/httpclient-guidelines"
-  - "https://proxyjam.com/isp-proxies/"
+  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=csharp-httpclient-proxy-configuration"
 related:
   - "curl-proxy-configuration"
   - "python-proxy-configuration-socks-http"

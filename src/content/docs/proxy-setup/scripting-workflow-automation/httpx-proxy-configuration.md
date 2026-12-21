@@ -12,7 +12,7 @@ sources:
   - "https://www.python-httpx.org/advanced/timeouts/"
   - "https://www.python-httpx.org/troubleshooting/"
   - "https://pypi.org/project/httpx/"
-  - "https://proxyjam.com/isp-proxies/"
+  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=httpx-proxy-configuration"
 related:
   - "python-proxy-configuration-socks-http"
   - "curl-proxy-configuration"

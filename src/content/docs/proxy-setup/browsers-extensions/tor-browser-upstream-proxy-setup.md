@@ -9,8 +9,8 @@ last_reviewed: "2026-12-18"
 sources:
   - "https://support.torproject.org/tor-browser/getting-started/first-launch/"
   - "https://support.torproject.org/tor-browser/encountering-issues/editing-torrc/"
-  - "https://proxyjam.com/isp-proxies/"
-  - "https://proxyjam.com/socks5-proxies/"
+  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=tor-browser-upstream-proxy-setup"
+  - "https://proxyjam.com/socks5-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=tor-browser-upstream-proxy-setup"
 related:
   - "firefox-browser-proxy-configuration"
   - "socks5-proxy-configuration-fields"

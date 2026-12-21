@@ -9,7 +9,7 @@ last_reviewed: "2026-12-16"
 sources:
   - "https://docs.scrapy.org/en/latest/topics/downloader-middleware.html"
   - "https://docs.scrapy.org/en/latest/topics/settings.html"
-  - "https://proxyjam.com/isp-proxies/"
+  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=scrapy-rotating-proxy-downloader-middleware"
 related:
   - "python-proxy-configuration-socks-http"
   - "python-requests-rotating-proxy-pool"

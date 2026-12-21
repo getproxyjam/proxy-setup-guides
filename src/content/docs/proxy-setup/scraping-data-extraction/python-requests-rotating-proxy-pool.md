@@ -10,7 +10,7 @@ sources:
   - "https://requests.readthedocs.io/en/latest/user/advanced/#proxies"
   - "https://requests.readthedocs.io/en/latest/user/advanced/#session-objects"
   - "https://urllib3.readthedocs.io/en/stable/reference/urllib3.util.html"
-  - "https://proxyjam.com/isp-proxies/"
+  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=python-requests-rotating-proxy-pool"
 related:
   - "python-proxy-configuration-socks-http"
   - "scrapy-rotating-proxy-downloader-middleware"

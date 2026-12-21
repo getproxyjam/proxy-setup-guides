@@ -11,7 +11,7 @@ sources:
   - "https://docs.aiohttp.org/en/stable/client_reference.html"
   - "https://pypi.org/project/aiohttp/"
   - "https://pypi.org/project/aiohttp-socks/"
-  - "https://proxyjam.com/isp-proxies/"
+  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=aiohttp-proxy-configuration"
 related:
   - "python-proxy-configuration-socks-http"
   - "curl-proxy-configuration"

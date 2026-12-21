@@ -10,7 +10,7 @@ sources:
   - "https://telegram.org/faq"
   - "https://core.telegram.org/mtproto"
   - "https://core.telegram.org/proxy"
-  - "https://proxyjam.com/isp-proxies/"
+  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=telegram-mtproto-socks5-proxy"
 related:
   - "viber-built-in-proxy-setup"
   - "whatsapp-in-app-proxy-setup"

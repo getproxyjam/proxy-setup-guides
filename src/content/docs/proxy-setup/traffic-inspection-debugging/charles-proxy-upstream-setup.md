@@ -10,7 +10,7 @@ sources:
   - "https://www.charlesproxy.com/documentation/configuration/proxy-settings/"
   - "https://www.charlesproxy.com/documentation/configuration/external-proxies/"
   - "https://www.charlesproxy.com/documentation/using-charles/ssl-certificates/"
-  - "https://proxyjam.com/isp-proxies/"
+  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=charles-proxy-upstream-setup"
 related:
   - "fiddler-classic-upstream-proxy"
   - "macos-network-proxy-setup"

@@ -9,8 +9,8 @@ last_reviewed: "2026-12-18"
 sources:
   - "https://superproxy.cc/"
   - "https://apps.apple.com/us/app/super-proxy-tunnel-your-apps/id6478274781"
-  - "https://proxyjam.com/isp-proxies/"
-  - "https://proxyjam.com/socks5-proxies/"
+  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=super-proxy-android-app-setup"
+  - "https://proxyjam.com/socks5-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=super-proxy-android-app-setup"
 related:
   - "socksdroid-android-socks5-setup"
   - "android-wifi-proxy-setup"

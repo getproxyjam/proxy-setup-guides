@@ -9,7 +9,7 @@ last_reviewed: "2026-12-16"
 sources:
   - "https://www.screamingfrog.co.uk/seo-spider/user-guide/configuration/"
   - "https://www.screamingfrog.co.uk/seo-spider/tutorials/http-status-codes-when-crawling/"
-  - "https://proxyjam.com/isp-proxies/"
+  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=screaming-frog-seo-spider-proxy-setup"
 related:
   - "curl-proxy-configuration"
   - "scrapebox-proxy-manager-setup"

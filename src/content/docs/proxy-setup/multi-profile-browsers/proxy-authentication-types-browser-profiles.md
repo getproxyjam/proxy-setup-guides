@@ -9,7 +9,7 @@ last_reviewed: "2026-12-16"
 sources:
   - "https://curl.se/docs/manpage.html"
   - "https://www.rfc-editor.org/rfc/rfc1929"
-  - "https://proxyjam.com/isp-proxies/"
+  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=proxy-authentication-types-browser-profiles"
 related:
   - "prevent-webrtc-dns-leaks-browser-profiles"
   - "proxy-list-format-for-browser-profiles"

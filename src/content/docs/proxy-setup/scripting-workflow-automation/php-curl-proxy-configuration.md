@@ -11,7 +11,7 @@ sources:
   - "https://www.php.net/manual/en/curl.constants.php"
   - "https://curl.se/libcurl/c/CURLOPT_PROXY.html"
   - "https://curl.se/libcurl/c/libcurl-errors.html"
-  - "https://proxyjam.com/isp-proxies/"
+  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=php-curl-proxy-configuration"
 related:
   - "curl-proxy-configuration"
   - "python-proxy-configuration-socks-http"

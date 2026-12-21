@@ -7,11 +7,11 @@ primary_keyword: "what is an mcp server"
 search_intent: "informational"
 last_reviewed: "2026-12-16"
 sources:
-  - "https://proxyjam.com/mcp/"
+  - "https://proxyjam.com/mcp/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=model-context-protocol-server-basics"
   - "https://modelcontextprotocol.io/docs/learn/architecture"
   - "https://modelcontextprotocol.io/specification/2025-06-18"
   - "https://modelcontextprotocol.io/docs/learn/server-concepts"
-  - "https://proxyjam.com/isp-proxies/"
+  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=model-context-protocol-server-basics"
 related:
   - "proxy-configuration-for-ai-agents"
   - "playwright-mcp-claude-code-proxy"

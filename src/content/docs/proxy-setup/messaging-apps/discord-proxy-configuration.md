@@ -10,7 +10,7 @@ sources:
   - "https://support.discord.com/hc/en-us/articles/115001310031-Voice-Connection-Errors"
   - "https://support.discord.com/hc/en-us/articles/38749827197591-A-V-E2EE-Enforcement-for-Non-Stage-Voice-Calls"
   - "https://www.electronjs.org/docs/latest/api/command-line-switches"
-  - "https://proxyjam.com/isp-proxies/"
+  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=discord-proxy-configuration"
 related:
   - "telegram-mtproto-socks5-proxy"
   - "whatsapp-in-app-proxy-setup"

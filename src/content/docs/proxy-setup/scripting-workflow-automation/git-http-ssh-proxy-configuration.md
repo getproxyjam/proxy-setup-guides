@@ -9,8 +9,8 @@ last_reviewed: "2026-12-18"
 sources:
   - "https://git-scm.com/docs/git-config"
   - "https://man.openbsd.org/ssh_config"
-  - "https://proxyjam.com/isp-proxies/"
-  - "https://proxyjam.com/socks5-proxies/"
+  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=git-http-ssh-proxy-configuration"
+  - "https://proxyjam.com/socks5-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=git-http-ssh-proxy-configuration"
 related:
   - "curl-proxy-configuration"
   - "docker-daemon-container-proxy-setup"

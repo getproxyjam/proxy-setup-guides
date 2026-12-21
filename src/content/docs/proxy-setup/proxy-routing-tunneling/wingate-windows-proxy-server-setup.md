@@ -11,7 +11,7 @@ sources:
   - "https://help.qbik.com/index.php?topic_id=7"
   - "https://help.qbik.com/index.php?topic_id=29"
   - "https://help.qbik.com/index.php?topic_id=314"
-  - "https://proxyjam.com/isp-proxies/"
+  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=wingate-windows-proxy-server-setup"
 related:
   - "windows-system-proxy-setup"
   - "proxifier-proxy-rules-dns-setup"

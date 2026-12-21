@@ -9,7 +9,7 @@ last_reviewed: "2026-12-16"
 sources:
   - "https://support.apple.com/guide/mac-help/change-proxy-settings-on-mac-mchlp2591/mac"
   - "https://support.apple.com/guide/mac-help/use-proxy-servers-mchlp1133/mac"
-  - "https://proxyjam.com/isp-proxies/"
+  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=safari-macos-system-proxy-setup"
 related:
   - "opera-browser-proxy-configuration"
   - "switchyomega-zeroomega-browser-profiles"

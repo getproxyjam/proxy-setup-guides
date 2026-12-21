@@ -10,7 +10,7 @@ sources:
   - "https://help.gnome.org/users/gnome-help/stable/net-proxy.html"
   - "https://manpages.debian.org/bookworm/apt/apt.conf.5.en.html"
   - "https://curl.se/docs/manpage.html"
-  - "https://proxyjam.com/isp-proxies/"
+  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=linux-desktop-proxy-setup"
 related:
   - "linux-iptables-transparent-proxy"
   - "iphone-ipad-wifi-proxy-setup"

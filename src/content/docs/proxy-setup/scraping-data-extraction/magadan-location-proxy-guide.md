@@ -7,8 +7,8 @@ primary_keyword: "magadan proxy"
 search_intent: "informational"
 last_reviewed: "2026-12-16"
 sources:
-  - "https://proxyjam.com/isp-proxies/"
-  - "https://proxyjam.com/pricing/"
+  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=magadan-location-proxy-guide"
+  - "https://proxyjam.com/pricing/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=magadan-location-proxy-guide"
   - "https://www.iana.org/time-zones"
 related:
   - "curl-proxy-configuration"

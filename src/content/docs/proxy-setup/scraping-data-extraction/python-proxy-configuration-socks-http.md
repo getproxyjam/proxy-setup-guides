@@ -10,8 +10,8 @@ sources:
   - "https://requests.readthedocs.io/en/latest/user/advanced/#proxies"
   - "https://www.python-httpx.org/advanced/proxies/"
   - "https://docs.aiohttp.org/en/stable/client_advanced.html#proxy-support"
-  - "https://proxyjam.com/isp-proxies/"
-  - "https://proxyjam.com/socks5-proxies/"
+  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=python-proxy-configuration-socks-http"
+  - "https://proxyjam.com/socks5-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=python-proxy-configuration-socks-http"
 related:
   - "python-requests-rotating-proxy-pool"
   - "curl-proxy-configuration"

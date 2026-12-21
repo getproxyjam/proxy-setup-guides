@@ -9,7 +9,7 @@ last_reviewed: "2026-12-16"
 sources:
   - "https://developer.android.com/studio/run/emulator-networking"
   - "https://developer.android.com/reference/android/net/ProxyInfo"
-  - "https://proxyjam.com/isp-proxies/"
+  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=android-wifi-proxy-setup"
 related:
   - "iphone-ipad-wifi-proxy-setup"
   - "samsung-galaxy-wifi-proxy-setup"

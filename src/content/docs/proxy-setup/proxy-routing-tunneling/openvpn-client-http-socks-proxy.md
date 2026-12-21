@@ -9,7 +9,7 @@ last_reviewed: "2026-12-16"
 sources:
   - "https://openvpn.net/community-resources/reference-manual-for-openvpn-2-6/"
   - "https://openvpn.net/community-resources/how-to/"
-  - "https://proxyjam.com/isp-proxies/"
+  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=openvpn-client-http-socks-proxy"
 related:
   - "socks5-proxy-configuration-fields"
   - "proxychains-linux-chain-configuration"

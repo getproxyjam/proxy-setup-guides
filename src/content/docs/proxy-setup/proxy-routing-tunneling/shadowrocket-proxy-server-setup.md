@@ -9,7 +9,7 @@ last_reviewed: "2026-12-16"
 sources:
   - "https://apps.apple.com/us/app/shadowrocket/id932747118"
   - "https://developer.apple.com/documentation/networkextension"
-  - "https://proxyjam.com/isp-proxies/"
+  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=shadowrocket-proxy-server-setup"
 related:
   - "throne-proxy-client-tun-dns"
   - "socks5-proxy-configuration-fields"

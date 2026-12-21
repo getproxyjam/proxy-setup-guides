@@ -9,7 +9,7 @@ last_reviewed: "2026-12-16"
 sources:
   - "https://faq.whatsapp.com/464672393375909/"
   - "https://faq.whatsapp.com/general/security-and-privacy/end-to-end-encryption/"
-  - "https://proxyjam.com/isp-proxies/"
+  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=whatsapp-in-app-proxy-setup"
 related:
   - "viber-built-in-proxy-setup"
   - "telegram-mtproto-socks5-proxy"

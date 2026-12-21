@@ -10,7 +10,7 @@ sources:
   - "https://www.rfc-editor.org/rfc/rfc1928"
   - "https://www.rfc-editor.org/rfc/rfc1929"
   - "https://curl.se/docs/manpage.html"
-  - "https://proxyjam.com/isp-proxies/"
+  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=socks5-proxy-configuration-fields"
 related:
   - "shadowrocket-proxy-server-setup"
   - "proxychains-linux-chain-configuration"

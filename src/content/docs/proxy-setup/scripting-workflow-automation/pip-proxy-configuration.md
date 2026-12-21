@@ -10,7 +10,7 @@ sources:
   - "https://pip.pypa.io/en/stable/user_guide/"
   - "https://pip.pypa.io/en/stable/cli/pip/"
   - "https://pip.pypa.io/en/stable/topics/configuration/"
-  - "https://proxyjam.com/isp-proxies/"
+  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=pip-proxy-configuration"
 related:
   - "python-proxy-configuration-socks-http"
   - "curl-proxy-configuration"

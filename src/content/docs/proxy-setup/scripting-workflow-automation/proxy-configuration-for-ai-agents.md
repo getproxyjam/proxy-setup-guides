@@ -10,7 +10,7 @@ sources:
   - "https://modelcontextprotocol.io/docs/learn/architecture"
   - "https://www.python-httpx.org/advanced/proxies/"
   - "https://docs.anthropic.com/en/docs/build-with-claude/tool-use/overview"
-  - "https://proxyjam.com/isp-proxies/"
+  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=proxy-configuration-for-ai-agents"
 related:
   - "model-context-protocol-server-basics"
   - "playwright-mcp-claude-code-proxy"

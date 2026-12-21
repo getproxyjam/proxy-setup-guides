@@ -9,7 +9,7 @@ last_reviewed: "2026-12-16"
 sources:
   - "https://github.com/zero-peak/ZeroOmega"
   - "https://developer.chrome.com/docs/extensions/reference/api/proxy"
-  - "https://proxyjam.com/isp-proxies/"
+  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=switchyomega-zeroomega-browser-profiles"
 related:
   - "safari-macos-system-proxy-setup"
   - "vivaldi-browser-proxy-configuration"

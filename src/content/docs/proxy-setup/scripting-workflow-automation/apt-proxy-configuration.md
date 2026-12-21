@@ -12,7 +12,7 @@ sources:
   - "https://manpages.debian.org/trixie/apt/apt_auth.conf.5.en.html"
   - "https://manpages.debian.org/trixie/apt/apt-config.8.en.html"
   - "https://www.sudo.ws/docs/man/1.8.32/sudoers.man/"
-  - "https://proxyjam.com/isp-proxies/"
+  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=apt-proxy-configuration"
 related:
   - "linux-desktop-proxy-setup"
   - "wget-proxy-configuration"

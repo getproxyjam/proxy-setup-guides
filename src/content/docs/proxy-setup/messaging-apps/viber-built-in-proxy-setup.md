@@ -9,7 +9,7 @@ last_reviewed: "2026-12-16"
 sources:
   - "https://help.viber.com/hc/en-us/articles/20963313823773-Set-up-a-proxy-server"
   - "https://help.viber.com/hc/en-us/articles/9085121209117-Manage-your-desktop-settings"
-  - "https://proxyjam.com/isp-proxies/"
+  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=viber-built-in-proxy-setup"
 related:
   - "telegram-mtproto-socks5-proxy"
   - "whatsapp-in-app-proxy-setup"

@@ -9,7 +9,7 @@ last_reviewed: "2026-12-16"
 sources:
   - "https://developer.android.com/studio/run/emulator-networking"
   - "https://docs.oracle.com/javase/8/docs/api/java/net/doc-files/net-properties.html"
-  - "https://proxyjam.com/isp-proxies/"
+  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=samsung-galaxy-wifi-proxy-setup"
 related:
   - "iphone-ipad-wifi-proxy-setup"
   - "android-wifi-proxy-setup"

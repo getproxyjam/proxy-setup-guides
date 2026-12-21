@@ -9,7 +9,7 @@ last_reviewed: "2026-12-16"
 sources:
   - "https://developers.google.com/custom-search/v1/overview"
   - "https://programmablesearchengine.googleblog.com/2026/01/updates-to-our-web-search-products.html"
-  - "https://proxyjam.com/isp-proxies/"
+  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=google-custom-search-api-alternative-serp-scraping"
 related:
   - "python-requests-rotating-proxy-pool"
   - "python-proxy-configuration-socks-http"

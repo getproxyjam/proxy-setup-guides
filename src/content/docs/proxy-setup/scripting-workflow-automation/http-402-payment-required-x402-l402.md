@@ -10,7 +10,7 @@ sources:
   - "https://www.rfc-editor.org/rfc/rfc9110#name-402-payment-required"
   - "https://www.x402.org/"
   - "https://docs.lightning.engineering/the-lightning-network/l402"
-  - "https://proxyjam.com/isp-proxies/"
+  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=http-402-payment-required-x402-l402"
 related:
   - "embedding-proxy-in-application-code"
   - "proxy-configuration-for-ai-agents"

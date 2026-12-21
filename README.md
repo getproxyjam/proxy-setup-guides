@@ -4,7 +4,7 @@
 
 - **Read the guides:** [Proxy Setup Guides on GitHub Pages](https://getproxyjam.github.io/proxy-setup-guides/)
 - **Browse the source:** [getproxyjam/proxy-setup-guides](https://github.com/getproxyjam/proxy-setup-guides)
-- **Explore ProxyJam:** [proxyjam.com](https://proxyjam.com/)
+- **Explore ProxyJam:** [proxyjam.com](https://proxyjam.com/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=readme)
 
 The documentation site uses Astro and [Starlight](https://starlight.astro.build/). Its visual style follows ProxyJam's light neutral surfaces, indigo accents, system typography, and brand logo.
 
@@ -89,9 +89,9 @@ GitHub Actions builds and deploys the site to GitHub Pages when `main` is update
 
 ## Links
 
-- [ProxyJam website](https://proxyjam.com/)
-- [ProxyJam browser extension](https://proxyjam.com/browser-extension/)
-- [ProxyJam SOCKS5 proxies](https://proxyjam.com/socks5-proxies/)
-- [ProxyJam MCP](https://proxyjam.com/mcp/)
+- [ProxyJam website](https://proxyjam.com/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=readme)
+- [ProxyJam browser extension](https://proxyjam.com/browser-extension/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=readme)
+- [ProxyJam SOCKS5 proxies](https://proxyjam.com/socks5-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=readme)
+- [ProxyJam MCP](https://proxyjam.com/mcp/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=readme)
 - [Astro documentation](https://docs.astro.build/)
 - [Starlight documentation](https://starlight.astro.build/)

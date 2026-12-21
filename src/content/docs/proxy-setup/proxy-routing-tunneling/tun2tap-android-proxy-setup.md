@@ -10,7 +10,7 @@ sources:
   - "https://play.google.com/store/apps/details?id=com.newtoolsworks.tun2tap"
   - "https://www.newtoolsworks.com/"
   - "https://developer.android.com/reference/android/net/VpnService"
-  - "https://proxyjam.com/isp-proxies/"
+  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=tun2tap-android-proxy-setup"
 related:
   - "socksdroid-android-socks5-setup"
   - "super-proxy-android-app-setup"

@@ -10,7 +10,7 @@ sources:
   - "https://www.selenium.dev/documentation/webdriver/drivers/options/"
   - "https://www.selenium.dev/documentation/webdriver/browsers/chrome/"
   - "https://www.selenium.dev/documentation/webdriver/browsers/firefox/"
-  - "https://proxyjam.com/isp-proxies/"
+  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=selenium-proxy-authentication"
 related:
   - "playwright-browser-proxy-setup"
   - "puppeteer-proxy-configuration"

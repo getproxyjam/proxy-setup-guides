@@ -10,7 +10,7 @@ sources:
   - "https://docs.python.org/3/library/sqlite3.html"
   - "https://requests.readthedocs.io/en/latest/user/advanced/"
   - "https://docs.python.org/3/library/logging.html"
-  - "https://proxyjam.com/isp-proxies/"
+  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=python-etl-pipeline-proxy"
 related:
   - "embedding-proxy-in-application-code"
   - "python-json-dumps-proxy-payloads"

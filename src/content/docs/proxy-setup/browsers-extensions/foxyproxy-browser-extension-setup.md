@@ -10,7 +10,7 @@ sources:
   - "https://github.com/foxyproxy/browser-extension"
   - "https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/proxy"
   - "https://chromium.googlesource.com/chromium/src/+/HEAD/net/docs/proxy.md"
-  - "https://proxyjam.com/isp-proxies/"
+  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=foxyproxy-browser-extension-setup"
 related:
   - "google-chrome-proxy-configuration"
   - "firefox-browser-proxy-configuration"

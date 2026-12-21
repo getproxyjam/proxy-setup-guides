@@ -9,7 +9,7 @@ last_reviewed: "2026-12-16"
 sources:
   - "https://support.phantombuster.com/hc/en-us/articles/360010769599-How-to-Use-a-Proxy-with-PhantomBuster"
   - "https://support.phantombuster.com/hc/en-us/articles/360015109079-Managing-Issues-With-Your-Proxy-Setup"
-  - "https://proxyjam.com/isp-proxies/"
+  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=phantombuster-proxy-pool-configuration"
 related:
   - "python-requests-rotating-proxy-pool"
   - "scrapebox-proxy-manager-setup"

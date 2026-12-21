@@ -12,7 +12,7 @@ sources:
   - "https://github.com/nodejs/undici/blob/main/docs/docs/api/EnvHttpProxyAgent.md"
   - "https://github.com/nodejs/undici/blob/main/docs/docs/api/Socks5ProxyAgent.md"
   - "https://www.npmjs.com/package/undici"
-  - "https://proxyjam.com/isp-proxies/"
+  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=nodejs-undici-fetch-proxy-configuration"
 related:
   - "axios-nodejs-proxy-configuration"
   - "curl-proxy-configuration"

@@ -10,7 +10,7 @@ sources:
   - "https://docs.oracle.com/en/java/javase/21/docs/api/java.net.http/java/net/http/HttpClient.Builder.html"
   - "https://docs.oracle.com/en/java/javase/22/core/java-networking.html"
   - "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/net/doc-files/net-properties.html"
-  - "https://proxyjam.com/isp-proxies/"
+  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=java-httpclient-proxy-configuration"
 related:
   - "curl-proxy-configuration"
   - "python-proxy-configuration-socks-http"

@@ -10,7 +10,7 @@ sources:
   - "https://github.com/microsoft/playwright-mcp"
   - "https://docs.anthropic.com/en/docs/claude-code/mcp"
   - "https://playwright.dev/docs/network#proxy-configuration"
-  - "https://proxyjam.com/isp-proxies/"
+  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=playwright-mcp-claude-code-proxy"
 related:
   - "playwright-browser-proxy-setup"
   - "model-context-protocol-server-basics"

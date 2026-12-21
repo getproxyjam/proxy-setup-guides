@@ -10,7 +10,7 @@ sources:
   - "https://github.com/MatsuriDayo/nekoray"
   - "https://github.com/throneproj/Throne"
   - "https://matsuridayo.github.io/"
-  - "https://proxyjam.com/isp-proxies/"
+  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=nekoray-proxy-setup-maintenance-status"
 related:
   - "throne-proxy-client-tun-dns"
   - "v2rayn-windows-proxy-routing"
