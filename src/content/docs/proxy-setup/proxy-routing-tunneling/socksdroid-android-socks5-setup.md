@@ -25,6 +25,8 @@ related:
 
 To set up SocksDroid, enter your SOCKS5 server, port and (if required) username and password, flip the switch in the top bar and accept Android's VPN prompt. It routes apps through the proxy without root on Android 5.0 or newer. It speaks SOCKS5 only, so an HTTP proxy port will not work.
 
+Tested on 2026-12-23: SocksDroid 1.0.4, Android 16 emulator, against a local authenticated test proxy. The test covered authentication, the switch, per-app rules, DNS and one UDP packet, not IPv6, UDP Forwarding, Connect on Boot, mobile handover or a physical phone.
+
 ## Download SocksDroid
 
 Get it from the [releases page of `bndeff/socksdroid`](https://github.com/bndeff/socksdroid/releases), an updated open-source fork of the original PeterCxy app (package `net.typeblog.socks`). When we checked on 2026-12-23, the latest release was 1.0.4, with `socksdroid-1.0.4.apk` attached. The project describes itself as in maintenance mode: fixes and compatibility updates, no new features.
@@ -49,9 +51,11 @@ Then, with the SocksDroid switch off:
 4. Under **Authentication**, tick **Username & Password Authentication** and fill in **Username** and **Password**. Leave it unticked only if your proxy accepts your IP without credentials.
 5. Turn on the switch in the top bar and accept Android's VPN request.
 
+![SocksDroid profile screen with server 203.0.113.10, port 1080, Username & Password Authentication ticked, user proxy_user and a masked password](../../../../assets/screenshots/android-socksdroid-profile-auth.png)
+
 Changes made while connected do not apply until you switch off and on again.
 
-The VPN key icon only shows that the local tunnel started. It does not prove that the server accepted your credentials, so always run the check below.
+The VPN key icon only shows that the local tunnel started. With a wrong password, the switch stayed on and the app showed no error, while the proxy rejected every connection. Always run the check below.
 
 ## Per-app proxy
 
@@ -60,25 +64,32 @@ The VPN key icon only shows that the local tunnel started. It does not prove tha
 3. In **App List**, enter one package name per line, such as `com.android.chrome`.
 4. Reconnect.
 
+![SocksDroid Advanced settings with Route, DNS Server, DNS Port (TCP), Per-app Proxy ticked, Bypass Mode unticked and App List](../../../../assets/screenshots/android-socksdroid-per-app-settings.png)
+
 With `adb` you can list installed third-party packages:
 
 ```bash
 adb shell pm list packages -3 | sort
 ```
 
-Check the spelling: SocksDroid skips a name Android does not recognize without telling you, so that app is not treated the way you intended.
+Check the spelling: SocksDroid skips a name Android does not recognize without telling you. In our test with **Bypass Mode** unticked and only a misspelled name in the list, no app was routed through the proxy, although the switch stayed on.
 
 ## Other settings
 
 | Setting | What it does |
 |---|---|
 | **Route** | **All (Default)** sends all IPv4 traffic into the tunnel; **Non-Chinese IPs** leaves some address ranges direct |
-| **DNS Server**, **DNS Port (TCP)** | Upstream DNS server, `8.8.8.8` port `53` by default, queried over TCP |
+| **DNS Server**, **DNS Port (TCP)** | Server used by SocksDroid's own DNS helper over TCP, `8.8.8.8` port `53` by default. See the DNS note below |
 | **IPv6** | Also captures IPv6; enable only if your SOCKS5 server can reach IPv6 |
-| **UDP Forwarding** | Needs a `badvpn-udpgw` service running on the server side, default `127.0.0.1:7300`. It is not standard SOCKS5 UDP relay, so leave it off unless you run that service |
+| **UDP Forwarding** | Needs a `badvpn-udpgw` service running on the server side, default `127.0.0.1:7300`. It is not standard SOCKS5 UDP relay, so leave it off unless you run that service. With it off, a test UDP packet from a routed app did not arrive, either through the proxy or directly |
 | **Connect on Boot** | Starts the default profile after a reboot, once VPN permission has been granted |
 
-**About DNS:** in the source code, the DNS helper runs as part of SocksDroid, and SocksDroid excludes itself from the VPN. Expect your lookups to reach the configured DNS server from your own connection, not through the proxy. Do not rely on SocksDroid to hide DNS queries; if the DNS path matters, run a DNS leak test or choose a client that resolves names at the proxy.
+**About DNS:** the path depends on Android's **Private DNS** setting. In our test:
+
+- With Private DNS on **Automatic** (the default), Android sent its lookups over DNS over TLS to `8.8.8.8` port `853` through the tunnel, so the proxy carried them. SocksDroid announces `8.8.8.8` to Android whatever **DNS Server** says. We still captured an occasional plain lookup leaving the device directly.
+- With Private DNS **Off**, lookups left the device directly over TCP port `53`, not through the proxy. SocksDroid's helper asked the configured **DNS Server** and also contacted other name servers directly, because the app excludes itself from the VPN.
+
+If DNS over TLS is unavailable through your proxy, **Automatic** can fall back to plain DNS and take the direct path. Do not rely on SocksDroid to hide DNS queries; if the DNS path matters, run a DNS leak test or choose a client that resolves names at the proxy.
 
 ## Verify the connection
 
@@ -91,10 +102,10 @@ Check the spelling: SocksDroid skips a name Android does not recognize without t
 | Symptom or error | Cause | Fix |
 |---|---|---|
 | Key icon shows but no pages load | HTTP port used, wrong credentials, or authentication left unticked | Use the SOCKS5 port, retype credentials, test with `curl -x socks5h://` |
-| Correct password still rejected and it contains spaces | SocksDroid passes credentials to its helper as space-separated command arguments | Use a password without spaces |
+| The switch turns itself off and the password contains a space | SocksDroid passes credentials to its helper as space-separated command arguments, and the tunnel did not start in our test | Use a password without spaces |
 | Edited server but traffic behaves as before | The running tunnel keeps the old settings | Switch off, then on |
 | A listed app is not routed (or not excluded) | The package name is misspelled and was skipped | Copy the name from `adb shell pm list packages` |
-| Calls, games or QUIC sites fail | UDP is not forwarded without `badvpn-udpgw` | Keep those apps out of the tunnel with the per-app list |
+| Calls or games fail | UDP is not forwarded without `badvpn-udpgw` | Keep those apps out of the tunnel with the per-app list |
 | "Failed to add profile" | A profile with that name already exists | Choose another name |
 | Another VPN disconnects | Android runs one VPN per user profile | Disconnect one before starting the other |
 | Tunnel stops after the phone has been idle | Battery management ended the app | Set SocksDroid's battery use to unrestricted |

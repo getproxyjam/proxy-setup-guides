@@ -27,7 +27,7 @@ The app ships with an empty server list because it provides the local routing cl
 | Requirement | Native OS Wi-Fi Proxy | SocksDroid (Android) | Super Proxy (Android & iOS) |
 |---|---|---|---|
 | Works on cellular data (4G/5G) | No | Yes | Yes |
-| Authenticated HTTP `CONNECT` proxy | Partial (browser prompts on iOS; no fields on Android) | No | Yes |
+| Authenticated HTTP `CONNECT` proxy | Partial (browser prompts on iOS; no fields on Android, where Chrome prompts) | No | Yes |
 | Authenticated SOCKS5 proxy | No | Yes | Yes |
 | App picker for per-app bypass (Android) | No | Manual package names | Visual app list |
 | Free download on Google Play & App Store | Built in | GitHub releases | Google Play & App Store (with optional in-app upgrades) |

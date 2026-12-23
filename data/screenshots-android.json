@@ -1,0 +1,20 @@
+[
+  {
+    "guide": "src/content/docs/proxy-setup/proxy-routing-tunneling/socksdroid-android-socks5-setup.md",
+    "file": "src/assets/screenshots/android-socksdroid-profile-auth.png",
+    "alt": "SocksDroid profile screen with server 203.0.113.10, port 1080, Username & Password Authentication ticked, user proxy_user and a masked password",
+    "after_heading": "Set up a SOCKS5 profile"
+  },
+  {
+    "guide": "src/content/docs/proxy-setup/proxy-routing-tunneling/socksdroid-android-socks5-setup.md",
+    "file": "src/assets/screenshots/android-socksdroid-per-app-settings.png",
+    "alt": "SocksDroid Advanced settings with Route, DNS Server, DNS Port (TCP), Per-app Proxy ticked, Bypass Mode unticked and App List",
+    "after_heading": "Per-app proxy"
+  },
+  {
+    "guide": "src/content/docs/proxy-setup/desktop-mobile-setup/android-wifi-proxy-setup.md",
+    "file": "src/assets/screenshots/android-wifi-manual-proxy-dialog.png",
+    "alt": "Android 16 Wi-Fi proxy dialog set to Manual with hostname 203.0.113.10, port 8080 and a comma separated bypass list",
+    "after_heading": "Configure a Wi-Fi proxy in Settings"
+  }
+]
