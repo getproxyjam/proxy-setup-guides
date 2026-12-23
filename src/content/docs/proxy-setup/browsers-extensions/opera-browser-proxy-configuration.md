@@ -5,7 +5,7 @@ section: "browsers-extensions"
 slug: "proxy-setup/browsers-extensions/opera-browser-proxy-configuration"
 primary_keyword: "opera proxy settings"
 search_intent: "informational"
-last_reviewed: "2026-12-16"
+last_reviewed: "2026-12-23"
 sources:
   - "https://help.opera.com/en/"
   - "https://chromium.googlesource.com/chromium/src/+/main/net/docs/proxy.md"
@@ -29,13 +29,15 @@ This guide focuses on getting Opera and Opera GX onto a proxy you control. Opera
 
 The built-in VPN is convenient for casual browsing, but it is managed by Opera and offers only the choices Opera exposes. It does not accept a custom host and port, does not support your proxy credentials, and does not let you use a specific IP from a provider dashboard. It is also limited to the browser rather than the operating system, and some Opera features and websites may treat it differently from a regular proxy.
 
-You can keep the VPN available for general browsing, but turn it off when you are testing or relying on your own proxy. Running both at once can make it unclear which route a request used, and some configurations conflict or stack in ways that are hard to diagnose.
+You can keep the VPN available for general browsing, but turn it off (**Settings > VPN > Enable VPN**) when you are testing or relying on your own proxy. Running both at once can make it unclear which route a request used, and some configurations conflict or stack in ways that are hard to diagnose.
 
 ## Method 1: follow the operating system proxy
 
 Opera uses the system proxy by default. On Windows, open Settings, Network and Internet, Proxy, and use Manual proxy setup. On macOS, open System Settings, Network, open the active connection's details, and go to Proxies. On Linux, configure the desktop environment's proxy panel or launch Opera with environment variables such as `http_proxy` and `https_proxy`.
 
-Opera also provides a direct shortcut to the relevant panel. Open `opera://settings/system` and look for the button that opens your computer's proxy settings. That button does not create an Opera-specific proxy; it opens the operating system dialog, which is a useful reminder that the setting is shared. Other apps on the machine will follow the same proxy if they respect system settings.
+Opera also provides a direct shortcut to the relevant panel. Open `opera://settings/system` and click **Open your computer's proxy settings**. That button does not create an Opera-specific proxy; it opens the operating system dialog, which is a useful reminder that the setting is shared. Other apps on the machine will follow the same proxy if they respect system settings.
+
+![Opera Settings, System page on Linux with the Open your computer's proxy settings row](../../../../assets/screenshots/desktop-opera-settings-system.png)
 
 If the proxy requires a username and password, the operating system dialog may not offer fields for credentials. On Windows, Opera typically shows an authentication prompt when the proxy first requests it. Whether the credentials are remembered depends on the platform and the proxy challenge type. For endpoints with credentials, test the first page load carefully and be ready to re-enter them after restarting.
 
@@ -61,9 +63,11 @@ Linux:
 opera --proxy-server="socks5://proxy.example.com:1080"
 ```
 
-Match the scheme to the proxy listener: `http://` for a standard HTTP proxy, `https://` if the provider offers TLS to the proxy itself, and `socks5://` for SOCKS5. Add bypass entries with `--proxy-bypass-list="localhost;127.0.0.1;*.internal"` when local resources should go direct.
+Match the scheme to the proxy listener: `http://` for a standard HTTP proxy, `https://` if the provider offers TLS to the proxy itself, and `socks5://` for SOCKS5. Opera cannot send a username and password to a SOCKS5 proxy: a SOCKS5 endpoint that requires them fails with `ERR_SOCKS_CONNECTION_FAILED`. Use the HTTP listener, or SOCKS5 with IP allowlisting. Add bypass entries with `--proxy-bypass-list="localhost;127.0.0.1;*.internal"` when local resources should go direct.
 
-The flag does not accept credentials the way a command-line tool does. When the proxy challenges a request, Opera will prompt for a username and password. If you want a persistent browser-only setup with authentication, put the flag in a dedicated shortcut or launcher script and keep in mind that you may still need to authenticate each session. Do not store a password in the shortcut path in plain text.
+The flag does not accept credentials the way a command-line tool does. When the proxy challenges a request, Opera shows a **Please Sign In** dialog. A wrong password brings the empty dialog back without an error message. If you want a persistent browser-only setup with authentication, put the flag in a dedicated shortcut or launcher script and keep in mind that you may still need to authenticate each session. Do not store a password in the shortcut path in plain text.
+
+![Opera Please Sign In dialog for the proxy http://203.0.113.10:8080 with user name proxy_user and a masked password](../../../../assets/screenshots/desktop-opera-proxy-login.png)
 
 ## Method 3: use a proxy extension
 
@@ -77,11 +81,14 @@ Extensions can also use PAC files and hostname rules. That is handy when only a 
 
 Open a fresh tab and visit `https://api.ipify.org` or `https://ipinfo.io/json`. The returned address should match the proxy endpoint listed by your provider, not your regular connection address. Also confirm that Opera's VPN is off, otherwise your test may show an Opera VPN address instead of your proxy's address.
 
+Tested on 2026-12-23: Opera 142.0.6098.63 on Linux, against a local authenticated test proxy. The test covered the launch flag, environment variables, the sign-in dialog and the settings pages, not extensions, the VPN connection, Opera GX, Windows or macOS.
+
 ## Common errors
 
 | Symptom or error | Cause | Fix |
 |---|---|---|
 | The IP page shows an address that is neither yours nor the proxy's | Opera's built-in VPN is on | Turn the VPN off and reload |
+| `ERR_SOCKS_CONNECTION_FAILED` | The SOCKS5 endpoint requires a login, which Opera cannot send | Use the HTTP listener, or allowlist your IP |
 | Launch flag has no effect | Opera is still running, possibly in the background | Quit completely and relaunch |
 
 If none of these applies, test the same endpoint with `curl -x http://user:pass@host:port https://api.ipify.org`. A failure there points to the endpoint rather than the browser.

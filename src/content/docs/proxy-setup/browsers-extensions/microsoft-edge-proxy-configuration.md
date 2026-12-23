@@ -5,7 +5,7 @@ section: "browsers-extensions"
 slug: "proxy-setup/browsers-extensions/microsoft-edge-proxy-configuration"
 primary_keyword: "microsoft edge proxy settings"
 search_intent: "informational"
-last_reviewed: "2026-12-16"
+last_reviewed: "2026-12-23"
 sources:
   - "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies"
   - "https://chromium.googlesource.com/chromium/src/+/main/net/docs/proxy.md"
@@ -25,7 +25,9 @@ Microsoft Edge is built on Chromium, and that inheritance explains most of its p
 
 This is the default and the simplest path. On Windows, open Settings, go to Network and Internet, then Proxy. Under Manual proxy setup, turn on the proxy switch and enter the address and port. On macOS, open System Settings, select Network, open the active connection's details, and use the Proxies tab.
 
-Edge also provides a shortcut to the right panel. Open `edge://settings/system` and find the button that opens your computer's proxy settings. The same button exists in other Chromium browsers, so it is a reliable way to reach the operating system dialog without hunting through menus.
+Edge also provides a shortcut to the right panel. Open `edge://settings/system`, which shows **System and performance**, click **System**, then **Open proxy settings**. These are the labels in Edge 159 on Linux; wording can differ on other platforms and versions.
+
+![Microsoft Edge Settings on Linux, System and performance then System, with the Open proxy settings row](../../../../assets/screenshots/desktop-edge-settings-proxy.png)
 
 The tradeoff is scope. A system proxy sends traffic from Edge and from any other application that respects system settings. Mail clients, update services, and command-line tools may suddenly use the same address. If you only want browser traffic to leave through a proxy, use a command-line flag or an extension instead.
 
@@ -43,9 +45,11 @@ On macOS:
 open -a "Microsoft Edge" --args --proxy-server="http://proxy.example.com:8080"
 ```
 
-For a SOCKS5 endpoint without a login, use `socks5://proxy.example.com:1080`. The scheme matters: if you omit it, Chromium assumes HTTP. To exclude local or internal hosts from the tunnel, add `--proxy-bypass-list="localhost;127.0.0.1;*.internal.example"`. Semantically, `--proxy-server` overrides the system proxy for that browser process only.
+For a SOCKS5 endpoint without a login, use `socks5://proxy.example.com:1080`. Edge cannot send a username and password over SOCKS5: a SOCKS5 endpoint that requires them fails with `ERR_SOCKS_CONNECTION_FAILED`. The scheme matters: if you omit it, Chromium assumes HTTP. To exclude local or internal hosts from the tunnel, add `--proxy-bypass-list="localhost;127.0.0.1;*.internal.example"`. Semantically, `--proxy-server` overrides the system proxy for that browser process only.
 
-One limitation catches people out. The flag does not carry a username and password. If your proxy requires authentication, Edge will show a credential prompt, and you need to enter the credentials each time the browser starts. A proxy profile or extension is more practical for authenticated endpoints. If you already have a dedicated proxy from a provider such as [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=microsoft-edge-proxy-configuration), check whether it authenticates by username and password or by IP allowlist before choosing the launch-flag method.
+One limitation catches people out. The flag does not carry a username and password. If your proxy requires authentication, Edge shows a **Sign in to access this site** dialog and offers to save the password after a successful sign-in. If you decline, be ready to enter it again after a restart. A wrong password brings the empty dialog back without an error message. A proxy profile or extension can be more practical for authenticated endpoints. If you already have a dedicated proxy from a provider such as [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=microsoft-edge-proxy-configuration), check whether it authenticates by username and password or by IP allowlist before choosing the launch-flag method.
+
+![Microsoft Edge sign-in dialog for the proxy http://203.0.113.10:8080 with user name proxy_user and a masked password](../../../../assets/screenshots/desktop-edge-proxy-login.png)
 
 You can make the flag persistent by editing the Edge shortcut's Target field, or by creating a launcher script. Remember that an Edge update or a re-created shortcut may discard the edit.
 
@@ -69,11 +73,13 @@ Open a new tab and visit an IP echo page such as `https://api.ipify.org` or `htt
 
 1. Confirm the proxy host and port by testing them outside Edge, for example with `curl -x http://user:pass@host:port https://api.ipify.org`.
 2. Make sure the proxy scheme matches the port. A SOCKS5 port used with `http://` fails quietly in some interfaces.
-3. Check `edge://settings/system` to see whether a system proxy is still active and contradicting the launch flag.
+3. Quit every Edge process and relaunch, so that the launch flag is really applied.
 4. Look at `edge://policy` for an overriding policy.
 5. For extensions, confirm the intended profile is active and that the target site does not match a direct rule.
 
 A 407 response in the network log means the proxy was reached but rejected the credentials. A connection timeout usually means the host, port, or firewall is wrong, or the provider requires your public IP to be allowlisted.
+
+Tested on 2026-12-23: Microsoft Edge 159.0.4402.72 on Linux, against a local authenticated test proxy. The test covered the launch flag, the sign-in dialog and the settings path, not extensions, policies, Windows or macOS.
 
 ## InPrivate windows and multiple profiles
 
@@ -85,7 +91,7 @@ Proxies change the network path; they do not change a site's terms of service or
 
 **Does Edge have its own built-in proxy settings?** Edge exposes a button that opens the operating system proxy dialog. Its own controls are Chromium launch flags, extensions, and enterprise policies.
 
-**Can I use SOCKS5 with Edge?** Yes. Pass a `socks5://` URL to `--proxy-server`, or choose SOCKS5 in an extension profile. Chromium sends DNS queries through SOCKS5 proxies, so name resolution follows the exit location.
+**Can I use SOCKS5 with Edge?** Yes, without a username and password. Pass a `socks5://` URL to `--proxy-server`, or choose SOCKS5 in an extension profile. Chromium sends DNS queries through SOCKS5 proxies, so name resolution follows the exit location.
 
 **Why does the flag stop working after I sign out?** Launch flags apply only to the process started with them. If you start Edge from the taskbar, the flag is absent. Use a dedicated shortcut or launcher.
 

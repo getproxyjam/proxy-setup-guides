@@ -5,7 +5,7 @@ section: "browsers-extensions"
 slug: "proxy-setup/browsers-extensions/vivaldi-browser-proxy-configuration"
 primary_keyword: "vivaldi proxy settings"
 search_intent: "informational"
-last_reviewed: "2026-12-16"
+last_reviewed: "2026-12-23"
 sources:
   - "https://help.vivaldi.com/"
   - "https://chromium.googlesource.com/chromium/src/+/main/net/docs/proxy.md"
@@ -25,7 +25,7 @@ Because Vivaldi adds features standard Chromium browsers do not expose, such as 
 
 ## Find Vivaldi's proxy control
 
-Open Vivaldi's Settings and go to Network (the exact sidebar label may read Network or System depending on version and platform). There you will find a Proxy settings button. On Windows this typically opens the system Internet Options or Settings proxy dialog. On macOS it leads to the macOS network proxy panel, and on Linux it reflects the desktop environment's proxy configuration or offers a settings page for it.
+Do not expect a proxy field in Vivaldi's own settings. In Vivaldi 8.3 on Linux, **Settings > Network** holds DNS over HTTPS and browser brand options, with no proxy button. Open `vivaldi://settings/system` instead and click **Open your computer's proxy settings**. That opens the operating system's proxy configuration; without a supported desktop environment, it opens a Proxy Configuration Help page that points to command line flags and environment variables.
 
 This is the important conceptual point: entering an address in that dialog changes the proxy for the operating system and for every application that reads system settings. Other browsers, package managers, and background services may start using the same endpoint. That is fine if you want a machine-wide route. If you want Vivaldi alone to use a proxy, skip the system dialog and use one of the methods below.
 
@@ -37,7 +37,7 @@ On macOS, open System Settings, Network, select the active interface, open Detai
 
 On Linux, the proxy comes from the desktop environment. GNOME and KDE expose their own proxy panels, and independent desktop setups may need environment variables such as `http_proxy` and `https_proxy` when launching Vivaldi. Since those variables are inherited by processes started from a terminal, they affect other programs launched the same way.
 
-Username and password handling varies by platform dialog. Some versions prompt once on the first request, while others require a separate credentials dialog. If the endpoint is a static residential proxy from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=vivaldi-browser-proxy-configuration), test both the authenticated host and port combination and any IP-allowlist option your plan describes, and watch for repeated 407 prompts.
+The operating system dialog may have no place for a username and password, in which case Vivaldi asks for them on the first request. If the endpoint is a static residential proxy from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=vivaldi-browser-proxy-configuration), test both the authenticated host and port combination and any IP-allowlist option your plan describes, and watch for repeated 407 prompts.
 
 ## Method B: Chromium launch flags
 
@@ -59,9 +59,11 @@ On Linux, where the binary may be `vivaldi` or `vivaldi-stable`:
 vivaldi --proxy-server="socks5://proxy.example.com:1080"
 ```
 
-Add `--proxy-bypass-list="localhost;127.0.0.1;*.local"` to keep internal names on a direct connection. The scheme determines the protocol: `http://`, `https://` for a TLS connection to the proxy, or `socks5://`. Omitting a scheme makes Chromium default to HTTP, which fails against a SOCKS5 port.
+Vivaldi cannot send a username and password to a SOCKS5 proxy: a SOCKS5 endpoint that requires them fails with `ERR_SOCKS_CONNECTION_FAILED`. Add `--proxy-bypass-list="localhost;127.0.0.1;*.local"` to keep internal names on a direct connection. The scheme determines the protocol: `http://`, `https://` for a TLS connection to the proxy, or `socks5://`. Omitting a scheme makes Chromium default to HTTP, which fails against a SOCKS5 port.
 
-Flags apply to that browser process only, so a shortcut edited to include the flag is the usual way to make them persistent. This method does not accept embedded credentials in the URL in the way a terminal tool does. Expect Vivaldi to ask for authentication when the proxy challenges a request. For endpoints that require a login on every start, an extension profile is usually more comfortable.
+Flags apply to that browser process only, so a shortcut edited to include the flag is the usual way to make them persistent. This method does not accept embedded credentials in the URL in the way a terminal tool does. Vivaldi shows a **Sign in** dialog when the proxy challenges a request. A wrong password brings the empty dialog back without an error message. For endpoints that require a login on every start, an extension profile is usually more comfortable.
+
+![Vivaldi Sign in dialog for the proxy http://203.0.113.10:8080 with user name proxy_user and a masked password](../../../../assets/screenshots/desktop-vivaldi-proxy-login.png)
 
 ## Method C: extension-managed proxy profiles
 
@@ -73,13 +75,16 @@ Remember that the extension controls browser requests under the permissions it w
 
 ## Verify which exit IP is in use
 
-Open a new tab and load an IP echo service such as `https://api.ipify.org` or `https://ipinfo.io/json`. Note the address, then compare it with the proxy details in the provider dashboard. If it matches your regular connection address, the route is not active.
+Vivaldi 8.3 also has a **VPN** button next to the address field; keep that VPN disconnected while you test your own proxy. Open a new tab and load an IP echo service such as `https://api.ipify.org` or `https://ipinfo.io/json`. Note the address, then compare it with the proxy details in the provider dashboard. If it matches your regular connection address, the route is not active.
+
+Tested on 2026-12-23: Vivaldi 8.3.4191.64 on Linux, against a local authenticated test proxy. The test covered the launch flag, the sign-in dialog and the settings pages, not extensions, Mail, Calendar, Windows or macOS.
 
 ## Common errors
 
 | Symptom or error | Cause | Fix |
 |---|---|---|
 | Tabs use the proxy but Vivaldi Mail or Calendar do not seem to | Extension routing covers only the requests it controls | Test each feature; use a system proxy if all of them must share the route |
+| `ERR_SOCKS_CONNECTION_FAILED` | The SOCKS5 endpoint requires a login, which Vivaldi cannot send | Use the HTTP listener, or allowlist your IP |
 | Another Vivaldi profile does not get its own route | Profiles share the browser process and its proxy settings | Use extension profiles and switch deliberately |
 
 If none of these applies, test the same endpoint with `curl -x http://user:pass@host:port https://api.ipify.org`. A failure there points to the endpoint rather than the browser.

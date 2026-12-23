@@ -1,0 +1,86 @@
+[
+  {
+    "guide": "src/content/docs/proxy-setup/browsers-extensions/brave-browser-proxy-configuration.md",
+    "file": "src/assets/screenshots/desktop-brave-settings-system.png",
+    "alt": "Brave Settings, System page on Linux with the Open your computer's proxy settings row",
+    "after_heading": "Check the default: system or environment proxy"
+  },
+  {
+    "guide": "src/content/docs/proxy-setup/browsers-extensions/brave-browser-proxy-configuration.md",
+    "file": "src/assets/screenshots/desktop-brave-proxy-login.png",
+    "alt": "Brave Sign in dialog for the proxy http://203.0.113.10:8080 with user name proxy_user and a masked password",
+    "after_heading": "Use a launch flag for a Brave-only proxy"
+  },
+  {
+    "guide": "src/content/docs/proxy-setup/browsers-extensions/microsoft-edge-proxy-configuration.md",
+    "file": "src/assets/screenshots/desktop-edge-settings-proxy.png",
+    "alt": "Microsoft Edge Settings on Linux, System and performance then System, with the Open proxy settings row",
+    "after_heading": "Option 1: follow the system proxy"
+  },
+  {
+    "guide": "src/content/docs/proxy-setup/browsers-extensions/microsoft-edge-proxy-configuration.md",
+    "file": "src/assets/screenshots/desktop-edge-proxy-login.png",
+    "alt": "Microsoft Edge sign-in dialog for the proxy http://203.0.113.10:8080 with user name proxy_user and a masked password",
+    "after_heading": "Option 2: launch Edge with a proxy flag"
+  },
+  {
+    "guide": "src/content/docs/proxy-setup/browsers-extensions/opera-browser-proxy-configuration.md",
+    "file": "src/assets/screenshots/desktop-opera-settings-system.png",
+    "alt": "Opera Settings, System page on Linux with the Open your computer's proxy settings row",
+    "after_heading": "Method 1: follow the operating system proxy"
+  },
+  {
+    "guide": "src/content/docs/proxy-setup/browsers-extensions/opera-browser-proxy-configuration.md",
+    "file": "src/assets/screenshots/desktop-opera-proxy-login.png",
+    "alt": "Opera Please Sign In dialog for the proxy http://203.0.113.10:8080 with user name proxy_user and a masked password",
+    "after_heading": "Method 2: start Opera with a proxy flag"
+  },
+  {
+    "guide": "src/content/docs/proxy-setup/browsers-extensions/vivaldi-browser-proxy-configuration.md",
+    "file": "src/assets/screenshots/desktop-vivaldi-proxy-login.png",
+    "alt": "Vivaldi Sign in dialog for the proxy http://203.0.113.10:8080 with user name proxy_user and a masked password",
+    "after_heading": "Method B: Chromium launch flags"
+  },
+  {
+    "guide": "src/content/docs/proxy-setup/browsers-extensions/yandex-browser-proxy-configuration.md",
+    "file": "src/assets/screenshots/desktop-yandex-settings-proxy.png",
+    "alt": "Yandex Browser Settings, System page with the Network section and the Proxy server settings link",
+    "after_heading": "Option 1: use Yandex Browser's system proxy button"
+  },
+  {
+    "guide": "src/content/docs/proxy-setup/browsers-extensions/yandex-browser-proxy-configuration.md",
+    "file": "src/assets/screenshots/desktop-yandex-proxy-login.png",
+    "alt": "Yandex Browser Sign in dialog for the proxy http://203.0.113.10:8080 with user name proxy_user and a masked password",
+    "after_heading": "Option 2: launch Yandex Browser with Chromium flags"
+  },
+  {
+    "guide": "src/content/docs/proxy-setup/scripting-workflow-automation/postman-proxy-configuration.md",
+    "file": "src/assets/screenshots/desktop-postman-proxy-settings.png",
+    "alt": "Postman Settings, Proxy tab with a custom proxy configuration for server 203.0.113.10 port 8080, Proxy Auth on, user proxy_user and a masked password",
+    "after_heading": "Use the system proxy or a custom proxy"
+  },
+  {
+    "guide": "src/content/docs/proxy-setup/proxy-routing-tunneling/throne-proxy-client-tun-dns.md",
+    "file": "src/assets/screenshots/desktop-throne-profile.png",
+    "alt": "Throne profile dialog with type HTTP, address 203.0.113.10, port 8080, user proxy_user and dots typed in place of the password",
+    "after_heading": "Adding a proxy profile"
+  },
+  {
+    "guide": "src/content/docs/proxy-setup/messaging-apps/telegram-mtproto-socks5-proxy.md",
+    "file": "src/assets/screenshots/desktop-telegram-socks5-form.png",
+    "alt": "Telegram Desktop Edit proxy dialog with SOCKS5 selected, hostname 203.0.113.10, port 1080, user proxy_user and a masked password",
+    "after_heading": "Add a proxy on Telegram Desktop"
+  },
+  {
+    "guide": "src/content/docs/proxy-setup/messaging-apps/telegram-mtproto-socks5-proxy.md",
+    "file": "src/assets/screenshots/desktop-telegram-proxy-online.png",
+    "alt": "Telegram Desktop Proxy settings with Use custom proxy selected and the SOCKS5 entry 203.0.113.10:1080 shown as online",
+    "after_heading": "Add a proxy on Telegram Desktop"
+  },
+  {
+    "guide": "src/content/docs/proxy-setup/desktop-mobile-setup/linux-desktop-proxy-setup.md",
+    "file": "src/assets/screenshots/desktop-gnome-network-proxy.png",
+    "alt": "GNOME Settings Proxy page in Manual mode with HTTP and HTTPS proxy 203.0.113.10 port 8080",
+    "after_heading": "GNOME Settings"
+  }
+]

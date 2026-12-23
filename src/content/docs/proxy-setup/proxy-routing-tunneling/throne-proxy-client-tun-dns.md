@@ -5,7 +5,7 @@ section: "proxy-routing-tunneling"
 slug: "proxy-setup/proxy-routing-tunneling/throne-proxy-client-tun-dns"
 primary_keyword: "throne proxy"
 search_intent: "informational"
-last_reviewed: "2026-12-16"
+last_reviewed: "2026-12-23"
 sources:
   - "https://github.com/throneproj/Throne"
   - "https://throneproj.github.io/"
@@ -17,7 +17,7 @@ related:
   - "win2socks-transparent-proxy-windows"
 ---
 
-In Throne, create a SOCKS or HTTP(S) profile with your endpoint details, make it active, then use system proxy mode for browsers or TUN mode for programs that ignore proxy settings. Verify both the exit IP and the DNS resolvers afterwards.
+In Throne, create a Socks or HTTP profile with your endpoint details, make it active, then use system proxy mode for browsers or TUN mode for programs that ignore proxy settings. Verify both the exit IP and the DNS resolvers afterwards.
 
 Throne is a cross-platform Qt desktop client that continues the NekoRay project after NekoRay was archived. It runs Sing-box as its core with optional Xray support, so it can manage SOCKS5 and HTTP proxies alongside modern protocols from one window. Two routing features matter most: system proxy mode, which points applications at a local port, and TUN mode, which creates a virtual interface so traffic from almost any process can be captured.
 
@@ -25,15 +25,15 @@ This guide focuses on a plain SOCKS5 or HTTP outbound such as an ISP endpoint fr
 
 ## Install and first launch
 
-Download the release for your platform from the Throne GitHub releases page. Windows and Linux builds are portable archives. On macOS the app is unsigned, so the project instructs users to move `Throne.app` to `/Applications` and run `xattr -d com.apple.quarantine /path/to/Throne.app` before the first launch. The app may also ask to install or update its core on first run.
+Download the release for your platform from the Throne GitHub releases page. Windows and Linux have portable archives, and Linux also has `.deb` and `.rpm` packages. On macOS the app is unsigned, so the project instructs users to move `Throne.app` to `/Applications` and run `xattr -d com.apple.quarantine /path/to/Throne.app` before the first launch. The app may also ask to install or update its core on first run.
 
-On Linux, creating a TUN interface requires elevated privileges. Throne can set the core binary with the setuid bit so it can create the interface without running the desktop session as root. The project notes that automatic privilege escalation can be disabled under Basic Settings, Security, but features that need root then stop working until you grant the required capabilities manually.
+On Linux, creating a TUN interface requires elevated privileges. Throne can set the core binary with the setuid bit so it can create the interface without running the desktop session as root. The project notes that automatic privilege escalation can be disabled with **Disable privilege request** under **Settings > Basic Settings > Security**, but features that need root then stop working until you grant the required capabilities manually.
 
 Download only from the `throneproj/Throne` repository and compare checksums if the release page provides them.
 
 ## Adding a proxy profile
 
-Open the server list and choose "New profile" or the plus button, then pick the protocol. For a generic proxy, select SOCKS or HTTP(S) and enter:
+Choose **Program > New profile** (Ctrl+N), or right-click the profile list and choose **New profile**. The **Type** field starts on **Auto Selector**, so change it to **Socks** or **HTTP** for a generic proxy, then enter:
 
 | Field | Value |
 |---|---|
@@ -42,15 +42,19 @@ Open the server list and choose "New profile" or the plus button, then pick the 
 | Port | The assigned port |
 | Username / Password | Endpoint credentials, if authentication is enabled |
 
-For a ProxyJam ISP endpoint, take host, port, username, and password from the dashboard. Save the profile, then use the latency test in the server row to confirm that Throne can reach the proxy. If the test fails, check the port and credentials before changing routing settings.
+For a ProxyJam ISP endpoint, take host, port, username, and password from the dashboard. The dialog shows the password as plain text (we typed dots for the screenshot), so mind who can see your screen. Click **OK**, then right-click the profile and choose **Test > URL test** to confirm that Throne can reach the proxy: the **Latency** column shows a time in milliseconds. With a wrong password it shows **Unknown** and the **Logs** tab says `authentication required`. Check the port and credentials before changing routing settings.
+
+![Throne profile dialog with type HTTP, address 203.0.113.10, port 8080, user proxy_user and dots typed in place of the password](../../../../assets/screenshots/desktop-throne-profile.png)
+
+To use the profile, select it and press Enter or the start button.
 
 For subscription links or share URIs, use the import option. Confirm the imported profile type matches the credential format, because the wrong protocol fails at handshake time with an unhelpful error.
 
 ## System proxy versus TUN mode
 
-System proxy mode is the default and the least invasive. Throne starts a local mixed or SOCKS listener and updates the operating system proxy settings to point at it. Browsers and many desktop apps honor those settings, while apps that ignore system proxy settings, such as some command-line tools, games, and background services, connect directly.
+System proxy mode is the least invasive. Tick **System proxy** at the top of the window; it is off on first launch. Throne runs a local mixed listener (shown as `Mixed: 127.0.0.1:2080` in the status bar) and updates the operating system proxy settings to point at it. Browsers and many desktop apps honor those settings, while apps that ignore system proxy settings, such as some command-line tools, games, and background services, connect directly.
 
-TUN mode creates a virtual adapter and routes IP packets through the core. That captures traffic from processes regardless of whether they support proxies. Enable TUN from the main window after selecting the active profile. Expect these tradeoffs:
+TUN mode creates a virtual adapter and routes IP packets through the core. That captures traffic from processes regardless of whether they support proxies. Tick **Tun mode** in the main window after selecting the active profile. Expect these tradeoffs:
 
 - **Privileges:** TUN needs administrator or root rights at least once to create the adapter. On Windows the core uses a TUN driver; on Linux it creates a tun device.
 - **Scope:** TUN affects the whole machine unless you configure route rules or split tunneling, so a broken profile can interrupt general connectivity until you disable it.
@@ -68,6 +72,8 @@ Throne also offers "System DNS", which changes the operating system resolver. Th
 
 ## Verify the tunnel and check for leaks
 
+Before changing system settings, you can check the local listener from a terminal with `curl -x http://127.0.0.1:2080 https://api.ipify.org`.
+
 1. With the profile active, open an IP echo page and compare the address with the proxy IP in your ProxyJam dashboard.
 2. Run a DNS leak test in the same browser. The resolvers should belong to your configured DNS path, not your ISP or router.
 3. With TUN on, run `curl https://api.ipify.org` in a terminal. If it shows your real address, a routing rule sent it direct or the app bypassed the tunnel.
@@ -75,12 +81,14 @@ Throne also offers "System DNS", which changes the operating system resolver. Th
 
 If DNS leaks while the IP is correct, inspect the routing profile for a DNS rule pointing to a local resolver, and check whether the core sends names remotely. Browsers with their own secure DNS settings may bypass system DNS entirely, so test consistently.
 
+Tested on 2026-12-23: Throne 1.4.7 on Linux, against a local authenticated test proxy. The test covered an HTTP profile, the URL test, a wrong password and the local listener. TUN mode, the system proxy switch, DNS behavior, Windows and macOS were not tested.
+
 ## Common errors
 
 | Symptom or error | Cause | Fix |
 |---|---|---|
 | macOS will not open `Throne.app` | The unsigned build is quarantined | Move it to `/Applications` and remove the quarantine attribute as described above |
-| TUN toggle fails on Linux | Automatic privilege escalation is disabled or the core lacks capabilities | Re-enable it under Basic Settings, Security, or grant the capabilities |
+| TUN toggle fails on Linux | Automatic privilege escalation is disabled or the core lacks capabilities | Untick **Disable privilege request** under **Basic Settings > Security**, or grant the capabilities |
 | Offline after Throne was force-quit | The system proxy still points at the closed local port | Reopen Throne, enable system proxy, then disable it normally |
 | Browser is proxied but a terminal or game is not | System proxy mode only reaches software that reads it | Use TUN mode |
 | Antivirus warns after enabling **System DNS** | The option edits the operating system resolver | Leave it off unless your TUN profile needs it, and note the old DNS servers |

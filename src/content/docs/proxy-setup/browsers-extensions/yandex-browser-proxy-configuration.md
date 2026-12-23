@@ -5,7 +5,7 @@ section: "browsers-extensions"
 slug: "proxy-setup/browsers-extensions/yandex-browser-proxy-configuration"
 primary_keyword: "yandex browser proxy settings"
 search_intent: "informational"
-last_reviewed: "2026-12-16"
+last_reviewed: "2026-12-23"
 sources:
   - "https://browser.yandex.com/help/"
   - "https://chromium.googlesource.com/chromium/src/+/main/net/docs/proxy.md"
@@ -24,7 +24,9 @@ A proxy configured through that button applies to Yandex Browser and to other ap
 
 ## Option 1: use Yandex Browser's system proxy button
 
-Open the Yandex Browser menu and choose Settings. In the left sidebar, switch to System (the Russian interface labels it "Системные"). Find the Network section and click Proxy server settings.
+Open the Yandex Browser menu and choose Settings. In the left sidebar, switch to **System** (the Russian interface labels it "Системные"). Find the **Network** section and click **Proxy server settings**. On Linux without a supported desktop environment, the button opens a Proxy Configuration Help page instead of a dialog.
+
+![Yandex Browser Settings, System page with the Network section and the Proxy server settings link](../../../../assets/screenshots/desktop-yandex-settings-proxy.png)
 
 On Windows, a window opens with a Connections tab. Click LAN settings, tick the box to use a proxy server for your LAN, and enter the address and port. If your provider gave you a list of exceptions for local addresses or internal hosts, add them under Advanced. Leave the SOCKS field in that Advanced dialog alone unless you specifically need a SOCKS entry there; mixing HTTP and SOCKS entries in the old Windows dialog is a frequent source of confusion. Save and restart the browser.
 
@@ -50,15 +52,17 @@ macOS example:
 open -a "Yandex Browser" --args --proxy-server="http://proxy.example.com:8080"
 ```
 
-Linux installations differ by package and distribution, so check the binary name or desktop launcher. The general form is:
+The official Linux package installs the `yandex-browser` command:
 
 ```bash
 yandex-browser --proxy-server="socks5://proxy.example.com:1080"
 ```
 
-The scheme must match the proxy listener. `http://` for a normal HTTP proxy, `https://` only if the connection to the proxy itself uses TLS, and `socks5://` for SOCKS5. If you omit the scheme, Chromium assumes HTTP. To keep local addresses off the tunnel, add `--proxy-bypass-list="localhost;127.0.0.1;*.corp.example"`.
+The scheme must match the proxy listener. `http://` for a normal HTTP proxy, `https://` only if the connection to the proxy itself uses TLS, and `socks5://` for SOCKS5. If you omit the scheme, Chromium assumes HTTP. Yandex Browser cannot send a username and password to a SOCKS5 proxy: a SOCKS5 endpoint that requires them fails with `ERR_SOCKS_CONNECTION_FAILED`. To keep local addresses off the tunnel, add `--proxy-bypass-list="localhost;127.0.0.1;*.corp.example"`.
 
-The flag overrides system proxy settings for that browser process only. It does not embed credentials, so Yandex Browser prompts for a username and password when challenged. To make the flag persistent, edit a dedicated shortcut target or create a launcher script. For endpoints that a provider such as [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=yandex-browser-proxy-configuration) supplies with username and password authentication, users often pair the flag with a credential prompt, or switch to an extension if they need multiple profiles.
+The flag overrides system proxy settings for that browser process only. It does not embed credentials, so Yandex Browser shows a **Sign in** dialog when challenged, and a wrong password brings the empty dialog back. After a successful sign-in, version 26.11 saved the login and password automatically and said "Password added to keychain"; remember that on a shared computer. To make the flag persistent, edit a dedicated shortcut target or create a launcher script. For endpoints that a provider such as [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=yandex-browser-proxy-configuration) supplies with username and password authentication, users often pair the flag with a credential prompt, or switch to an extension if they need multiple profiles.
+
+![Yandex Browser Sign in dialog for the proxy http://203.0.113.10:8080 with user name proxy_user and a masked password](../../../../assets/screenshots/desktop-yandex-proxy-login.png)
 
 One caveat: if an administrator policy sets `ProxySettings` on the computer, documentation for Yandex Browser for organisations states that the policy overrides settings passed on the command line. On a managed machine, the flag may appear to do nothing.
 
@@ -74,10 +78,13 @@ The extension acts on requests inside the browser profile. It does not configure
 
 Open a new tab and visit `https://api.ipify.org` or `https://ipinfo.io/json`. Compare the address with the host details from your provider. If the result is your direct address, the proxy is not active.
 
+Tested on 2026-12-23: Yandex Browser 26.11.1.1112 on Linux, against a local authenticated test proxy. The test covered the launch flag, the sign-in dialog and the settings page, not extensions, policies, Windows or macOS.
+
 ## Common errors
 
 | Symptom or error | Cause | Fix |
 |---|---|---|
+| `ERR_SOCKS_CONNECTION_FAILED` | The SOCKS5 endpoint requires a login, which the browser cannot send | Use the HTTP listener, or allowlist your IP |
 | Command-line flag does nothing on a work computer | A `ProxySettings` policy overrides the command line | Check `yandex://policy` |
 | Windows dialog is saved but requests go direct | The entry is under the wrong connection, or an auto-configuration script overrides it | Check **LAN settings** and turn off the script |
 
