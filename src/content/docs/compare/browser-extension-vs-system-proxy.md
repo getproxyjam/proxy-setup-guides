@@ -26,4 +26,16 @@ Use a browser extension when only one browser profile should go through the prox
 - **Extension:** testing a site from another address while other apps stay direct. Read [how to choose a proxy extension](../../proxy-setup/browsers-extensions/choosing-browser-proxy-extension/) first, or see the [ProxyJam browser extension](https://proxyjam.com/browser-extension/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=browser-extension-vs-system-proxy).
 - **System proxy:** a managed workstation or a tool set that reads OS settings. See [Windows](../../proxy-setup/desktop-mobile-setup/windows-system-proxy-setup/) or [macOS](../../proxy-setup/desktop-mobile-setup/macos-network-proxy-setup/).
 
+## When both are set
+
+A proxy extension overrides the system setting inside its own browser profile. Other applications keep following the operating system. If an administrator enforces a proxy through browser policy, the policy wins over the extension. This is a common reason for a browser and a desktop app on the same computer showing different exit addresses.
+
+To see what is in effect:
+
+- **Chrome:** open `chrome://net-internals/#proxy`, and check the extension's own popup.
+- **macOS:** run `scutil --proxy` in Terminal to print the system proxy settings.
+- **Windows:** open **Settings > Network & internet > Proxy**. `netsh winhttp show proxy` prints a separate WinHTTP setting that browsers do not use.
+
+## Limits to know
+
 In Chrome, an extension cannot add username and password authentication to SOCKS5. Use an HTTP endpoint or an IP allowlist, as described in the [Chrome guide](../../proxy-setup/browsers-extensions/google-chrome-proxy-configuration/). Neither method guarantees that all browser traffic, such as WebRTC, takes the proxy. [Check your exit IP](../../proxy-setup/proxy-routing-tunneling/find-ip-address-through-proxy/) after switching.

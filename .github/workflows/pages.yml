@@ -26,6 +26,7 @@ jobs:
       - run: npm ci
       - run: npm run validate
       - run: npm run build
+      - run: python3 scripts/check_site.py
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

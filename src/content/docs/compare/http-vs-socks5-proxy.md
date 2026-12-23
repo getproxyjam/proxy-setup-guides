@@ -15,7 +15,7 @@ related:
 
 Use HTTP when your software expects an HTTP proxy, which covers many system dialogs and package managers. Use SOCKS5 when your software supports it and you work with non-HTTP TCP clients or need UDP relay that your proxy permits. Neither protocol encrypts your traffic by itself.
 
-| | HTTP proxy | SOCKS5 proxy |
+| Property | HTTP proxy | SOCKS5 proxy |
 |---|---|---|
 | What it understands | HTTP requests, plus tunnels opened with `CONNECT` | Connection requests for any TCP protocol |
 | UDP | No general UDP relay | Defined as `UDP ASSOCIATE`; server and client must both support it |
@@ -39,15 +39,15 @@ Each row repeats what the linked guide states. Versions change, so check the gui
 | [Viber](../../proxy-setup/messaging-apps/viber-built-in-proxy-setup/) | No plain HTTP option | Yes | Also lists other tunnel types |
 | [WhatsApp](../../proxy-setup/messaging-apps/whatsapp-in-app-proxy-setup/) | No | No | The in-app field needs a TCP proxy that forwards to WhatsApp |
 | [Postman](../../proxy-setup/scripting-workflow-automation/postman-proxy-configuration/) | Yes | Yes | Choose the type in the dropdown |
-| [apt](../../proxy-setup/scripting-workflow-automation/apt-proxy-configuration/) | Yes | Yes, as `socks5h` | |
+| [apt](../../proxy-setup/scripting-workflow-automation/apt-proxy-configuration/) | Yes | Yes, as `socks5h` | Set in an apt configuration file |
 | [pip](../../proxy-setup/scripting-workflow-automation/pip-proxy-configuration/) | Yes | Unreliable | It failed in the guide's test; use the HTTP port |
-| [GNU Wget 1.x](../../proxy-setup/scraping-data-extraction/wget-proxy-configuration/) | Yes | No | |
-| [HTTPX](../../proxy-setup/scripting-workflow-automation/httpx-proxy-configuration/) | Yes | Yes, optional extra | |
-| [aiohttp](../../proxy-setup/scripting-workflow-automation/aiohttp-proxy-configuration/) | Yes | Through `aiohttp-socks` | |
-| [Go net/http](../../proxy-setup/scripting-workflow-automation/go-net-http-proxy-configuration/) | Yes | Yes | |
+| [GNU Wget 1.x](../../proxy-setup/scraping-data-extraction/wget-proxy-configuration/) | Yes | No | Needs a wrapper such as ProxyChains for SOCKS |
+| [HTTPX](../../proxy-setup/scripting-workflow-automation/httpx-proxy-configuration/) | Yes | Yes, optional extra | Install `httpx[socks]` |
+| [aiohttp](../../proxy-setup/scripting-workflow-automation/aiohttp-proxy-configuration/) | Yes | Through `aiohttp-socks` | Separate package and connector |
+| [Go net/http](../../proxy-setup/scripting-workflow-automation/go-net-http-proxy-configuration/) | Yes | Yes | Built into the standard library |
 | [ProxyChains-NG](../../proxy-setup/proxy-routing-tunneling/proxychains-linux-chain-configuration/) | Yes | Yes | TCP only |
 | [mitmproxy upstream](../../proxy-setup/traffic-inspection-debugging/mitmproxy-upstream-proxy-setup/) | Yes | No | Its SOCKS5 mode listens locally |
-| [Screaming Frog](../../proxy-setup/scraping-data-extraction/screaming-frog-seo-spider-proxy-setup/) | Yes | No | |
+| [Screaming Frog](../../proxy-setup/scraping-data-extraction/screaming-frog-seo-spider-proxy-setup/) | Yes | No | One proxy for the whole application |
 
 ## When to pick which
 
