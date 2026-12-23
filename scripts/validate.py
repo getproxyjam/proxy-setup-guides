@@ -108,6 +108,10 @@ for path in comparisons:
         if not (path.parent / target).is_file() and resolved not in routes and resolved not in section_routes:
             errors.append(f"broken relative link {target}: {rel}")
 
+for path in [*articles, *comparisons, *sorted((ROOT / "src" / "content").rglob("index.md")), *sorted((ROOT / "src" / "components").glob("*.astro"))]:
+    if "utm_" in path.read_text(encoding="utf-8"):
+        errors.append(f"UTM on an internal link (it overwrites the visitor's source in GA): {path.relative_to(ROOT)}")
+
 for path in ROOT.rglob("*"):
     if path.is_file() and path.name == "opencode.json":
         errors.append(f"workspace MCP config present: {path.relative_to(ROOT)}")

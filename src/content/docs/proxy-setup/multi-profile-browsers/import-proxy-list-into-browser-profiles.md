@@ -8,7 +8,7 @@ search_intent: "informational"
 last_reviewed: "2026-12-16"
 sources:
   - "https://www.rfc-editor.org/rfc/rfc1928"
-  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=import-proxy-list-into-browser-profiles"
+  - "https://proxyjam.com/isp-proxies/"
 related:
   - "proxy-list-format-for-browser-profiles"
   - "fix-proxy-connection-errors-browser-profiles"
@@ -42,7 +42,7 @@ Start from the provider's exported list or dashboard details. For each endpoint,
 - Password
 - Optional label or location
 
-For a static residential endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=import-proxy-list-into-browser-profiles), these values come from the connection details in the dashboard. Export or copy them in one pass so you do not mix up credentials across rows.
+For a static residential endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/), these values come from the connection details in the dashboard. Export or copy them in one pass so you do not mix up credentials across rows.
 
 Normalize the list before import:
 
@@ -105,4 +105,4 @@ If the import created profiles without deleting the old failed batch, duplicate 
 
 Treat the import file as sensitive: it contains proxy credentials in plain text. Delete temporary copies after import, do not sync them to shared drives, and store the master credential list in a password manager. Keep the non-secret mapping sheet (profile name, endpoint label, location) for auditing.
 
-If you need more endpoints for a larger batch, review current options and terms on the [ProxyJam pricing page](https://proxyjam.com/pricing/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=import-proxy-list-into-browser-profiles) before expanding the list. Always use imported profiles for lawful work and in line with each site's terms of service.
+If you need more endpoints for a larger batch, review current options and terms on the [ProxyJam pricing page](https://proxyjam.com/pricing/) before expanding the list. Always use imported profiles for lawful work and in line with each site's terms of service.

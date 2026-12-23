@@ -4,7 +4,7 @@ description: "Pick a proxy protocol and a configuration method by task: browser 
 sources:
   - "https://www.rfc-editor.org/rfc/rfc9110"
   - "https://www.rfc-editor.org/rfc/rfc1928"
-  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=compare"
+  - "https://proxyjam.com/isp-proxies/"
 related:
   - "choose-proxy-type-browser-profiles"
   - "socks5-proxy-configuration-fields"
@@ -27,7 +27,7 @@ Start with the narrowest method that covers your traffic. For one browser, use a
 
 A proxy changes the network exit for the traffic that actually goes through it. It does not clear cookies, change browser fingerprints, or make you anonymous. After any setup, [check your exit IP](../proxy-setup/proxy-routing-tunneling/find-ip-address-through-proxy/).
 
-ProxyJam [static residential (ISP) proxies](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=compare) support HTTP and SOCKS5.
+ProxyJam [static residential (ISP) proxies](https://proxyjam.com/isp-proxies/) support HTTP and SOCKS5.
 
 ## Comparisons
 

@@ -4,7 +4,7 @@ description: "A proxy extension routes one browser profile. A system proxy affec
 sources:
   - "https://developer.chrome.com/docs/extensions/reference/api/proxy"
   - "https://chromium.googlesource.com/chromium/src/+/HEAD/net/docs/proxy.md"
-  - "https://proxyjam.com/browser-extension/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=browser-extension-vs-system-proxy"
+  - "https://proxyjam.com/browser-extension/"
 related:
   - "choosing-browser-proxy-extension"
   - "google-chrome-proxy-configuration"
@@ -23,7 +23,7 @@ Use a browser extension when only one browser profile should go through the prox
 
 ## When to pick which
 
-- **Extension:** testing a site from another address while other apps stay direct. Read [how to choose a proxy extension](../../proxy-setup/browsers-extensions/choosing-browser-proxy-extension/) first, or see the [ProxyJam browser extension](https://proxyjam.com/browser-extension/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=browser-extension-vs-system-proxy).
+- **Extension:** testing a site from another address while other apps stay direct. Read [how to choose a proxy extension](../../proxy-setup/browsers-extensions/choosing-browser-proxy-extension/) first, or see the [ProxyJam browser extension](https://proxyjam.com/browser-extension/).
 - **System proxy:** a managed workstation or a tool set that reads OS settings. See [Windows](../../proxy-setup/desktop-mobile-setup/windows-system-proxy-setup/) or [macOS](../../proxy-setup/desktop-mobile-setup/macos-network-proxy-setup/).
 
 ## When both are set

@@ -12,7 +12,7 @@ sources:
   - "https://github.com/nodejs/undici/blob/main/docs/docs/api/EnvHttpProxyAgent.md"
   - "https://github.com/nodejs/undici/blob/main/docs/docs/api/Socks5ProxyAgent.md"
   - "https://www.npmjs.com/package/undici"
-  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=nodejs-undici-fetch-proxy-configuration"
+  - "https://proxyjam.com/isp-proxies/"
 related:
   - "axios-nodejs-proxy-configuration"
   - "curl-proxy-configuration"
@@ -67,7 +67,7 @@ To switch it on from code, call `http.setGlobalProxyFromEnv()` before any reques
 
 Authentication options, in the order undici applies them: `token` (a ready-made `proxy-authorization` value, as above), then the deprecated `auth` option, then credentials embedded in the URI, which undici URL-decodes. Passing both `auth` and `token` throws. Build the `token` from environment variables as shown, so no password lands in the source or in a logged URL.
 
-For a [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=nodejs-undici-fetch-proxy-configuration) static residential (ISP) HTTP endpoint, the host, port, username and password from your account replace the placeholders; nothing else changes.
+For a [ProxyJam](https://proxyjam.com/isp-proxies/) static residential (ISP) HTTP endpoint, the host, port, username and password from your account replace the placeholders; nothing else changes.
 
 To apply the proxy to every request in the process instead of passing `dispatcher` each time:
 

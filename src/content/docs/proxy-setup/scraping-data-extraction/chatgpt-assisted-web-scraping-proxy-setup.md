@@ -9,7 +9,7 @@ last_reviewed: "2026-12-16"
 sources:
   - "https://platform.openai.com/docs/guides/text"
   - "https://requests.readthedocs.io/en/latest/user/advanced/#proxies"
-  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=chatgpt-assisted-web-scraping-proxy-setup"
+  - "https://proxyjam.com/isp-proxies/"
 related:
   - "claude-assisted-web-scraping-proxy-setup"
   - "python-proxy-configuration-socks-http"
@@ -18,7 +18,7 @@ related:
 
 ChatGPT can shorten the time it takes to write a scraper, especially when you need a selector strategy, a retry wrapper, or an explanation of a stack trace. It is not a replacement for a scraping runtime. The OpenAI API receives prompt text and returns generated text; your program still has to open the connection, route it through a proxy, respect rate limits, and check the output.
 
-This guide covers a realistic division of labor between ChatGPT and your collector, with a Python example that fetches pages through static residential endpoints from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=chatgpt-assisted-web-scraping-proxy-setup).
+This guide covers a realistic division of labor between ChatGPT and your collector, with a Python example that fetches pages through static residential endpoints from [ProxyJam](https://proxyjam.com/isp-proxies/).
 
 ## What the assistant can and cannot handle
 

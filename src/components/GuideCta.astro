@@ -9,16 +9,7 @@ interface Props {
 }
 const { section, slug } = Astro.props;
 
-const link = (path: string) => {
-  const url = new URL(path, 'https://proxyjam.com/');
-  url.search = new URLSearchParams({
-    utm_source: 'proxy-setup-guides',
-    utm_medium: 'referral',
-    utm_campaign: 'guide-context-cta',
-    utm_content: slug,
-  }).toString();
-  return url.href;
-};
+const link = (path: string) => new URL(path, 'https://proxyjam.com/').href;
 
 const isp = { path: '/isp-proxies/', label: 'ISP proxies' };
 const socks = { path: '/socks5-proxies/', label: 'SOCKS5 proxies' };

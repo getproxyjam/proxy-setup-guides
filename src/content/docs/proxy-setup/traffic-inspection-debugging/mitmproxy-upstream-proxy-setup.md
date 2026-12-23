@@ -17,14 +17,14 @@ sources:
   - "https://docs.mitmproxy.org/stable/concepts/options/"
   - "https://docs.mitmproxy.org/stable/"
   - "https://github.com/mitmproxy/mitmproxy/blob/main/LICENSE"
-  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=mitmproxy-upstream-proxy-setup"
+  - "https://proxyjam.com/isp-proxies/"
 related:
   - "charles-proxy-upstream-setup"
   - "fiddler-classic-upstream-proxy"
   - "curl-proxy-configuration"
 ---
 
-`mitmproxy` normally connects straight from your machine to the destination server after inspecting a request. When you need to inspect decrypted HTTP/HTTPS requests locally *and* have those requests exit from a remote IP address, such as a static residential (ISP) endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=mitmproxy-upstream-proxy-setup), start it in **upstream proxy mode**: `mitmproxy --mode upstream:http://host:port --set upstream_auth="username:password"`.
+`mitmproxy` normally connects straight from your machine to the destination server after inspecting a request. When you need to inspect decrypted HTTP/HTTPS requests locally *and* have those requests exit from a remote IP address, such as a static residential (ISP) endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/), start it in **upstream proxy mode**: `mitmproxy --mode upstream:http://host:port --set upstream_auth="username:password"`.
 
 ## What is mitmproxy?
 

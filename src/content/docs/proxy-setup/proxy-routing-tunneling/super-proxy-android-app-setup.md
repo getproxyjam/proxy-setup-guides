@@ -9,8 +9,8 @@ last_reviewed: "2026-12-18"
 sources:
   - "https://superproxy.cc/"
   - "https://apps.apple.com/us/app/super-proxy-tunnel-your-apps/id6478274781"
-  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=super-proxy-android-app-setup"
-  - "https://proxyjam.com/socks5-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=super-proxy-android-app-setup"
+  - "https://proxyjam.com/isp-proxies/"
+  - "https://proxyjam.com/socks5-proxies/"
 related:
   - "socksdroid-android-socks5-setup"
   - "android-wifi-proxy-setup"
@@ -20,7 +20,7 @@ related:
 
 Super Proxy (developed by Stefan Scheler, `superproxy.cc`) turns a standard HTTP `CONNECT` or SOCKS5 proxy into a device-wide tunnel on Android and iOS (iOS 17.0 and later) without root or jailbreak. Unlike SocksDroid, which accepts SOCKS5 only, and unlike native Android or iOS Wi-Fi menus, which only apply to a single Wi-Fi SSID and struggle with proxy credentials in non-browser apps, Super Proxy runs a local packet tunnel over both Wi-Fi and cellular networks.
 
-The app ships with an empty server list because it provides the local routing client only. Bring an existing HTTP or [SOCKS5 endpoint](https://proxyjam.com/socks5-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=super-proxy-android-app-setup), such as a static residential (ISP) proxy from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=super-proxy-android-app-setup), along with its port and credentials.
+The app ships with an empty server list because it provides the local routing client only. Bring an existing HTTP or [SOCKS5 endpoint](https://proxyjam.com/socks5-proxies/), such as a static residential (ISP) proxy from [ProxyJam](https://proxyjam.com/isp-proxies/), along with its port and credentials.
 
 ## When to pick Super Proxy vs other mobile options
 

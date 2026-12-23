@@ -10,7 +10,7 @@ sources:
   - "https://github.com/curl/curl/blob/master/lib/cf-h1-proxy.c"
   - "https://curl.se/docs/manpage.html"
   - "https://curl.se/docs/manpage.html#--proxy"
-  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=curl-proxy-configuration"
+  - "https://proxyjam.com/isp-proxies/"
 related:
   - "python-proxy-configuration-socks-http"
   - "python-requests-rotating-proxy-pool"
@@ -23,7 +23,7 @@ cURL accepts a proxy through the `-x` (`--proxy`) flag. A complete command looks
 curl -x http://user:pass@proxy.example.com:8080 https://example.com/
 ```
 
-The same flag works for HTTP and HTTPS targets. What changes is the proxy URL scheme: `http://` for an HTTP proxy, `https://` for a TLS connection to the proxy itself, and `socks5://` or `socks5h://` for a SOCKS5 proxy. For a static residential (ISP) endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=curl-proxy-configuration), use the host, port, username, and password from your dashboard in that position.
+The same flag works for HTTP and HTTPS targets. What changes is the proxy URL scheme: `http://` for an HTTP proxy, `https://` for a TLS connection to the proxy itself, and `socks5://` or `socks5h://` for a SOCKS5 proxy. For a static residential (ISP) endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/), use the host, port, username, and password from your dashboard in that position.
 
 ## Flags that matter
 

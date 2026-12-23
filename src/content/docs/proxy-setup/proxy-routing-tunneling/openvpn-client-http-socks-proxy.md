@@ -12,7 +12,7 @@ sources:
   - "https://github.com/OpenVPN/openvpn/blob/master/src/openvpn/options.c"
   - "https://openvpn.net/community-resources/reference-manual-for-openvpn-2-6/"
   - "https://openvpn.net/community-resources/how-to/"
-  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=openvpn-client-http-socks-proxy"
+  - "https://proxyjam.com/isp-proxies/"
 related:
   - "socks5-proxy-configuration-fields"
   - "proxychains-linux-chain-configuration"
@@ -23,7 +23,7 @@ Add `http-proxy host port authfile` or `socks-proxy host port authfile` to the c
 
 OpenVPN is a tunnel protocol, not a proxy-aware application in the browser sense. When you tell an OpenVPN client to use a proxy, the proxy carries the OpenVPN transport connection between the client and the OpenVPN server. The inner tunnel still does the encryption and carries all traffic that the VPN configuration routes into it. This distinction matters because the proxy only sees the address and port of your OpenVPN server, not the sites you visit inside the tunnel.
 
-Typical uses are connecting from a network that only allows outbound traffic through an HTTP proxy, or chaining an OpenVPN connection over a SOCKS5 endpoint such as a static residential (ISP) proxy from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=openvpn-client-http-socks-proxy). The OpenVPN client supports both HTTP proxying and SOCKS5 proxying natively; you do not need a separate transparent proxy wrapper for the VPN handshake.
+Typical uses are connecting from a network that only allows outbound traffic through an HTTP proxy, or chaining an OpenVPN connection over a SOCKS5 endpoint such as a static residential (ISP) proxy from [ProxyJam](https://proxyjam.com/isp-proxies/). The OpenVPN client supports both HTTP proxying and SOCKS5 proxying natively; you do not need a separate transparent proxy wrapper for the VPN handshake.
 
 ## Which proxy options OpenVPN supports
 
@@ -123,4 +123,4 @@ Then start OpenVPN with the proxy directives. In the client log, look for the pr
 | `recv_socks_reply: Socks proxy returned bad reply` | The SOCKS5 server did not complete the request to the VPN server | Confirm the proxy may reach that host and port |
 | Tunnel comes up but no traffic flows | Routing or server-side push settings, after the proxy step already succeeded | Test the same profile without the proxy directives and compare routes |
 
-Remember that the proxy sees the VPN server address, and the VPN server sees the traffic exiting the tunnel. The two layers provide different visibility and control. Use an endpoint you are authorized to use, and follow your organization's network policy along with [ProxyJam](https://proxyjam.com/pricing/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=openvpn-client-http-socks-proxy) terms when choosing an endpoint for the tunnel transport.
+Remember that the proxy sees the VPN server address, and the VPN server sees the traffic exiting the tunnel. The two layers provide different visibility and control. Use an endpoint you are authorized to use, and follow your organization's network policy along with [ProxyJam](https://proxyjam.com/pricing/) terms when choosing an endpoint for the tunnel transport.

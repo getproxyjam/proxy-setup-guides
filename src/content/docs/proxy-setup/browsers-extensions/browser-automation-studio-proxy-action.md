@@ -8,7 +8,7 @@ search_intent: "informational"
 last_reviewed: "2026-12-16"
 sources:
   - "https://wiki.bablosoft.com/doku.php?id=how_to_set_proxy"
-  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=browser-automation-studio-proxy-action"
+  - "https://proxyjam.com/isp-proxies/"
 related:
   - "zennoposter-proxy-action-setup"
   - "brave-browser-proxy-configuration"
@@ -48,7 +48,7 @@ socks5://USERNAME:PASSWORD@HOST:PORT
 http://IP:PORT
 ```
 
-The last line is the IP-allowlist form for a provider that recognizes your machine's public address without a login. For an endpoint from a provider such as [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=browser-automation-studio-proxy-action), copy the host, port, and credentials from the dashboard and match the protocol to the correct port. A SOCKS5 port used with HTTP, or the opposite, is a common cause of failed threads. If you paste credentials into the string, do not also fill the separate login and password fields, because duplicated values can confuse authentication.
+The last line is the IP-allowlist form for a provider that recognizes your machine's public address without a login. For an endpoint from a provider such as [ProxyJam](https://proxyjam.com/isp-proxies/), copy the host, port, and credentials from the dashboard and match the protocol to the correct port. A SOCKS5 port used with HTTP, or the opposite, is a common cause of failed threads. If you paste credentials into the string, do not also fill the separate login and password fields, because duplicated values can confuse authentication.
 
 ## The "Only Add" mode trap
 

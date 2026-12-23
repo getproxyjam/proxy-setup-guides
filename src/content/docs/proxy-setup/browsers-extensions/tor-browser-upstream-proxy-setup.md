@@ -9,8 +9,8 @@ last_reviewed: "2026-12-18"
 sources:
   - "https://support.torproject.org/tor-browser/getting-started/first-launch/"
   - "https://support.torproject.org/tor-browser/encountering-issues/editing-torrc/"
-  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=tor-browser-upstream-proxy-setup"
-  - "https://proxyjam.com/socks5-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=tor-browser-upstream-proxy-setup"
+  - "https://proxyjam.com/isp-proxies/"
+  - "https://proxyjam.com/socks5-proxies/"
 related:
   - "firefox-browser-proxy-configuration"
   - "socks5-proxy-configuration-fields"
@@ -21,7 +21,7 @@ Tor Browser includes a built-in proxy setting, yet it sits in a different place 
 
 `Your device -> Configured proxy -> Tor entry guard -> Middle relay -> Tor exit relay -> Website`
 
-Because the proxy sits in front of the Tor entry guard, the destination website still sees the **Tor exit relay IP**, never the IP address of your proxy. If your goal is for a website to see a clean static residential (ISP) IP from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=tor-browser-upstream-proxy-setup), configure that proxy in Firefox or Chrome instead of Tor Browser. Use Tor Browser's proxy dialog when your local LAN requires an explicit HTTP or [SOCKS5 proxy](https://proxyjam.com/socks5-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=tor-browser-upstream-proxy-setup) to reach external ports, or when you want the Tor entry guard to see your proxy endpoint's IP instead of your local network address.
+Because the proxy sits in front of the Tor entry guard, the destination website still sees the **Tor exit relay IP**, never the IP address of your proxy. If your goal is for a website to see a clean static residential (ISP) IP from [ProxyJam](https://proxyjam.com/isp-proxies/), configure that proxy in Firefox or Chrome instead of Tor Browser. Use Tor Browser's proxy dialog when your local LAN requires an explicit HTTP or [SOCKS5 proxy](https://proxyjam.com/socks5-proxies/) to reach external ports, or when you want the Tor entry guard to see your proxy endpoint's IP instead of your local network address.
 
 ## Configure the proxy in Tor Browser
 

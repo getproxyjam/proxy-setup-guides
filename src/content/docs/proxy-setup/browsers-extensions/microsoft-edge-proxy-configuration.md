@@ -9,7 +9,7 @@ last_reviewed: "2026-12-23"
 sources:
   - "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies"
   - "https://chromium.googlesource.com/chromium/src/+/main/net/docs/proxy.md"
-  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=microsoft-edge-proxy-configuration"
+  - "https://proxyjam.com/isp-proxies/"
 related:
   - "assign-proxy-to-browser-profiles"
   - "opera-browser-proxy-configuration"
@@ -47,7 +47,7 @@ open -a "Microsoft Edge" --args --proxy-server="http://proxy.example.com:8080"
 
 For a SOCKS5 endpoint without a login, use `socks5://proxy.example.com:1080`. Edge cannot send a username and password over SOCKS5: a SOCKS5 endpoint that requires them fails with `ERR_SOCKS_CONNECTION_FAILED`. The scheme matters: if you omit it, Chromium assumes HTTP. To exclude local or internal hosts from the tunnel, add `--proxy-bypass-list="localhost;127.0.0.1;*.internal.example"`. Semantically, `--proxy-server` overrides the system proxy for that browser process only.
 
-One limitation catches people out. The flag does not carry a username and password. If your proxy requires authentication, Edge shows a **Sign in to access this site** dialog and offers to save the password after a successful sign-in. If you decline, be ready to enter it again after a restart. A wrong password brings the empty dialog back without an error message. A proxy profile or extension can be more practical for authenticated endpoints. If you already have a dedicated proxy from a provider such as [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=microsoft-edge-proxy-configuration), check whether it authenticates by username and password or by IP allowlist before choosing the launch-flag method.
+One limitation catches people out. The flag does not carry a username and password. If your proxy requires authentication, Edge shows a **Sign in to access this site** dialog and offers to save the password after a successful sign-in. If you decline, be ready to enter it again after a restart. A wrong password brings the empty dialog back without an error message. A proxy profile or extension can be more practical for authenticated endpoints. If you already have a dedicated proxy from a provider such as [ProxyJam](https://proxyjam.com/isp-proxies/), check whether it authenticates by username and password or by IP allowlist before choosing the launch-flag method.
 
 ![Microsoft Edge sign-in dialog for the proxy http://203.0.113.10:8080 with user name proxy_user and a masked password](../../../../assets/screenshots/desktop-edge-proxy-login.png)
 

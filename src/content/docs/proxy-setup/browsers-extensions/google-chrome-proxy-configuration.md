@@ -10,8 +10,8 @@ sources:
   - "https://chromium.googlesource.com/chromium/src/+/HEAD/net/base/net_error_list.h"
   - "https://chromium.googlesource.com/chromium/src/+/HEAD/net/docs/proxy.md"
   - "https://chromeenterprise.google/policies/#ProxySettings"
-  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=google-chrome-proxy-configuration"
-  - "https://proxyjam.com/browser-extension/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=google-chrome-proxy-configuration"
+  - "https://proxyjam.com/isp-proxies/"
+  - "https://proxyjam.com/browser-extension/"
 related:
   - "foxyproxy-browser-extension-setup"
   - "choosing-browser-proxy-extension"
@@ -21,7 +21,7 @@ related:
 
 Google Chrome does not include an independent proxy configuration dialog inside its settings pages. Clicking **Settings > System > Open your computer's proxy settings** hands control to Windows, macOS, or your Linux desktop environment, which changes routing for every other application on the machine that follows the system network stack.
 
-When you only want Chrome to use a proxy, or when you need one Chrome window on a dedicated static residential (ISP) endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=google-chrome-proxy-configuration) while the rest of your workstation stays on its local connection, pick one of three Chrome-specific paths: a browser extension, command-line flags paired with a separate user data directory, or an enterprise policy.
+When you only want Chrome to use a proxy, or when you need one Chrome window on a dedicated static residential (ISP) endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/) while the rest of your workstation stays on its local connection, pick one of three Chrome-specific paths: a browser extension, command-line flags paired with a separate user data directory, or an enterprise policy.
 
 ## Choose the right configuration layer
 
@@ -89,7 +89,7 @@ Useful details of `--proxy-server` and `--proxy-bypass-list`:
 
 ## Path 3: Browser extension per Chrome profile
 
-Each Chrome profile maintains its own extensions and cookies. Installing the [ProxyJam browser extension](https://proxyjam.com/browser-extension/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=google-chrome-proxy-configuration) or a rule-based manager such as FoxyProxy inside a dedicated Chrome profile keeps proxy routing and credentials scoped to that profile without terminal commands.
+Each Chrome profile maintains its own extensions and cookies. Installing the [ProxyJam browser extension](https://proxyjam.com/browser-extension/) or a rule-based manager such as FoxyProxy inside a dedicated Chrome profile keeps proxy routing and credentials scoped to that profile without terminal commands.
 
 Extensions rely on Chrome's `chrome.proxy` API. Under Manifest V3, an extension can assign a fixed proxy server or generate an in-memory PAC script for domain rules, and it can answer `407` challenges automatically for HTTP and HTTPS proxies through `webRequest.onAuthRequired`. Note that `chrome.proxy` still runs atop Chromium's socket layer, so an extension cannot add username/password authentication to a raw SOCKS5 socket inside Chrome.
 

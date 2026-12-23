@@ -10,7 +10,7 @@ sources:
   - "https://docs.python.org/3/library/json.html"
   - "https://requests.readthedocs.io/en/latest/user/quickstart/#more-complicated-post-requests"
   - "https://docs.python.org/3/library/dataclasses.html"
-  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=python-json-dumps-proxy-payloads"
+  - "https://proxyjam.com/isp-proxies/"
 related:
   - "embedding-proxy-in-application-code"
   - "python-etl-pipeline-proxy"
@@ -117,4 +117,4 @@ Round-trip tests are cheap and catch surprises with dates, decimals, and Unicode
 
 ## A note on proxies and JSON APIs
 
-JSON APIs accessed through a proxy behave the same as any HTTPS request: the tunnel carries TLS, and the proxy sees the destination hostname and port but not the JSON body. If a request fails with `407`, the proxy rejected authentication before the JSON was delivered. If the target returns `415 Unsupported Media Type`, check that `Content-Type` matches the body. Using a static residential endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=python-json-dumps-proxy-payloads) for a stable integration keeps the network path consistent while the serialization and validation logic stays independent of the proxy layer.
+JSON APIs accessed through a proxy behave the same as any HTTPS request: the tunnel carries TLS, and the proxy sees the destination hostname and port but not the JSON body. If a request fails with `407`, the proxy rejected authentication before the JSON was delivered. If the target returns `415 Unsupported Media Type`, check that `Content-Type` matches the body. Using a static residential endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/) for a stable integration keeps the network path consistent while the serialization and validation logic stays independent of the proxy layer.

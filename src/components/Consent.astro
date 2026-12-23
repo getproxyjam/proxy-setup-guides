@@ -73,7 +73,15 @@ import { GA4_ID } from '../consts';
     root.addEventListener('click', onButton);
     card.addEventListener('click', onButton);
 
-    // Clicks on proxyjam.com links (not this site's own, once it lives on a subdomain).
+    // Where on the page a link sits: the block under the guide, the Sources list or the text.
+    function placeOf(anchor) {
+      if (anchor.closest('.guide-cta')) return 'guide_cta';
+      if (anchor.closest('.guide-meta')) return 'guide_sources';
+      return anchor.closest('.sl-markdown-content') ? 'guide_text' : 'guide_nav';
+    }
+
+    // Clicks on proxyjam.com links. The links carry no UTM: this site shares the GA property
+    // and cookies with proxyjam.com, so a tag would overwrite the visitor's original source.
     function track(event) {
       if (!started || read() !== 'accepted' || event.button > 1) return;
       const anchor = event.target.closest && event.target.closest('a[href]');
@@ -83,7 +91,7 @@ import { GA4_ID } from '../consts';
       window.gtag('event', 'proxyjam_click', {
         link_url: url.href,
         link_path: url.pathname,
-        link_campaign: url.searchParams.get('utm_campaign') || '',
+        place: placeOf(anchor),
         transport_type: 'beacon',
       });
     }

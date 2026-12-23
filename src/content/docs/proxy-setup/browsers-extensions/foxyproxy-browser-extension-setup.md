@@ -14,7 +14,7 @@ sources:
   - "https://man.openbsd.org/ssh"
   - "https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/proxy"
   - "https://chromium.googlesource.com/chromium/src/+/HEAD/net/docs/proxy.md"
-  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=foxyproxy-browser-extension-setup"
+  - "https://proxyjam.com/isp-proxies/"
 related:
   - "google-chrome-proxy-configuration"
   - "firefox-browser-proxy-configuration"
@@ -31,7 +31,7 @@ Before installing, pick the right edition from the Chrome Web Store or Mozilla A
 - **FoxyProxy Standard** includes URL pattern matching (wildcards and regular expressions), a built-in Pattern Tester, request logging, and per-tab or Firefox Container assignment.
 - **FoxyProxy Basic** strips out URL pattern routing and acts strictly as a toolbar switcher between saved proxy endpoints and direct mode.
 
-If you only use [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=foxyproxy-browser-extension-setup) static residential (ISP) proxies and want quick toolbar switching without third-party pattern rules, you can also check the [ProxyJam browser extension](https://proxyjam.com/browser-extension/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=foxyproxy-browser-extension-setup). Choose FoxyProxy Standard when you mix endpoints from different internal environments or route domains selectively inside one profile.
+If you only use [ProxyJam](https://proxyjam.com/isp-proxies/) static residential (ISP) proxies and want quick toolbar switching without third-party pattern rules, you can also check the [ProxyJam browser extension](https://proxyjam.com/browser-extension/). Choose FoxyProxy Standard when you mix endpoints from different internal environments or route domains selectively inside one profile.
 
 ## Chrome vs Firefox capability differences
 

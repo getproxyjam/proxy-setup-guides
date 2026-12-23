@@ -10,7 +10,7 @@ sources:
   - "https://www.charlesproxy.com/documentation/configuration/proxy-settings/"
   - "https://www.charlesproxy.com/documentation/configuration/external-proxies/"
   - "https://www.charlesproxy.com/documentation/using-charles/ssl-certificates/"
-  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=charles-proxy-upstream-setup"
+  - "https://proxyjam.com/isp-proxies/"
 related:
   - "fiddler-classic-upstream-proxy"
   - "macos-network-proxy-setup"
@@ -21,7 +21,7 @@ To chain Charles to an upstream proxy, open **Proxy > External Proxy Settings**,
 
 Charles Proxy is a desktop debugging proxy available for macOS, Windows, and Linux. It sits between a client and the destination, records requests, and lets you inspect or edit them. Its own listener is the local endpoint your browser or mobile device connects to. Separately, Charles can forward all outbound requests through an **external proxy**, which is where an upstream provider endpoint fits in.
 
-This setup is useful when you need to see exactly what an app sends while the requests leave from a different address, for example a static residential (ISP) endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=charles-proxy-upstream-setup). Have the upstream host, port, protocol, and credentials ready before starting.
+This setup is useful when you need to see exactly what an app sends while the requests leave from a different address, for example a static residential (ISP) endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/). Have the upstream host, port, protocol, and credentials ready before starting.
 
 ## Step 1: Check Charles's local listener
 

@@ -10,7 +10,7 @@ sources:
   - "https://www.selenium.dev/documentation/webdriver/drivers/options/"
   - "https://www.selenium.dev/documentation/webdriver/browsers/chrome/"
   - "https://www.selenium.dev/documentation/webdriver/browsers/firefox/"
-  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=selenium-proxy-authentication"
+  - "https://proxyjam.com/isp-proxies/"
 related:
   - "playwright-browser-proxy-setup"
   - "puppeteer-proxy-configuration"
@@ -40,7 +40,7 @@ finally:
     driver.quit()
 ```
 
-Run the script and compare the printed address with your direct address and with the endpoint address in your provider dashboard. If ProxyJam is the provider, use the host, port, and credentials from the [ProxyJam static residential proxy](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=selenium-proxy-authentication) settings. A matching direct address means the argument was not applied, a different browser profile already has a proxy extension, or a system policy overrides it.
+Run the script and compare the printed address with your direct address and with the endpoint address in your provider dashboard. If ProxyJam is the provider, use the host, port, and credentials from the [ProxyJam static residential proxy](https://proxyjam.com/isp-proxies/) settings. A matching direct address means the argument was not applied, a different browser profile already has a proxy extension, or a system policy overrides it.
 
 ## Chrome: HTTP versus SOCKS5
 

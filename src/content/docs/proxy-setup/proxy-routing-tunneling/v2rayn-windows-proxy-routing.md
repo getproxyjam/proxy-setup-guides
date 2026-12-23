@@ -10,7 +10,7 @@ sources:
   - "https://github.com/2dust/v2rayN"
   - "https://github.com/2dust/v2rayN/wiki"
   - "https://github.com/XTLS/Xray-core"
-  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=v2rayn-windows-proxy-routing"
+  - "https://proxyjam.com/isp-proxies/"
 related:
   - "throne-proxy-client-tun-dns"
   - "nekoray-proxy-setup-maintenance-status"
@@ -21,7 +21,7 @@ In v2rayN, add a SOCKS or HTTP server with your host, port and credentials, set 
 
 v2rayN is a desktop GUI client that manages Xray or sing-box cores and exposes them through a local proxy listener. It runs on Windows, Linux, and macOS, most commonly on Windows. People use it to organize server profiles, switch outbounds quickly, and apply routing rules for which domains use the proxy and which connect directly.
 
-With a generic SOCKS5 or HTTP endpoint such as a static residential (ISP) proxy from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=v2rayn-windows-proxy-routing), v2rayN can hold the credentials and turn on the system proxy. The same steps apply to imported protocol profiles. Menu labels change between major versions, so check the project wiki if yours differs.
+With a generic SOCKS5 or HTTP endpoint such as a static residential (ISP) proxy from [ProxyJam](https://proxyjam.com/isp-proxies/), v2rayN can hold the credentials and turn on the system proxy. The same steps apply to imported protocol profiles. Menu labels change between major versions, so check the project wiki if yours differs.
 
 ## Download and verify
 
@@ -80,4 +80,4 @@ Run the curl test from a fresh terminal so existing environment variables do not
 | TUN mode does not start | Missing administrator rights | Restart v2rayN elevated and check the wiki's TUN requirements |
 | One site goes direct | A routing rule matched it before the proxy rule | Read the outbound in the log and adjust rule order |
 
-A static ProxyJam endpoint keeps the same exit address across restarts. If you need several exit locations, manage distinct profiles and switch deliberately. See [ProxyJam plans](https://proxyjam.com/pricing/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=v2rayn-windows-proxy-routing) for current options, and use proxy routing within the terms of the services you access.
+A static ProxyJam endpoint keeps the same exit address across restarts. If you need several exit locations, manage distinct profiles and switch deliberately. See [ProxyJam plans](https://proxyjam.com/pricing/) for current options, and use proxy routing within the terms of the services you access.

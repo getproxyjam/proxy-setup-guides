@@ -9,7 +9,7 @@ last_reviewed: "2026-12-16"
 sources:
   - "https://www.rfc-editor.org/rfc/rfc1928"
   - "https://curl.se/docs/manpage.html"
-  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=http-vs-socks5-proxy-browser-profile"
+  - "https://proxyjam.com/isp-proxies/"
 related:
   - "fix-proxy-connection-errors-browser-profiles"
   - "import-proxy-list-into-browser-profiles"
@@ -88,6 +88,6 @@ Inside the launched profile, load an IP echo page and a leak test page that repo
 
 ## Match the protocol to the task
 
-Protocol choice is not a quality ranking. An HTTP proxy on a static residential endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=http-vs-socks5-proxy-browser-profile) works as well as SOCKS5 for loading HTTPS pages. Standardize on one protocol to simplify inventory and testing, or use SOCKS5 where you need a general TCP tunnel and verified UDP behavior.
+Protocol choice is not a quality ranking. An HTTP proxy on a static residential endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/) works as well as SOCKS5 for loading HTTPS pages. Standardize on one protocol to simplify inventory and testing, or use SOCKS5 where you need a general TCP tunnel and verified UDP behavior.
 
-Record the protocol in the profile inventory alongside the host and port, and recheck the exit IP and leak pages after any change. Review [pricing](https://proxyjam.com/pricing/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=http-vs-socks5-proxy-browser-profile) when planning a new batch so the protocol you standardize on matches what your endpoints serve.
+Record the protocol in the profile inventory alongside the host and port, and recheck the exit IP and leak pages after any change. Review [pricing](https://proxyjam.com/pricing/) when planning a new batch so the protocol you standardize on matches what your endpoints serve.

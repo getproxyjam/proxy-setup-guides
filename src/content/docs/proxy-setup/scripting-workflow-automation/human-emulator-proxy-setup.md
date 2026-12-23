@@ -10,7 +10,7 @@ sources:
   - "https://humanemulator.net/wiki/doku.php?id=en%3Ageneral-settings"
   - "https://humanemulator.net/wiki/doku.php?id=en%3Aobjects%3Abrowser%3Aproxy%3Aenable_proxy"
   - "https://humanemulator.net/wiki/doku.php?id=en%3Aobjects%3Abrowser"
-  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=human-emulator-proxy-setup"
+  - "https://proxyjam.com/isp-proxies/"
 related:
   - "selenium-proxy-authentication"
   - "puppeteer-proxy-configuration"
@@ -21,7 +21,7 @@ Human Emulator is a Windows desktop automation tool that drives its own built-in
 
 ## Prerequisites
 
-Install Human Emulator on Windows and confirm you can run a basic script that opens a page. You need the proxy endpoint details: host, port, protocol (HTTP or SOCKS5), and credentials if the endpoint uses authentication. A static residential endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=human-emulator-proxy-setup) suits repeated tasks that need a stable address across a session. Verify the endpoint with a normal browser or command line tool first.
+Install Human Emulator on Windows and confirm you can run a basic script that opens a page. You need the proxy endpoint details: host, port, protocol (HTTP or SOCKS5), and credentials if the endpoint uses authentication. A static residential endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/) suits repeated tasks that need a stable address across a session. Verify the endpoint with a normal browser or command line tool first.
 
 The proxy function names below follow the Human Emulator 7.x reference. Older builds differ in credential syntax, so check the version in Help or About before relying on a particular argument format.
 

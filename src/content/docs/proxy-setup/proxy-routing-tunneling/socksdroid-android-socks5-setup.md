@@ -14,8 +14,8 @@ sources:
   - "https://github.com/bndeff/socksdroid/blob/master/app/src/main/java/net/typeblog/socks/SocksVpnService.java"
   - "https://github.com/bndeff/socksdroid/blob/master/app/src/main/java/net/typeblog/socks/util/Profile.java"
   - "https://developer.android.com/reference/android/net/VpnService"
-  - "https://proxyjam.com/socks5-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=socksdroid-android-socks5-setup"
-  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=socksdroid-android-socks5-setup"
+  - "https://proxyjam.com/socks5-proxies/"
+  - "https://proxyjam.com/isp-proxies/"
 related:
   - "android-wifi-proxy-setup"
   - "super-proxy-android-app-setup"
@@ -37,7 +37,7 @@ The project README also links a Google Play listing, but that address returned "
 
 ## Set up a SOCKS5 profile
 
-You need the server address, SOCKS5 port and credentials, for example from a [ProxyJam SOCKS5](https://proxyjam.com/socks5-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=socksdroid-android-socks5-setup) [static residential (ISP) proxy](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=socksdroid-android-socks5-setup). Test them first from a computer:
+You need the server address, SOCKS5 port and credentials, for example from a [ProxyJam SOCKS5](https://proxyjam.com/socks5-proxies/) [static residential (ISP) proxy](https://proxyjam.com/isp-proxies/). Test them first from a computer:
 
 ```bash
 curl -x socks5h://user:pass@host:port https://api.ipify.org

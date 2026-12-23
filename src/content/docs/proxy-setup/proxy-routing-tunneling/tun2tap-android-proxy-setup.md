@@ -10,7 +10,7 @@ sources:
   - "https://play.google.com/store/apps/details?id=com.newtoolsworks.tun2tap"
   - "https://www.newtoolsworks.com/"
   - "https://developer.android.com/reference/android/net/VpnService"
-  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=tun2tap-android-proxy-setup"
+  - "https://proxyjam.com/isp-proxies/"
 related:
   - "socksdroid-android-socks5-setup"
   - "super-proxy-android-app-setup"
@@ -45,7 +45,7 @@ That matches the standard pattern for this class of app: Android's `VpnService` 
 
 ## Setup outline
 
-Use a test endpoint first. From a [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=tun2tap-android-proxy-setup) static residential plan you can use the HTTP or SOCKS5 port (the plans offer both). Keep credentials in a password manager, not in screenshots.
+Use a test endpoint first. From a [ProxyJam](https://proxyjam.com/isp-proxies/) static residential plan you can use the HTTP or SOCKS5 port (the plans offer both). Keep credentials in a password manager, not in screenshots.
 
 1. Install the app from the Play listing above, not from a mirror.
 2. Enter the proxy host (`proxy.example.com`), port and protocol. Match the protocol to the port: an HTTP port will fail if the app is set to SOCKS5, and the reverse.
@@ -73,4 +73,4 @@ Use a test endpoint first. From a [ProxyJam](https://proxyjam.com/isp-proxies/?u
 
 ## Undo
 
-Disconnect in the app, then remove the VPN profile under Android's VPN settings and uninstall the app. Revoke any credentials you typed in by rotating them in your provider dashboard if you doubt the app. For plan details, see [ProxyJam pricing](https://proxyjam.com/pricing/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=tun2tap-android-proxy-setup). Field meanings are covered in [SOCKS5 configuration fields](../socks5-proxy-configuration-fields/).
+Disconnect in the app, then remove the VPN profile under Android's VPN settings and uninstall the app. Revoke any credentials you typed in by rotating them in your provider dashboard if you doubt the app. For plan details, see [ProxyJam pricing](https://proxyjam.com/pricing/). Field meanings are covered in [SOCKS5 configuration fields](../socks5-proxy-configuration-fields/).

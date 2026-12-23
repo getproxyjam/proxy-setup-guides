@@ -9,7 +9,7 @@ last_reviewed: "2026-12-16"
 sources:
   - "https://developer.chrome.com/docs/extensions/reference/api/proxy"
   - "https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/proxy"
-  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=choosing-browser-proxy-extension"
+  - "https://proxyjam.com/isp-proxies/"
 related:
   - "browser-automation-studio-proxy-action"
   - "firefox-browser-proxy-configuration"
@@ -20,7 +20,7 @@ related:
 
 Pick a proxy extension that supports your protocol and login method, asks only for the permissions proxy switching needs, and is actively maintained. Then create a profile with scheme, host, port and credentials, select it from the toolbar, and confirm the exit address on an IP echo page.
 
-A browser proxy extension changes your browser's proxy settings, usually with a toolbar menu and named profiles. It is useful when you want one browser to use a specific endpoint while the rest of the computer stays direct, or when different sites and accounts need different routes. The extension does not provide proxy servers itself. It connects the browser to an endpoint you already have, such as a static residential proxy from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=choosing-browser-proxy-extension).
+A browser proxy extension changes your browser's proxy settings, usually with a toolbar menu and named profiles. It is useful when you want one browser to use a specific endpoint while the rest of the computer stays direct, or when different sites and accounts need different routes. The extension does not provide proxy servers itself. It connects the browser to an endpoint you already have, such as a static residential proxy from [ProxyJam](https://proxyjam.com/isp-proxies/).
 
 Because a proxy extension can access browser traffic and often stores proxy credentials, choosing one deserves care. This guide covers the capabilities to compare, permissions to inspect, and setup steps that apply to any extension.
 
@@ -86,4 +86,4 @@ The proxy operator can see connection metadata such as destination hosts and tim
 Use proxy extensions for legitimate tasks such as regional quality testing and account separation, and respect each site's terms of service. A proxy changes the route; it does not change the rules of the service you access.
 
 
-For Chrome, Edge, and Firefox, ProxyJam Connector is a free browser extension for managing proxy connections. See the [ProxyJam Connector page](https://proxyjam.com/browser-extension/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=choosing-browser-proxy-extension).
+For Chrome, Edge, and Firefox, ProxyJam Connector is a free browser extension for managing proxy connections. See the [ProxyJam Connector page](https://proxyjam.com/browser-extension/).

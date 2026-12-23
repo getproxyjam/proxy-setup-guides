@@ -11,7 +11,7 @@ sources:
   - "https://learn.microsoft.com/en-us/dotnet/api/system.net.http.httpclienthandler.proxy"
   - "https://learn.microsoft.com/en-us/dotnet/api/system.net.webproxy"
   - "https://learn.microsoft.com/en-us/dotnet/fundamentals/networking/http/httpclient-guidelines"
-  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=csharp-httpclient-proxy-configuration"
+  - "https://proxyjam.com/isp-proxies/"
 related:
   - "curl-proxy-configuration"
   - "python-proxy-configuration-socks-http"
@@ -43,7 +43,7 @@ using var client = new HttpClient(handler) { Timeout = TimeSpan.FromSeconds(30) 
 Console.WriteLine(await client.GetStringAsync("https://api.ipify.org"));
 ```
 
-Set the variables first with `export PROXY_USER=...` and `read -rs PROXY_PASS && export PROXY_PASS` (PowerShell: `$env:PROXY_PASS = Read-Host`), then run `dotnet run`. The printed address should be your proxy's exit IP, for instance one from a [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=csharp-httpclient-proxy-configuration) static residential proxy. ProxyJam static residential proxies support HTTP and SOCKS5, so both URI schemes below apply.
+Set the variables first with `export PROXY_USER=...` and `read -rs PROXY_PASS && export PROXY_PASS` (PowerShell: `$env:PROXY_PASS = Read-Host`), then run `dotnet run`. The printed address should be your proxy's exit IP, for instance one from a [ProxyJam](https://proxyjam.com/isp-proxies/) static residential proxy. ProxyJam static residential proxies support HTTP and SOCKS5, so both URI schemes below apply.
 
 Tested on 2026-12-23: .NET SDK 10.0.405 (mcr.microsoft.com/dotnet/sdk:10.0), against a local authenticated test proxy.
 

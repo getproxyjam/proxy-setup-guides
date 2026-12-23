@@ -9,7 +9,7 @@ last_reviewed: "2026-12-18"
 sources:
   - "https://docs.docker.com/engine/daemon/proxy/"
   - "https://docs.docker.com/engine/cli/proxy/"
-  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=docker-daemon-container-proxy-setup"
+  - "https://proxyjam.com/isp-proxies/"
 related:
   - "linux-desktop-proxy-setup"
   - "git-http-ssh-proxy-configuration"
@@ -21,7 +21,7 @@ For `docker pull`, set the proxy on the daemon (`/etc/docker/daemon.json` on Lin
 
 Exporting `HTTP_PROXY` in your terminal does nothing when you run `docker pull alpine`. The `docker` CLI merely sends an API call over a local socket to the background `dockerd` service, which runs in its own service environment. Meanwhile, a running container has its own isolated environment variables, and `docker build` has build-stage rules of its own.
 
-Treat Docker proxy configuration as three separate scopes so you only route what you intend through an enterprise gateway or a static residential (ISP) endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=docker-daemon-container-proxy-setup):
+Treat Docker proxy configuration as three separate scopes so you only route what you intend through an enterprise gateway or a static residential (ISP) endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/):
 
 | Scope | What it controls | Where it is configured | Key format |
 |---|---|---|---|

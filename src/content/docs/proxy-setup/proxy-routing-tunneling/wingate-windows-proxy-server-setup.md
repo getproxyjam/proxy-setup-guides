@@ -11,7 +11,7 @@ sources:
   - "https://help.qbik.com/index.php?topic_id=7"
   - "https://help.qbik.com/index.php?topic_id=29"
   - "https://help.qbik.com/index.php?topic_id=314"
-  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=wingate-windows-proxy-server-setup"
+  - "https://proxyjam.com/isp-proxies/"
 related:
   - "windows-system-proxy-setup"
   - "proxifier-proxy-rules-dns-setup"
@@ -21,7 +21,7 @@ related:
 
 **WinGate** is a Windows application from Qbik that turns one Windows machine into the internet gateway for a network. It is a proxy **server**, not a client: other computers point their proxy settings at it, and it forwards their traffic. If you want to push one PC's own traffic through a remote proxy, you need a client tool instead, such as [Proxifier](../proxifier-proxy-rules-dns-setup/) or the [Windows system proxy settings](../../desktop-mobile-setup/windows-system-proxy-setup/).
 
-This guide covers what the vendor documents, how to point clients at WinGate, and how to send its outgoing traffic to an upstream proxy such as a [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=wingate-windows-proxy-server-setup) static residential endpoint (HTTP and SOCKS5 plans). I did not install WinGate for this article. Everything below follows the vendor's website and help pages, read on 2026-12-21, and menu labels may differ in your version.
+This guide covers what the vendor documents, how to point clients at WinGate, and how to send its outgoing traffic to an upstream proxy such as a [ProxyJam](https://proxyjam.com/isp-proxies/) static residential endpoint (HTTP and SOCKS5 plans). I did not install WinGate for this article. Everything below follows the vendor's website and help pages, read on 2026-12-21, and menu labels may differ in your version.
 
 ## What WinGate provides
 
@@ -90,4 +90,4 @@ A gateway that accepts anyone is a liability. Before you leave it running:
 
 ## Undo
 
-Set the Connection tab back to direct, stop or remove the services you added, and point clients back to their old proxy settings. See [ProxyJam pricing](https://proxyjam.com/pricing/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=wingate-windows-proxy-server-setup) for endpoint plans.
+Set the Connection tab back to direct, stop or remove the services you added, and point clients back to their old proxy settings. See [ProxyJam pricing](https://proxyjam.com/pricing/) for endpoint plans.

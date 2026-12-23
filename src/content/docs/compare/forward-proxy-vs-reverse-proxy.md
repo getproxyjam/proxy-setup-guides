@@ -3,7 +3,7 @@ title: "Forward Proxy vs Reverse Proxy: The Difference"
 description: "A forward proxy acts for clients that choose it. A reverse proxy sits in front of servers. Compare who configures each and what each sees."
 sources:
   - "https://www.rfc-editor.org/rfc/rfc9110"
-  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=forward-proxy-vs-reverse-proxy"
+  - "https://proxyjam.com/isp-proxies/"
 related:
   - "socks5-proxy-configuration-fields"
   - "wingate-windows-proxy-server-setup"
@@ -45,6 +45,6 @@ A quick way to tell them apart: if you had to enter a proxy host and port in you
 
 ## Where these guides fit
 
-The proxies in these setup guides are forward proxies, including ProxyJam [static residential (ISP) proxies](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=forward-proxy-vs-reverse-proxy), which support HTTP and SOCKS5.
+The proxies in these setup guides are forward proxies, including ProxyJam [static residential (ISP) proxies](https://proxyjam.com/isp-proxies/), which support HTTP and SOCKS5.
 
 A transparent or intercepting proxy is a third case: the network redirects traffic to it without client settings. See [transparent proxying with iptables](../../proxy-setup/desktop-mobile-setup/linux-iptables-transparent-proxy/). For a forward proxy server on Windows, see [WinGate setup](../../proxy-setup/proxy-routing-tunneling/wingate-windows-proxy-server-setup/).

@@ -8,7 +8,7 @@ search_intent: "informational"
 last_reviewed: "2026-12-16"
 sources:
   - "https://www.rfc-editor.org/rfc/rfc1928"
-  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=shared-browser-state-profile-isolation"
+  - "https://proxyjam.com/isp-proxies/"
 related:
   - "one-proxy-per-browser-profile-isolation"
   - "rotate-proxy-credentials-browser-profiles"
@@ -68,4 +68,4 @@ Do not rely on a browser fingerprint test alone. Check the exit IP, DNS resolver
 
 ## When one profile per task is enough
 
-Isolation has a cost in memory, disk, and attention. A single profile per client, region, or long-lived account is usually manageable. Creating a new profile for every request adds little if the proxy endpoint is the same. Fix the endpoint strategy first, then choose how many profiles need to exist. Static residential addresses from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=shared-browser-state-profile-isolation) pair naturally with one long-lived profile per address because the address is stable for the billing period.
+Isolation has a cost in memory, disk, and attention. A single profile per client, region, or long-lived account is usually manageable. Creating a new profile for every request adds little if the proxy endpoint is the same. Fix the endpoint strategy first, then choose how many profiles need to exist. Static residential addresses from [ProxyJam](https://proxyjam.com/isp-proxies/) pair naturally with one long-lived profile per address because the address is stable for the billing period.

@@ -12,7 +12,7 @@ sources:
   - "https://manpages.debian.org/trixie/apt/apt_auth.conf.5.en.html"
   - "https://manpages.debian.org/trixie/apt/apt-config.8.en.html"
   - "https://www.sudo.ws/docs/man/1.8.32/sudoers.man/"
-  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=apt-proxy-configuration"
+  - "https://proxyjam.com/isp-proxies/"
 related:
   - "linux-desktop-proxy-setup"
   - "wget-proxy-configuration"
@@ -35,7 +35,7 @@ Tested on 2026-12-23: APT 3.0.4 and sudo 1.9.16p2 on Debian 13.8 (debian:trixie-
 
 The `apt-transport-http` manual says APT-specific proxies are set with `Acquire::http::Proxy`, and host-specific ones with `Acquire::http::Proxy::host`. Values use the URI form `scheme://[[user][:pass]@]host[:port]/`, and the supported schemes are `http`, `https` and `socks5h` (SOCKS5 with DNS resolved on the proxy side). The special value `DIRECT` means no proxy. The environment variable `http_proxy` is supported for system-wide use, and `no_proxy` is honored as well.
 
-If your provider offers both, as a [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=apt-proxy-configuration) static residential (ISP) proxy does with HTTP and SOCKS5, either the `http://` or the `socks5h://` form is valid for APT. `socks5h` is the only SOCKS spelling in the manual; do not write `socks5://`.
+If your provider offers both, as a [ProxyJam](https://proxyjam.com/isp-proxies/) static residential (ISP) proxy does with HTTP and SOCKS5, either the `http://` or the `socks5h://` form is valid for APT. `socks5h` is the only SOCKS spelling in the manual; do not write `socks5://`.
 
 The manual documents the `http` option names. `Acquire::https::Proxy` sets the proxy for HTTPS repositories. In the test, HTTPS sources also went through the proxy when only `Acquire::http::Proxy` was set; add the `https` line when the two should differ or to make the intent explicit.
 
@@ -115,4 +115,4 @@ sudo rm -f /etc/apt/apt.conf.d/95proxy /etc/apt/auth.conf.d/proxy.conf
 apt-config dump | grep -i proxy
 ```
 
-An empty result means APT is back to direct connections. Proxy plans and prices are listed on the [ProxyJam pricing page](https://proxyjam.com/pricing/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=apt-proxy-configuration). For desktop-wide settings see the [Linux proxy guide](../../desktop-mobile-setup/linux-desktop-proxy-setup/).
+An empty result means APT is back to direct connections. Proxy plans and prices are listed on the [ProxyJam pricing page](https://proxyjam.com/pricing/). For desktop-wide settings see the [Linux proxy guide](../../desktop-mobile-setup/linux-desktop-proxy-setup/).

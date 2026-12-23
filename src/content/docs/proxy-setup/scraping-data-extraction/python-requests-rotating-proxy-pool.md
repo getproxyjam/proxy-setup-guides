@@ -10,7 +10,7 @@ sources:
   - "https://requests.readthedocs.io/en/latest/user/advanced/#proxies"
   - "https://requests.readthedocs.io/en/latest/user/advanced/#session-objects"
   - "https://urllib3.readthedocs.io/en/stable/reference/urllib3.util.html"
-  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=python-requests-rotating-proxy-pool"
+  - "https://proxyjam.com/isp-proxies/"
 related:
   - "python-proxy-configuration-socks-http"
   - "scrapy-rotating-proxy-downloader-middleware"
@@ -19,7 +19,7 @@ related:
 
 The `requests` library sends a request through one proxy per call. It has no concept of a pool, cooldowns, or health checks. For scraping tasks that need many addresses, you build those pieces yourself around `requests.Session` or pick a library such as `httpx` or Scrapy that exposes more hooks.
 
-This guide shows a compact rotation layer for `requests` using endpoints from a provider such as [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=python-requests-rotating-proxy-pool), with retry logic that distinguishes proxy faults from target responses.
+This guide shows a compact rotation layer for `requests` using endpoints from a provider such as [ProxyJam](https://proxyjam.com/isp-proxies/), with retry logic that distinguishes proxy faults from target responses.
 
 ## Start with a clean proxy list
 

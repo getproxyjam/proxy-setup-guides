@@ -12,7 +12,7 @@ sources:
   - "https://www.python-httpx.org/advanced/timeouts/"
   - "https://www.python-httpx.org/troubleshooting/"
   - "https://pypi.org/project/httpx/"
-  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=httpx-proxy-configuration"
+  - "https://proxyjam.com/isp-proxies/"
 related:
   - "python-proxy-configuration-socks-http"
   - "curl-proxy-configuration"
@@ -50,7 +50,7 @@ The same `proxy=` keyword works on the top-level helpers, so `httpx.get(url, pro
 
 Proxy credentials go in the `userinfo` part of the proxy URL. Read them from environment variables, as above, and percent-encode them with `urllib.parse.quote(..., safe="")`. Without that, a password containing `/` or `#` fails with `httpx.InvalidURL`; encode every value so you do not depend on which characters the parser tolerates.
 
-If you use a [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=httpx-proxy-configuration) static residential (ISP) endpoint, the host, port, username and password come from your dashboard. The code does not change: only the four values do. Never print the proxy URL in logs, because it contains the password.
+If you use a [ProxyJam](https://proxyjam.com/isp-proxies/) static residential (ISP) endpoint, the host, port, username and password come from your dashboard. The code does not change: only the four values do. Never print the proxy URL in logs, because it contains the password.
 
 ## Choose a route per scheme or host with mounts
 

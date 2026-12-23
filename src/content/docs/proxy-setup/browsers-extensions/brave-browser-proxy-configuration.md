@@ -8,7 +8,7 @@ search_intent: "informational"
 last_reviewed: "2026-12-23"
 sources:
   - "https://chromium.googlesource.com/chromium/src/+/main/net/docs/proxy.md"
-  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=brave-browser-proxy-configuration"
+  - "https://proxyjam.com/isp-proxies/"
 related:
   - "browser-automation-studio-proxy-action"
   - "choosing-browser-proxy-extension"
@@ -70,7 +70,7 @@ When different tabs or tasks need different proxies, use a Chromium-compatible e
 
 Install it from the Chrome Web Store, which Brave supports with a warning that extensions are not reviewed by Brave. That warning is not a technical blocker, but it is a reminder to check the extension's publisher and permissions. A proxy extension can observe and modify browser requests, so only install one you trust.
 
-Extensions are useful for account separation: one proxy profile can point to a static residential endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=brave-browser-proxy-configuration) for a work portal, while another leaves local sites direct. Keep in mind that Brave profiles share the browser process. An extension's proxy setting applies to the whole profile unless it uses rules by hostname. Opening a second Brave profile does not automatically isolate network routes.
+Extensions are useful for account separation: one proxy profile can point to a static residential endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/) for a work portal, while another leaves local sites direct. Keep in mind that Brave profiles share the browser process. An extension's proxy setting applies to the whole profile unless it uses rules by hostname. Opening a second Brave profile does not automatically isolate network routes.
 
 ## Verify the route and DNS behavior
 

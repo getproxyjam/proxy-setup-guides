@@ -6,7 +6,7 @@ sources:
   - "https://www.openssh.com/txt/socks4a.protocol"
   - "https://www.rfc-editor.org/rfc/rfc1928"
   - "https://www.rfc-editor.org/rfc/rfc1929"
-  - "https://proxyjam.com/socks5-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=socks4-vs-socks5"
+  - "https://proxyjam.com/socks5-proxies/"
 related:
   - "socks5-proxy-configuration-fields"
   - "proxychains-linux-chain-configuration"
@@ -44,4 +44,4 @@ The version that prints the proxy's address is the one to select. In the last co
 
 A SOCKS4 client cannot talk to a SOCKS5-only listener just because the port is right: the handshakes differ. A SOCKS5 label also does not guarantee UDP, which the server must permit.
 
-[ProxyChains-NG](../../proxy-setup/proxy-routing-tunneling/proxychains-linux-chain-configuration/) accepts `socks4`, `socks5` and `http` entries. With `proxy_dns` on, a `socks4` entry can pass the hostname to the proxy in the SOCKS4a way. For the fields a SOCKS5 form asks for, see [SOCKS5 configuration fields](../../proxy-setup/proxy-routing-tunneling/socks5-proxy-configuration-fields/). ProxyJam static residential proxies support [SOCKS5](https://proxyjam.com/socks5-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=socks4-vs-socks5) and HTTP.
+[ProxyChains-NG](../../proxy-setup/proxy-routing-tunneling/proxychains-linux-chain-configuration/) accepts `socks4`, `socks5` and `http` entries. With `proxy_dns` on, a `socks4` entry can pass the hostname to the proxy in the SOCKS4a way. For the fields a SOCKS5 form asks for, see [SOCKS5 configuration fields](../../proxy-setup/proxy-routing-tunneling/socks5-proxy-configuration-fields/). ProxyJam static residential proxies support [SOCKS5](https://proxyjam.com/socks5-proxies/) and HTTP.

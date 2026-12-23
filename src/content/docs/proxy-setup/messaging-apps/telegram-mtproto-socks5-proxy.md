@@ -12,7 +12,7 @@ sources:
   - "https://core.telegram.org/mtproto"
   - "https://core.telegram.org/proxy"
   - "https://github.com/telegramdesktop/tdesktop/blob/dev/Telegram/SourceFiles/mtproto/mtproto_proxy_data.h"
-  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=telegram-mtproto-socks5-proxy"
+  - "https://proxyjam.com/isp-proxies/"
 related:
   - "viber-built-in-proxy-setup"
   - "whatsapp-in-app-proxy-setup"
@@ -23,7 +23,7 @@ In Telegram, add a proxy under **Settings > Data and Storage > Proxy** on mobile
 
 Telegram handles proxies differently from most messaging apps. Its mobile Add Proxy screen offers two distinct types, **MTProto** and **SOCKS5**, and Telegram Desktop adds **HTTP** and **WEB**. They are not interchangeable. An MTProto proxy is a Telegram-specific relay that understands Telegram's own protocol and requires a secret shared by the proxy operator. A SOCKS5 proxy is a general-purpose TCP proxy that carries Telegram's encrypted traffic without understanding it. Picking the wrong type for the credentials you have is the most common reason a proxy will not connect.
 
-This guide explains both options, shows where to add them on each platform, and covers verification and troubleshooting. If you use a static residential (ISP) endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=telegram-mtproto-socks5-proxy), it is the kind of endpoint you would use as a SOCKS5 proxy if your plan provides SOCKS5 access.
+This guide explains both options, shows where to add them on each platform, and covers verification and troubleshooting. If you use a static residential (ISP) endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/), it is the kind of endpoint you would use as a SOCKS5 proxy if your plan provides SOCKS5 access.
 
 ## MTProto proxy: Telegram-specific relay
 

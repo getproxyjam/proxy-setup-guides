@@ -11,7 +11,7 @@ sources:
   - "https://www.proxifier.com/docs/win-v4/proxy.html"
   - "https://www.proxifier.com/docs/win-v4/rules.html"
   - "https://www.proxifier.com/docs/win-v4/dns.html"
-  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=proxifier-proxy-rules-dns-setup"
+  - "https://proxyjam.com/isp-proxies/"
 related:
   - "proxycap-proxy-rules-setup"
   - "win2socks-transparent-proxy-windows"
@@ -22,7 +22,7 @@ Add your endpoint under **Profile > Proxy Servers**, choosing SOCKS Version 5, o
 
 Proxifier is a desktop client for Windows and macOS that sends connections from applications through SOCKS or HTTPS proxies, even when the applications have no proxy settings. You define proxy servers in a profile, then create rules that match applications and target hosts. It also supports proxy chains, redundancy, logging, and name resolution options.
 
-The examples here use a Windows installation and a static residential (ISP) endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=proxifier-proxy-rules-dns-setup). The same workflow applies on macOS. Proxifier's site changed ownership recently, but its version 4 documentation remains published at `proxifier.com/docs/win-v4/`; check that documentation for your exact build if a dialog differs.
+The examples here use a Windows installation and a static residential (ISP) endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/). The same workflow applies on macOS. Proxifier's site changed ownership recently, but its version 4 documentation remains published at `proxifier.com/docs/win-v4/`; check that documentation for your exact build if a dialog differs.
 
 ## Adding a proxy server
 
@@ -90,4 +90,4 @@ Proxy chains route a connection through several proxies in sequence. Each extra 
 
 Save separate profiles for different tasks, keep the default direct rule intact as a fallback, and export the profile before upgrades.
 
-For a single long-lived session, a static ISP endpoint keeps the exit address stable. If you need distinct addresses for different applications or regions, configure separate proxy entries and explicit rules, and choose endpoints from a plan that matches the number of locations you need. Check [ProxyJam pricing](https://proxyjam.com/pricing/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=proxifier-proxy-rules-dns-setup) for current options, and use Proxifier and proxies only where authorized and in line with the accessed service's terms.
+For a single long-lived session, a static ISP endpoint keeps the exit address stable. If you need distinct addresses for different applications or regions, configure separate proxy entries and explicit rules, and choose endpoints from a plan that matches the number of locations you need. Check [ProxyJam pricing](https://proxyjam.com/pricing/) for current options, and use Proxifier and proxies only where authorized and in line with the accessed service's terms.

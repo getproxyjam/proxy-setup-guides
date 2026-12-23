@@ -10,7 +10,7 @@ sources:
   - "https://www.rfc-editor.org/rfc/rfc9110#name-402-payment-required"
   - "https://www.x402.org/"
   - "https://docs.lightning.engineering/the-lightning-network/l402"
-  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=http-402-payment-required-x402-l402"
+  - "https://proxyjam.com/isp-proxies/"
 related:
   - "embedding-proxy-in-application-code"
   - "proxy-configuration-for-ai-agents"
@@ -65,4 +65,4 @@ When an automated client talks to a paid endpoint through an HTTP or SOCKS5 prox
 
 Reproduce the exchange with a minimal script before adding it to an agent or scheduler. Log the status code, the payment challenge fields, and the final status without logging wallet keys or preimages. Use a test network or small limits first. Set hard spending caps in configuration and refuse challenges whose amount, asset, or recipient does not match expectations.
 
-Run an IP check through the same proxy configuration to confirm egress. If the challenge requires allowlisting or a specific origin, the proxy's exit address from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=http-402-payment-required-x402-l402) is the address the server sees. When a paid request succeeds directly but fails through the proxy, capture both request and response headers with a local echo service and compare them. The fix is usually a stripped header, a retried POST, or a timeout set too low for wallet signing and settlement.
+Run an IP check through the same proxy configuration to confirm egress. If the challenge requires allowlisting or a specific origin, the proxy's exit address from [ProxyJam](https://proxyjam.com/isp-proxies/) is the address the server sees. When a paid request succeeds directly but fails through the proxy, capture both request and response headers with a local echo service and compare them. The fix is usually a stripped header, a retried POST, or a timeout set too low for wallet signing and settlement.

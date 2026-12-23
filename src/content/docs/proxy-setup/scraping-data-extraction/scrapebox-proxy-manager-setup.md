@@ -8,8 +8,8 @@ search_intent: "informational"
 last_reviewed: "2026-12-16"
 sources:
   - "https://www.scrapebox.com/proxy-harvester"
-  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=scrapebox-proxy-manager-setup"
-  - "https://proxyjam.com/pricing/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=scrapebox-proxy-manager-setup"
+  - "https://proxyjam.com/isp-proxies/"
+  - "https://proxyjam.com/pricing/"
 related:
   - "curl-proxy-configuration"
   - "a-parser-proxy-checker-task-setup"
@@ -33,7 +33,7 @@ Scrapebox reads one proxy per line. It accepts two layouts:
 
 The two-field form is for IP-authorized endpoints where the provider recognizes your public address. The four-field form adds username and password separated by colons. A hostname works in place of the IP address, which matters for gateways and for static residential endpoints presented as a hostname.
 
-When you copy endpoint details from the [ProxyJam dashboard](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=scrapebox-proxy-manager-setup), keep the provider's displayed order of host, port, username, and password. Do not add spaces around colons or quotes around fields. If your list mixes IP-authorized and credentialed lines, split them into separate files so you can keep authentication behavior predictable.
+When you copy endpoint details from the [ProxyJam dashboard](https://proxyjam.com/isp-proxies/), keep the provider's displayed order of host, port, username, and password. Do not add spaces around colons or quotes around fields. If your list mixes IP-authorized and credentialed lines, split them into separate files so you can keep authentication behavior predictable.
 
 For a static residential endpoint, the four-field form is typical:
 

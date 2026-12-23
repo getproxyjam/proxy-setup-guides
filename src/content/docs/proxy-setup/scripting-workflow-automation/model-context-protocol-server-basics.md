@@ -7,11 +7,11 @@ primary_keyword: "what is an mcp server"
 search_intent: "informational"
 last_reviewed: "2026-12-16"
 sources:
-  - "https://proxyjam.com/mcp/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=model-context-protocol-server-basics"
+  - "https://proxyjam.com/mcp/"
   - "https://modelcontextprotocol.io/docs/learn/architecture"
   - "https://modelcontextprotocol.io/specification/2025-06-18"
   - "https://modelcontextprotocol.io/docs/learn/server-concepts"
-  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=model-context-protocol-server-basics"
+  - "https://proxyjam.com/isp-proxies/"
 related:
   - "proxy-configuration-for-ai-agents"
   - "playwright-mcp-claude-code-proxy"
@@ -82,7 +82,7 @@ MCP itself does not specify proxy configuration. Whether traffic uses a proxy de
 - A remote HTTP MCP server is reached by the host's HTTP client, which may use a system proxy, an application setting, or environment variables.
 - A server that drives a browser launches a separate browser process, so its proxy must be configured through that tool's launch options rather than through the server's environment alone.
 
-If you need requests to leave through a fixed static residential address, for example to automate a partner portal from an agent workflow, an endpoint from [ProxyJam's ISP proxies](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=model-context-protocol-server-basics) can be supplied to the relevant HTTP client or browser launch configuration. Keep proxy credentials in environment variables or a secret manager and exclude internal hosts with `NO_PROXY`.
+If you need requests to leave through a fixed static residential address, for example to automate a partner portal from an agent workflow, an endpoint from [ProxyJam's ISP proxies](https://proxyjam.com/isp-proxies/) can be supplied to the relevant HTTP client or browser launch configuration. Keep proxy credentials in environment variables or a secret manager and exclude internal hosts with `NO_PROXY`.
 
 ## Security and operational advice
 

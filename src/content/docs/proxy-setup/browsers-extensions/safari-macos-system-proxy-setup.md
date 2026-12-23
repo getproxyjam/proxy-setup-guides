@@ -9,7 +9,7 @@ last_reviewed: "2026-12-16"
 sources:
   - "https://support.apple.com/guide/mac-help/change-proxy-settings-on-mac-mchlp2591/mac"
   - "https://support.apple.com/guide/mac-help/use-proxy-servers-mchlp1133/mac"
-  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=safari-macos-system-proxy-setup"
+  - "https://proxyjam.com/isp-proxies/"
 related:
   - "opera-browser-proxy-configuration"
   - "switchyomega-zeroomega-browser-profiles"
@@ -30,7 +30,7 @@ For a manual setup, turn on Web proxy and enter the server address and port from
 
 You can add bypass entries for local addresses and internal domains in the "Bypass proxy settings for these Hosts and Domains" field, for example `localhost`, `127.0.0.1`, and `*.local`. Click OK to apply, then OK again on the network pane. Safari generally picks up the change at once, but reloading a page or restarting Safari avoids stale connections.
 
-A proxy that requires a username and password will trigger a system authentication dialog on the first request. macOS can store the credentials in the keychain if you choose to save them. For a static residential proxy endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=safari-macos-system-proxy-setup), use the host, port, and login details exactly as shown in the dashboard. If the provider authenticates by IP allowlist instead, leave the credential prompt to fail and check that your public IP is registered.
+A proxy that requires a username and password will trigger a system authentication dialog on the first request. macOS can store the credentials in the keychain if you choose to save them. For a static residential proxy endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/), use the host, port, and login details exactly as shown in the dashboard. If the provider authenticates by IP allowlist instead, leave the credential prompt to fail and check that your public IP is registered.
 
 For automatic configuration, turn on Automatic proxy configuration and enter a PAC file URL, or use Automatic proxy discovery if your network runs a discovery service. Avoid enabling manual and automatic options simultaneously unless you are certain which one takes precedence; on macOS the manual settings and an enabled PAC can combine in ways that are hard to predict.
 

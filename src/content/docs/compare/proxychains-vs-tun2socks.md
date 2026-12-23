@@ -5,7 +5,7 @@ sources:
   - "https://github.com/rofl0r/proxychains-ng"
   - "https://github.com/xjasonlyu/tun2socks"
   - "https://docs.kernel.org/networking/tuntap.html"
-  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=proxychains-vs-tun2socks"
+  - "https://proxyjam.com/isp-proxies/"
 related:
   - "proxychains-linux-chain-configuration"
   - "linux-iptables-transparent-proxy"
@@ -51,4 +51,4 @@ Nothing uses the tunnel until you add routes to `tun0`. Start with a route to a 
 
 ## Limits to know
 
-An HTTP proxy tunnel carries TCP, so do not expect UDP through it with either tool. If you want a graphical client with a TUN mode, see [Throne](../../proxy-setup/proxy-routing-tunneling/throne-proxy-client-tun-dns/). ProxyJam [static residential (ISP) proxies](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=proxychains-vs-tun2socks) support HTTP and SOCKS5.
+An HTTP proxy tunnel carries TCP, so do not expect UDP through it with either tool. If you want a graphical client with a TUN mode, see [Throne](../../proxy-setup/proxy-routing-tunneling/throne-proxy-client-tun-dns/). ProxyJam [static residential (ISP) proxies](https://proxyjam.com/isp-proxies/) support HTTP and SOCKS5.

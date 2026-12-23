@@ -9,7 +9,7 @@ last_reviewed: "2026-12-16"
 sources:
   - "https://curl.se/docs/manpage.html"
   - "https://www.rfc-editor.org/rfc/rfc1928"
-  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=add-proxy-to-isolated-browser-profile"
+  - "https://proxyjam.com/isp-proxies/"
 related:
   - "backup-export-profile-proxy-mappings"
   - "browser-profile-bypass-lists-direct-routing"
@@ -25,7 +25,7 @@ A multi-profile browser keeps cookies, local storage, extensions, and fingerprin
 
 ## What to collect before editing the profile
 
-Have the connection details ready before you open the settings form. For a static residential or ISP endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=add-proxy-to-isolated-browser-profile), these come from the dashboard:
+Have the connection details ready before you open the settings form. For a static residential or ISP endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/), these come from the dashboard:
 
 - Protocol: HTTP or SOCKS5, matching the endpoint.
 - Host or IP address of the proxy gateway.
@@ -75,7 +75,7 @@ If the addresses match, the profile may still be connecting directly, so check t
 
 ## Keep a record of the assignment
 
-Maintain a small table with profile name, proxy host, port, protocol, region, and the date it was assigned. That record pays off when an endpoint expires, when you need to check why two accounts saw the same address, or when a teammate takes over the setup. Static residential endpoints from ProxyJam are intended for tasks that benefit from an address that remains consistent; if you need a different model, review the available options and [pricing](https://proxyjam.com/pricing/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=add-proxy-to-isolated-browser-profile) before assigning endpoints in bulk.
+Maintain a small table with profile name, proxy host, port, protocol, region, and the date it was assigned. That record pays off when an endpoint expires, when you need to check why two accounts saw the same address, or when a teammate takes over the setup. Static residential endpoints from ProxyJam are intended for tasks that benefit from an address that remains consistent; if you need a different model, review the available options and [pricing](https://proxyjam.com/pricing/) before assigning endpoints in bulk.
 
 ## Quick check
 

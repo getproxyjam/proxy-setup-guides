@@ -8,7 +8,7 @@ search_intent: "informational"
 last_reviewed: "2026-12-16"
 sources:
   - "https://www.rfc-editor.org/rfc/rfc1928"
-  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=change-proxy-existing-browser-profile"
+  - "https://proxyjam.com/isp-proxies/"
 related:
   - "recover-browser-profile-after-ip-change"
   - "bulk-assign-proxies-multiple-browser-profiles"
@@ -64,4 +64,4 @@ When a site rejects the new address, return to the old endpoint and confirm the 
 5. A low-risk target page loads, then the working site is opened.
 6. Inventory is updated with the new endpoint and date.
 
-Proxy endpoints change for many reasons: renewal, region moves, or a new provider such as a static residential [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=change-proxy-existing-browser-profile) plan. Treat the change as a small migration rather than a field edit.
+Proxy endpoints change for many reasons: renewal, region moves, or a new provider such as a static residential [ProxyJam](https://proxyjam.com/isp-proxies/) plan. Treat the change as a small migration rather than a field edit.

@@ -10,7 +10,7 @@ sources:
   - "https://git.savannah.gnu.org/cgit/wget.git/tree/src/http.c"
   - "https://www.gnu.org/software/wget/manual/html_node/Proxies.html"
   - "https://www.gnu.org/software/wget/manual/html_node/Wgetrc-Commands.html"
-  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=wget-proxy-configuration"
+  - "https://proxyjam.com/isp-proxies/"
 related:
   - "curl-proxy-configuration"
   - "proxychains-linux-chain-configuration"
@@ -29,7 +29,7 @@ wget -qO- \
   https://api.ipify.org
 ```
 
-Notice the scheme in `https_proxy=http://proxy.example.com:8080`: `https_proxy` selects which proxy Wget uses for `https://` target URLs, while `http://` describes the plain TCP `CONNECT` transport to your proxy port (such as the HTTP port of a [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=wget-proxy-configuration) static residential ISP proxy). Wget still negotiates end-to-end TLS with the target website inside the `CONNECT` tunnel and validates the website's certificate normally.
+Notice the scheme in `https_proxy=http://proxy.example.com:8080`: `https_proxy` selects which proxy Wget uses for `https://` target URLs, while `http://` describes the plain TCP `CONNECT` transport to your proxy port (such as the HTTP port of a [ProxyJam](https://proxyjam.com/isp-proxies/) static residential ISP proxy). Wget still negotiates end-to-end TLS with the target website inside the `CONNECT` tunnel and validates the website's certificate normally.
 
 ## Three ways to configure a proxy in Wget
 

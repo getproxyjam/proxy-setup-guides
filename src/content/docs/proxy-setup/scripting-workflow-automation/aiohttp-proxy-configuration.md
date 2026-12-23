@@ -11,7 +11,7 @@ sources:
   - "https://docs.aiohttp.org/en/stable/client_reference.html"
   - "https://pypi.org/project/aiohttp/"
   - "https://pypi.org/project/aiohttp-socks/"
-  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=aiohttp-proxy-configuration"
+  - "https://proxyjam.com/isp-proxies/"
 related:
   - "python-proxy-configuration-socks-http"
   - "curl-proxy-configuration"
@@ -59,7 +59,7 @@ The docs list three ways to authenticate to a proxy:
 2. Send a `Proxy-Authorization` header through `proxy_headers`, as in the opening example, using `aiohttp.encode_basic_auth`.
 3. Pass `proxy_auth=aiohttp.BasicAuth(user, password)`. Many older articles show this form. From aiohttp 3.14 it is documented as deprecated and scheduled for removal in 4.0, so prefer option 2 in new code.
 
-Whichever you choose, keep the values in environment variables or a secrets manager. A [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=aiohttp-proxy-configuration) static residential (ISP) HTTP endpoint is configured exactly like the placeholder host above: replace the host, port, username and password with the values from your account.
+Whichever you choose, keep the values in environment variables or a secrets manager. A [ProxyJam](https://proxyjam.com/isp-proxies/) static residential (ISP) HTTP endpoint is configured exactly like the placeholder host above: replace the host, port, username and password with the values from your account.
 
 ## Set a default proxy for the whole session
 

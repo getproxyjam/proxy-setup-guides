@@ -10,7 +10,7 @@ sources:
   - "https://docs.python.org/3/using/windows.html"
   - "https://docs.python.org/3/library/venv.html"
   - "https://docs.python.org/3/using/cmdline.html"
-  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=run-python-script-from-terminal"
+  - "https://proxyjam.com/isp-proxies/"
 related:
   - "check-python-syntax-before-running"
   - "embedding-proxy-in-application-code"
@@ -133,4 +133,4 @@ Running a script from an IDE uses the editor's own interpreter setting, which ma
 
 ## Make scripts convenient to rerun
 
-On Linux and macOS, a shebang line such as `#!/usr/bin/env python3` lets you execute a script as `./script.py` after marking it executable. On Windows, file associations may launch a console and close it immediately, so running through `py` inside an existing terminal is more predictable. For shared work, add a short `README` with the exact interpreter version and install command. Consistent environments make a pipeline script behave the same on a laptop, a CI runner, and a server, including when outbound requests use [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=run-python-script-from-terminal) endpoints configured through environment variables.
+On Linux and macOS, a shebang line such as `#!/usr/bin/env python3` lets you execute a script as `./script.py` after marking it executable. On Windows, file associations may launch a console and close it immediately, so running through `py` inside an existing terminal is more predictable. For shared work, add a short `README` with the exact interpreter version and install command. Consistent environments make a pipeline script behave the same on a laptop, a CI runner, and a server, including when outbound requests use [ProxyJam](https://proxyjam.com/isp-proxies/) endpoints configured through environment variables.

@@ -11,7 +11,7 @@ sources:
   - "https://docs.npmjs.com/cli/v11/configuring-npm/npmrc"
   - "https://yarnpkg.com/configuration/yarnrc"
   - "https://pnpm.io/settings/network"
-  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=npm-yarn-proxy-configuration"
+  - "https://proxyjam.com/isp-proxies/"
 related:
   - "git-http-ssh-proxy-configuration"
   - "curl-proxy-configuration"
@@ -25,7 +25,7 @@ npm talks to its registry over HTTPS, so the setting that matters is `https-prox
 npm install left-pad --https-proxy="$NPM_PROXY_URL"
 ```
 
-Here `NPM_PROXY_URL` holds something like `http://proxy.example.com:8080`. The scheme describes how npm reaches the proxy (plain HTTP to its port), not the registry; the registry connection is still TLS inside the tunnel. The same pattern works with a [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=npm-yarn-proxy-configuration) static residential proxy, which supports HTTP and SOCKS5. The HTTP port is the usual choice; npm also installed through a `socks5h://` URL in the test.
+Here `NPM_PROXY_URL` holds something like `http://proxy.example.com:8080`. The scheme describes how npm reaches the proxy (plain HTTP to its port), not the registry; the registry connection is still TLS inside the tunnel. The same pattern works with a [ProxyJam](https://proxyjam.com/isp-proxies/) static residential proxy, which supports HTTP and SOCKS5. The HTTP port is the usual choice; npm also installed through a `socks5h://` URL in the test.
 
 Tested on 2026-12-23: npm 11.21.3, Yarn 4.19.0 and 1.22.22, pnpm 12.30.1 on Node.js 26.15.1 (node:26.15.1-trixie-slim), against a local authenticated test proxy.
 
@@ -118,4 +118,4 @@ npm config delete proxy
 unset NPM_PROXY_URL
 ```
 
-Use `--location=project` on `npm config delete` to edit the project file instead of the user file. For a single command, pass `--noproxy` with the host list, or run without the variable. Pricing for the proxy plan itself is on the [ProxyJam pricing page](https://proxyjam.com/pricing/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=npm-yarn-proxy-configuration). For Git dependencies pulled by npm, see the [Git proxy guide](../git-http-ssh-proxy-configuration/).
+Use `--location=project` on `npm config delete` to edit the project file instead of the user file. For a single command, pass `--noproxy` with the host list, or run without the variable. Pricing for the proxy plan itself is on the [ProxyJam pricing page](https://proxyjam.com/pricing/). For Git dependencies pulled by npm, see the [Git proxy guide](../git-http-ssh-proxy-configuration/).

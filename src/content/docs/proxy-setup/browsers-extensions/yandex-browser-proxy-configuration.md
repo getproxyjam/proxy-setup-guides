@@ -9,7 +9,7 @@ last_reviewed: "2026-12-23"
 sources:
   - "https://browser.yandex.com/help/"
   - "https://chromium.googlesource.com/chromium/src/+/main/net/docs/proxy.md"
-  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=yandex-browser-proxy-configuration"
+  - "https://proxyjam.com/isp-proxies/"
 related:
   - "vivaldi-browser-proxy-configuration"
   - "zennoposter-proxy-action-setup"
@@ -60,7 +60,7 @@ yandex-browser --proxy-server="socks5://proxy.example.com:1080"
 
 The scheme must match the proxy listener. `http://` for a normal HTTP proxy, `https://` only if the connection to the proxy itself uses TLS, and `socks5://` for SOCKS5. If you omit the scheme, Chromium assumes HTTP. Yandex Browser cannot send a username and password to a SOCKS5 proxy: a SOCKS5 endpoint that requires them fails with `ERR_SOCKS_CONNECTION_FAILED`. To keep local addresses off the tunnel, add `--proxy-bypass-list="localhost;127.0.0.1;*.corp.example"`.
 
-The flag overrides system proxy settings for that browser process only. It does not embed credentials, so Yandex Browser shows a **Sign in** dialog when challenged, and a wrong password brings the empty dialog back. After a successful sign-in, version 26.11 saved the login and password automatically and said "Password added to keychain"; remember that on a shared computer. To make the flag persistent, edit a dedicated shortcut target or create a launcher script. For endpoints that a provider such as [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=yandex-browser-proxy-configuration) supplies with username and password authentication, users often pair the flag with a credential prompt, or switch to an extension if they need multiple profiles.
+The flag overrides system proxy settings for that browser process only. It does not embed credentials, so Yandex Browser shows a **Sign in** dialog when challenged, and a wrong password brings the empty dialog back. After a successful sign-in, version 26.11 saved the login and password automatically and said "Password added to keychain"; remember that on a shared computer. To make the flag persistent, edit a dedicated shortcut target or create a launcher script. For endpoints that a provider such as [ProxyJam](https://proxyjam.com/isp-proxies/) supplies with username and password authentication, users often pair the flag with a credential prompt, or switch to an extension if they need multiple profiles.
 
 ![Yandex Browser Sign in dialog for the proxy http://203.0.113.10:8080 with user name proxy_user and a masked password](../../../../assets/screenshots/desktop-yandex-proxy-login.png)
 

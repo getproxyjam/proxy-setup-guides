@@ -9,7 +9,7 @@ last_reviewed: "2026-12-23"
 sources:
   - "https://developer.android.com/studio/run/emulator-networking"
   - "https://developer.android.com/reference/android/net/ProxyInfo"
-  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=android-wifi-proxy-setup"
+  - "https://proxyjam.com/isp-proxies/"
 related:
   - "iphone-ipad-wifi-proxy-setup"
   - "samsung-galaxy-wifi-proxy-setup"
@@ -23,7 +23,7 @@ Tested on 2026-12-23: Android Settings and Chrome 133.0.6943.137, Android 16 emu
 
 Android exposes proxy configuration per saved Wi-Fi network rather than as a single phone-wide switch. The interface is plain: a host, a port, and a list of bypassed addresses. That simplicity covers most HTTP proxy testing, but it also means there are no credential fields and no SOCKS5 option in the stock dialog. Understanding those boundaries before you start saves a lot of debugging.
 
-Stock Android steps below apply to Pixel and other AOSP-based devices. Samsung One UI and other manufacturer skins move the labels around; the underlying fields are the same. If you need a static residential (ISP) endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=android-wifi-proxy-setup), have the host, port, and access method from your dashboard ready.
+Stock Android steps below apply to Pixel and other AOSP-based devices. Samsung One UI and other manufacturer skins move the labels around; the underlying fields are the same. If you need a static residential (ISP) endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/), have the host, port, and access method from your dashboard ready.
 
 ## Configure a Wi-Fi proxy in Settings
 

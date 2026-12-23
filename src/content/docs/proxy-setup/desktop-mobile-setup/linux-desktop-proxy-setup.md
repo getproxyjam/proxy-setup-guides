@@ -10,7 +10,7 @@ sources:
   - "https://help.gnome.org/users/gnome-help/stable/net-proxy.html"
   - "https://manpages.debian.org/bookworm/apt/apt.conf.5.en.html"
   - "https://curl.se/docs/manpage.html"
-  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=linux-desktop-proxy-setup"
+  - "https://proxyjam.com/isp-proxies/"
 related:
   - "linux-iptables-transparent-proxy"
   - "iphone-ipad-wifi-proxy-setup"
@@ -23,7 +23,7 @@ On GNOME use **Settings > Network > Proxy**, and on KDE Plasma the Proxy page in
 
 Unlike Windows or macOS, Linux has no single system proxy switch that every desktop and command line program respects. GNOME and KDE each expose a desktop proxy configuration that sandboxed apps and toolkit libraries may read, while shells, package managers, browsers, and services read environment variables or their own configuration files. A working setup therefore means configuring the layer your application actually uses, and then verifying the exit address instead of assuming it changed.
 
-The examples below use a static residential (ISP) endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=linux-desktop-proxy-setup). Keep the host, port, and credentials from your dashboard ready; substitute them wherever `proxy.example.net:8080` appears.
+The examples below use a static residential (ISP) endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/). Keep the host, port, and credentials from your dashboard ready; substitute them wherever `proxy.example.net:8080` appears.
 
 ## GNOME Settings
 

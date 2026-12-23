@@ -13,7 +13,7 @@ sources:
   - "https://github.com/rofl0r/proxychains-ng/blob/master/src/core.c"
   - "https://github.com/rofl0r/proxychains-ng"
   - "https://raw.githubusercontent.com/rofl0r/proxychains-ng/master/README"
-  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=proxychains-linux-chain-configuration"
+  - "https://proxyjam.com/isp-proxies/"
 related:
   - "openvpn-client-http-socks-proxy"
   - "socks5-proxy-configuration-fields"
@@ -26,7 +26,7 @@ ProxyChains is a Linux and Unix tool that forces dynamically linked programs to 
 
 The maintained implementation is ProxyChains-NG (`proxychains4`). It supports SOCKS4, SOCKS4a, SOCKS5, and HTTP proxies and handles TCP only. UDP and ICMP are not proxied, DNS behavior depends on the `proxy_dns` option and the program, and statically linked binaries cannot be captured.
 
-This guide covers installation, the configuration file, chain modes, DNS, and verification on a typical Debian or Ubuntu system. Proxy endpoints can be local proxies or a remote SOCKS5/HTTP endpoint such as a static residential (ISP) proxy from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=proxychains-linux-chain-configuration).
+This guide covers installation, the configuration file, chain modes, DNS, and verification on a typical Debian or Ubuntu system. Proxy endpoints can be local proxies or a remote SOCKS5/HTTP endpoint such as a static residential (ISP) proxy from [ProxyJam](https://proxyjam.com/isp-proxies/).
 
 ## Installation and config file location
 
@@ -127,4 +127,4 @@ Useful checks:
 | `!!!need more proxies!!!` | Not enough working proxies for the chain mode or `chain_len` | Remove dead entries, lower `chain_len` or use `dynamic_chain` |
 | Program connects directly and prints no hop lines | Static binary, or a setuid program that drops `LD_PRELOAD` | Use an iptables or TUN method instead |
 
-ProxyChains is a per-command wrapper, not a system-wide VPN. Each command needs the `proxychains4` prefix, it provides no encryption beyond the proxy protocol, and it does not hide local metadata such as traffic volume. Review [ProxyJam plans](https://proxyjam.com/pricing/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=proxychains-linux-chain-configuration) when you need multiple static endpoints for different chains.
+ProxyChains is a per-command wrapper, not a system-wide VPN. Each command needs the `proxychains4` prefix, it provides no encryption beyond the proxy protocol, and it does not hide local metadata such as traffic volume. Review [ProxyJam plans](https://proxyjam.com/pricing/) when you need multiple static endpoints for different chains.

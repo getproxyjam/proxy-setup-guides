@@ -10,7 +10,7 @@ sources:
   - "https://github.com/microsoft/playwright-mcp"
   - "https://docs.anthropic.com/en/docs/claude-code/mcp"
   - "https://playwright.dev/docs/network#proxy-configuration"
-  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=playwright-mcp-claude-code-proxy"
+  - "https://proxyjam.com/isp-proxies/"
 related:
   - "playwright-browser-proxy-setup"
   - "model-context-protocol-server-basics"
@@ -25,7 +25,7 @@ Playwright MCP is Microsoft's Model Context Protocol server for browser automati
 
 ## Prerequisites
 
-You need Node.js 20 or newer, Claude Code installed and signed in, and access to the Playwright MCP package through `npx`. A proxy endpoint with host, port, and credentials if required completes the setup. For a stable session address, a static residential endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=playwright-mcp-claude-code-proxy) can be used like any other HTTP or SOCKS5 proxy. Confirm the proxy works with a simple curl request before involving the agent.
+You need Node.js 20 or newer, Claude Code installed and signed in, and access to the Playwright MCP package through `npx`. A proxy endpoint with host, port, and credentials if required completes the setup. For a stable session address, a static residential endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/) can be used like any other HTTP or SOCKS5 proxy. Confirm the proxy works with a simple curl request before involving the agent.
 
 ## Add the server to Claude Code
 

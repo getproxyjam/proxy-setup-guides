@@ -6,7 +6,7 @@ sources:
   - "https://www.rfc-editor.org/rfc/rfc1928"
   - "https://www.rfc-editor.org/rfc/rfc1929"
   - "https://curl.se/docs/manpage.html"
-  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=http-vs-socks5-proxy"
+  - "https://proxyjam.com/isp-proxies/"
 related:
   - "http-vs-socks5-proxy-browser-profile"
   - "socks5-proxy-configuration-fields"
@@ -54,4 +54,4 @@ Each row repeats what the linked guide states. Versions change, so check the gui
 - **HTTP:** system proxy dialogs, package managers, authenticated Chrome sessions.
 - **SOCKS5:** non-HTTP TCP clients, tools that only offer SOCKS, and UDP relay where both ends support it.
 
-Match the protocol to the port your provider lists. ProxyJam [static residential (ISP) proxies](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=http-vs-socks5-proxy) support both HTTP and SOCKS5. For browser profiles specifically, see [HTTP vs SOCKS5 in a browser profile](../../proxy-setup/multi-profile-browsers/http-vs-socks5-proxy-browser-profile/).
+Match the protocol to the port your provider lists. ProxyJam [static residential (ISP) proxies](https://proxyjam.com/isp-proxies/) support both HTTP and SOCKS5. For browser profiles specifically, see [HTTP vs SOCKS5 in a browser profile](../../proxy-setup/multi-profile-browsers/http-vs-socks5-proxy-browser-profile/).

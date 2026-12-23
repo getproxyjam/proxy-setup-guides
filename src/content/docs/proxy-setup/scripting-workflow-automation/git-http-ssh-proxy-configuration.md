@@ -9,8 +9,8 @@ last_reviewed: "2026-12-23"
 sources:
   - "https://git-scm.com/docs/git-config"
   - "https://man.openbsd.org/ssh_config"
-  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=git-http-ssh-proxy-configuration"
-  - "https://proxyjam.com/socks5-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=git-http-ssh-proxy-configuration"
+  - "https://proxyjam.com/isp-proxies/"
+  - "https://proxyjam.com/socks5-proxies/"
 related:
   - "curl-proxy-configuration"
   - "docker-daemon-container-proxy-setup"
@@ -29,7 +29,7 @@ Git uses two completely separate network stacks depending on your remote URL:
 
 The unencrypted `git://` protocol is a third case: it ignores `http.proxy` and uses `core.gitProxy`. This page is about your Git client settings, not the separate GitProxy push-policy server from FINOS.
 
-Check which transport your repository uses with `git remote -v` before configuring your [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=git-http-ssh-proxy-configuration) static residential (ISP) endpoint.
+Check which transport your repository uses with `git remote -v` before configuring your [ProxyJam](https://proxyjam.com/isp-proxies/) static residential (ISP) endpoint.
 
 ## HTTPS remotes: scope the proxy and protect passwords
 
@@ -87,7 +87,7 @@ The file replaces the default CA bundle for matching URLs. Do not set `http.sslV
 
 ## SSH remotes: configure OpenSSH ProxyCommand
 
-To tunnel `git@github.com:...` over an HTTP `CONNECT` or [SOCKS5 proxy](https://proxyjam.com/socks5-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=git-http-ssh-proxy-configuration), edit `~/.ssh/config` (with `chmod 600 ~/.ssh/config`) and define a `ProxyCommand` for that Git host.
+To tunnel `git@github.com:...` over an HTTP `CONNECT` or [SOCKS5 proxy](https://proxyjam.com/socks5-proxies/), edit `~/.ssh/config` (with `chmod 600 ~/.ssh/config`) and define a `ProxyCommand` for that Git host.
 
 ### macOS and Linux (OpenBSD `nc` / `ncat`)
 

@@ -9,8 +9,8 @@ last_reviewed: "2026-12-18"
 sources:
   - "https://apps.apple.com/us/app/potatso/id1239860606"
   - "https://developer.apple.com/documentation/networkextension"
-  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=potatso-ios-proxy-client-setup"
-  - "https://proxyjam.com/socks5-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=potatso-ios-proxy-client-setup"
+  - "https://proxyjam.com/isp-proxies/"
+  - "https://proxyjam.com/socks5-proxies/"
 related:
   - "shadowrocket-proxy-server-setup"
   - "iphone-ipad-wifi-proxy-setup"
@@ -20,9 +20,9 @@ related:
 
 In Potatso, add an HTTP or SOCKS5 server from the **Home** tab, pick **Global** mode for the first test, then connect and allow the VPN configuration. Check the exit address in Safari before switching to rule-based routing.
 
-Apple's built-in iOS proxy menu applies only to a single Wi-Fi network and supports HTTP/PAC without SOCKS5. **Potatso** (published on the App Store by Potatso Lab LTD for iOS and iPadOS 17.0 or newer) is a free-to-download Network Extension client built around a Mihomo (Clash)-compatible routing engine. Once connected, it tunnels iPhone or iPad app traffic across both Wi-Fi and cellular data through your own HTTP(S) or [SOCKS5 proxy](https://proxyjam.com/socks5-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=potatso-ios-proxy-client-setup).
+Apple's built-in iOS proxy menu applies only to a single Wi-Fi network and supports HTTP/PAC without SOCKS5. **Potatso** (published on the App Store by Potatso Lab LTD for iOS and iPadOS 17.0 or newer) is a free-to-download Network Extension client built around a Mihomo (Clash)-compatible routing engine. Once connected, it tunnels iPhone or iPad app traffic across both Wi-Fi and cellular data through your own HTTP(S) or [SOCKS5 proxy](https://proxyjam.com/socks5-proxies/).
 
-Note for older tutorials: many third-party guides still show screenshots of the retired "Potatso Lite" interface. Current Potatso 3.x consolidates manual servers, Clash/Mihomo imports, live connection logs, and per-profile DNS controls into one app. Potatso supplies zero proxy servers itself; prepare the host, port, username, and password from your [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=potatso-ios-proxy-client-setup) dashboard first.
+Note for older tutorials: many third-party guides still show screenshots of the retired "Potatso Lite" interface. Current Potatso 3.x consolidates manual servers, Clash/Mihomo imports, live connection logs, and per-profile DNS controls into one app. Potatso supplies zero proxy servers itself; prepare the host, port, username, and password from your [ProxyJam](https://proxyjam.com/isp-proxies/) dashboard first.
 
 ## Free tier vs Potatso Pro
 

@@ -9,7 +9,7 @@ last_reviewed: "2026-12-16"
 sources:
   - "https://curl.se/docs/manpage.html"
   - "https://www.rfc-editor.org/rfc/rfc1928"
-  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=fix-proxy-connection-errors-browser-profiles"
+  - "https://proxyjam.com/isp-proxies/"
 related:
   - "choose-proxy-type-browser-profiles"
   - "import-proxy-list-into-browser-profiles"
@@ -89,7 +89,7 @@ Once the endpoint tests clean outside the browser, look at the local environment
 
 Do not stop at a green check in the editor. Launch the profile, query an IP echo page, check the apparent region, and run a WebRTC test if relevant. Verify again a few minutes later to confirm the endpoint is stable and not intermittently dropping.
 
-If the endpoint is static residential capacity from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=fix-proxy-connection-errors-browser-profiles), compare the observed IP with the dashboard entry; a mismatch points to wrong endpoint assignment. If the endpoint expired or capacity needs to change, review [pricing](https://proxyjam.com/pricing/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=fix-proxy-connection-errors-browser-profiles) and update the profile once the replacement works in `curl`.
+If the endpoint is static residential capacity from [ProxyJam](https://proxyjam.com/isp-proxies/), compare the observed IP with the dashboard entry; a mismatch points to wrong endpoint assignment. If the endpoint expired or capacity needs to change, review [pricing](https://proxyjam.com/pricing/) and update the profile once the replacement works in `curl`.
 
 ## A short escalation checklist
 

@@ -9,7 +9,7 @@ last_reviewed: "2026-12-16"
 sources:
   - "https://apps.apple.com/us/app/shadowrocket/id932747118"
   - "https://developer.apple.com/documentation/networkextension"
-  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=shadowrocket-proxy-server-setup"
+  - "https://proxyjam.com/isp-proxies/"
 related:
   - "throne-proxy-client-tun-dns"
   - "socks5-proxy-configuration-fields"
@@ -20,7 +20,7 @@ Tap the plus sign in Shadowrocket, choose HTTP or SOCKS5, enter the server, port
 
 Shadowrocket is a paid iOS network proxy client that installs a local Packet Tunnel through Apple's Network Extension framework. Once the tunnel is enabled, apps on the device can reach the network through the proxy or outbound profile you selected, including apps that have no proxy setting of their own. The interface is compact, so the main difficulty is knowing which screen controls routing and which one just stores the server details.
 
-This guide uses the App Store version of Shadowrocket and a standard HTTP or SOCKS5 endpoint such as a static residential (ISP) proxy from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=shadowrocket-proxy-server-setup). Menu labels can shift slightly between releases; if a label differs, look for the equivalent option in the same group.
+This guide uses the App Store version of Shadowrocket and a standard HTTP or SOCKS5 endpoint such as a static residential (ISP) proxy from [ProxyJam](https://proxyjam.com/isp-proxies/). Menu labels can shift slightly between releases; if a label differs, look for the equivalent option in the same group.
 
 ## Before you start
 
@@ -78,6 +78,6 @@ Some apps use their own encrypted DNS or hardcoded DoH resolvers and can bypass 
 
 ## Where Shadowrocket fits
 
-Shadowrocket is a per-device routing client, not a replacement for a network-level policy. It is convenient for testing a static ISP endpoint on a phone and for rules that differ between mobile and home networks. For long-running desktop work or multi-app rules on Windows, a desktop client such as Throne, Proxifier, or Win2Socks gives more inspection. When you need multiple endpoints for different apps or sessions, plan the pool and credentials separately, and check the [ProxyJam pricing page](https://proxyjam.com/pricing/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=shadowrocket-proxy-server-setup) for the current plans before scaling.
+Shadowrocket is a per-device routing client, not a replacement for a network-level policy. It is convenient for testing a static ISP endpoint on a phone and for rules that differ between mobile and home networks. For long-running desktop work or multi-app rules on Windows, a desktop client such as Throne, Proxifier, or Win2Socks gives more inspection. When you need multiple endpoints for different apps or sessions, plan the pool and credentials separately, and check the [ProxyJam pricing page](https://proxyjam.com/pricing/) for the current plans before scaling.
 
 Use proxy access only on networks and services where you are authorized to do so, and follow the target service's terms.

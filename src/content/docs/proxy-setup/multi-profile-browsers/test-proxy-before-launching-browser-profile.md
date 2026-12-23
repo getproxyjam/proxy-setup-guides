@@ -9,7 +9,7 @@ last_reviewed: "2026-12-16"
 sources:
   - "https://curl.se/docs/manpage.html"
   - "https://www.w3.org/TR/webrtc/"
-  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=test-proxy-before-launching-browser-profile"
+  - "https://proxyjam.com/isp-proxies/"
 related:
   - "add-proxy-to-isolated-browser-profile"
   - "fix-proxy-connection-errors-browser-profiles"
@@ -89,4 +89,4 @@ IPv6 deserves its own check. A machine with IPv6 connectivity can sometimes reac
 
 ## Make it a habit
 
-Keep a one-line preflight log per new profile: date, endpoint ID, exit IP, resolver region, WebRTC result, and who checked it. For teams, store it next to the profile inventory. A static endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=test-proxy-before-launching-browser-profile) makes this repeatable because the expected address stays the same between sessions.
+Keep a one-line preflight log per new profile: date, endpoint ID, exit IP, resolver region, WebRTC result, and who checked it. For teams, store it next to the profile inventory. A static endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/) makes this repeatable because the expected address stays the same between sessions.

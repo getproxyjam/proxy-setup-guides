@@ -11,7 +11,7 @@ sources:
   - "https://support.discord.com/hc/en-us/articles/115001310031-Voice-Connection-Errors"
   - "https://support.discord.com/hc/en-us/articles/38749827197591-A-V-E2EE-Enforcement-for-Non-Stage-Voice-Calls"
   - "https://www.electronjs.org/docs/latest/api/command-line-switches"
-  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=discord-proxy-configuration"
+  - "https://proxyjam.com/isp-proxies/"
 related:
   - "telegram-mtproto-socks5-proxy"
   - "whatsapp-in-app-proxy-setup"
@@ -27,7 +27,7 @@ Unlike Telegram or WhatsApp, **Discord has no built-in proxy menu** inside User 
 - **Text channels, file uploads, and gateway presence** travel over HTTPS and secure WebSockets (`wss://`), which are plain TCP streams. Any HTTP `CONNECT` or SOCKS5 proxy carries them without trouble.
 - **Voice channels, video calls, and Go Live screen sharing** use real-time **UDP** sockets over high-numbered ports (with end-to-end encryption enforced via Discord's DAVE protocol on current 2026 clients). Standard HTTP proxies and TCP-only SOCKS5 wrappers do not carry raw UDP, which is why text messages load instantly while voice channels stall on `RTC Connecting` or `No Route`.
 
-Pick the setup below that matches what you actually use Discord for, paired with a stable static residential (ISP) endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=discord-proxy-configuration) so your login address does not jump mid-session.
+Pick the setup below that matches what you actually use Discord for, paired with a stable static residential (ISP) endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/) so your login address does not jump mid-session.
 
 ## Compare the four routing paths
 
@@ -44,7 +44,7 @@ If your team manages an authorized community or support workspace and primarily 
 
 1. Create a separate Firefox or Chrome profile used only for that workspace.
 2. Attach your proxy to that profile:
-   - In **Chrome or Edge**, install the [ProxyJam browser extension](https://proxyjam.com/browser-extension/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=discord-proxy-configuration) or FoxyProxy and select your HTTP endpoint.
+   - In **Chrome or Edge**, install the [ProxyJam browser extension](https://proxyjam.com/browser-extension/) or FoxyProxy and select your HTTP endpoint.
    - In **Firefox**, open **Settings > Privacy and security > Configure proxy**, choose **Manual proxy configuration**, enter your HTTP or SOCKS5 endpoint (with **Proxy DNS when using SOCKS v5** enabled), and save.
 3. Verify the profile's exit IP at `https://api.ipify.org` in a tab first, then sign in to `https://discord.com/app`.
 4. If you do not use voice calls in that browser profile, restrict WebRTC local IP leakage in the browser's privacy settings or extension controls so STUN probes do not expose your local LAN or ISP address alongside the proxy IP.

@@ -11,7 +11,7 @@ sources:
   - "https://www.php.net/manual/en/curl.constants.php"
   - "https://curl.se/libcurl/c/CURLOPT_PROXY.html"
   - "https://curl.se/libcurl/c/libcurl-errors.html"
-  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=php-curl-proxy-configuration"
+  - "https://proxyjam.com/isp-proxies/"
 related:
   - "curl-proxy-configuration"
   - "python-proxy-configuration-socks-http"
@@ -19,7 +19,7 @@ related:
   - "windows-system-proxy-setup"
 ---
 
-To send a PHP request through a proxy, set `CURLOPT_PROXY` to `host:port`, choose the protocol with `CURLOPT_PROXYTYPE`, pass credentials in `CURLOPT_PROXYUSERPWD`, add timeouts, leave TLS verification on, and read `curl_error()` when `curl_exec()` returns `false`. That is the whole job. The rest of this guide explains each option so you can pick the right values for an HTTP or SOCKS5 endpoint, such as a static residential (ISP) proxy from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=php-curl-proxy-configuration), which offers both HTTP and SOCKS5.
+To send a PHP request through a proxy, set `CURLOPT_PROXY` to `host:port`, choose the protocol with `CURLOPT_PROXYTYPE`, pass credentials in `CURLOPT_PROXYUSERPWD`, add timeouts, leave TLS verification on, and read `curl_error()` when `curl_exec()` returns `false`. That is the whole job. The rest of this guide explains each option so you can pick the right values for an HTTP or SOCKS5 endpoint, such as a static residential (ISP) proxy from [ProxyJam](https://proxyjam.com/isp-proxies/), which offers both HTTP and SOCKS5.
 
 PHP's cURL extension wraps libcurl, so the behavior below follows libcurl's own documentation. For the command-line tool see [cURL proxy configuration](../../scraping-data-extraction/curl-proxy-configuration/).
 
@@ -115,4 +115,4 @@ Run the script and compare the address it prints with the one you get without th
 
 ## Undo
 
-Remove the proxy options, or pass an empty string to `CURLOPT_PROXY`, and unset the variables from your shell with `unset PROXY_USER PROXY_PASS`. For plans and endpoints, see [ProxyJam pricing](https://proxyjam.com/pricing/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=php-curl-proxy-configuration).
+Remove the proxy options, or pass an empty string to `CURLOPT_PROXY`, and unset the variables from your shell with `unset PROXY_USER PROXY_PASS`. For plans and endpoints, see [ProxyJam pricing](https://proxyjam.com/pricing/).

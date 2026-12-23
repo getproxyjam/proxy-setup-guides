@@ -8,7 +8,7 @@ search_intent: "informational"
 last_reviewed: "2026-12-16"
 sources:
   - "https://www.rfc-editor.org/rfc/rfc1928"
-  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=backup-export-profile-proxy-mappings"
+  - "https://proxyjam.com/isp-proxies/"
 related:
   - "add-proxy-to-isolated-browser-profile"
   - "browser-profile-bypass-lists-direct-routing"
@@ -33,7 +33,7 @@ Close the profile and any background process that uses it. Exporting an open pro
 
 Encrypt the archive before moving it off the machine. An unencrypted profile archive can contain active session cookies, saved passwords in some configurations, and saved payment details. Store it somewhere with access controls, not in a shared downloads folder or a public repository.
 
-Keep the assignment map free of passwords. For each profile record the endpoint host, port, protocol, authentication type, and region. If the endpoint is a static residential address from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=backup-export-profile-proxy-mappings), include the plan or order reference so you can find the replacement if the address changes.
+Keep the assignment map free of passwords. For each profile record the endpoint host, port, protocol, authentication type, and region. If the endpoint is a static residential address from [ProxyJam](https://proxyjam.com/isp-proxies/), include the plan or order reference so you can find the replacement if the address changes.
 
 ## Restore into a clean browser
 

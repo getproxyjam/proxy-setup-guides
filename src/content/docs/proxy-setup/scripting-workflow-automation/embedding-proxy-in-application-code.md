@@ -11,7 +11,7 @@ sources:
   - "https://www.rfc-editor.org/rfc/rfc9110"
   - "https://axios-http.com/docs/req_config"
   - "https://nodejs.org/api/http.html"
-  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=embedding-proxy-in-application-code"
+  - "https://proxyjam.com/isp-proxies/"
 related:
   - "python-etl-pipeline-proxy"
   - "run-python-script-from-terminal"
@@ -33,7 +33,7 @@ http://user:pass@proxy.example.com:8080
 socks5h://user:pass@proxy.example.com:1080
 ```
 
-The scheme tells the client how to talk to the proxy, not how to talk to the target. An HTTP proxy can still carry HTTPS requests through a `CONNECT` tunnel. For SOCKS5, prefer `socks5h` when the proxy should resolve domain names, so local DNS does not reveal the client network. A static residential endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=embedding-proxy-in-application-code) fits the same URL shape as any other HTTP or SOCKS5 endpoint; take the host, port, and login from the dashboard.
+The scheme tells the client how to talk to the proxy, not how to talk to the target. An HTTP proxy can still carry HTTPS requests through a `CONNECT` tunnel. For SOCKS5, prefer `socks5h` when the proxy should resolve domain names, so local DNS does not reveal the client network. A static residential endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/) fits the same URL shape as any other HTTP or SOCKS5 endpoint; take the host, port, and login from the dashboard.
 
 Credentials often contain `@`, `:`, `/`, or `#`. Those characters break naive string concatenation. Percent-encode each component before building the URL. In Python:
 

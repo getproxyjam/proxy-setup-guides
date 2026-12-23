@@ -15,8 +15,8 @@ sources:
   - "https://man7.org/linux/man-pages/man8/ip-address.8.html"
   - "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig"
   - "https://www.tcpdump.org/manpages/tcpdump.1.html"
-  - "https://proxyjam.com/what-is-my-ip/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=find-ip-address-through-proxy"
-  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=find-ip-address-through-proxy"
+  - "https://proxyjam.com/what-is-my-ip/"
+  - "https://proxyjam.com/isp-proxies/"
 related:
   - "curl-proxy-configuration"
   - "socks5-proxy-configuration-fields"
@@ -25,7 +25,7 @@ related:
 
 To see your public IP address in a terminal, run `curl https://api.ipify.org`. To see the address a proxy gives you, run the same request with `-x` and your proxy URL. If the two results differ and the second matches your proxy's exit address, that request went through the proxy.
 
-For a browser check without commands, open the ProxyJam [What Is My IP page](https://proxyjam.com/what-is-my-ip/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=find-ip-address-through-proxy) with the proxy off, then reload it with the proxy on. It shows the address, approximate location and provider that the site receives. This guide covers the rest: terminal checks, local addresses and leaks.
+For a browser check without commands, open the ProxyJam [What Is My IP page](https://proxyjam.com/what-is-my-ip/) with the proxy off, then reload it with the proxy on. It shows the address, approximate location and provider that the site receives. This guide covers the rest: terminal checks, local addresses and leaks.
 
 ## Public address and local address
 
@@ -54,7 +54,7 @@ curl -x http://proxy.example.com:8080 --proxy-user USERNAME https://api.ipify.or
 curl -x socks5h://proxy.example.com:1080 --proxy-user USERNAME https://api.ipify.org
 ```
 
-Replace the host, ports and username with yours. ProxyJam [static residential (ISP) proxies](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=find-ip-address-through-proxy) support HTTP and SOCKS5. In Windows PowerShell, type `curl.exe` so that you get cURL and not an alias.
+Replace the host, ports and username with yours. ProxyJam [static residential (ISP) proxies](https://proxyjam.com/isp-proxies/) support HTTP and SOCKS5. In Windows PowerShell, type `curl.exe` so that you get cURL and not an alias.
 
 ## Read the result
 

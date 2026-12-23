@@ -9,7 +9,7 @@ last_reviewed: "2026-12-16"
 sources:
   - "https://help.viber.com/hc/en-us/articles/20963313823773-Set-up-a-proxy-server"
   - "https://help.viber.com/hc/en-us/articles/9085121209117-Manage-your-desktop-settings"
-  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=viber-built-in-proxy-setup"
+  - "https://proxyjam.com/isp-proxies/"
 related:
   - "telegram-mtproto-socks5-proxy"
   - "whatsapp-in-app-proxy-setup"
@@ -55,7 +55,7 @@ On some versions the proxy status appears below the toggle after you apply it. A
 
 ## Credentials and provider choice
 
-Viber's SOCKS5 form expects an IP address or hostname, a port, and a username and password. If your proxy endpoint uses IP allowlisting instead of credentials, check whether Viber accepts a blank username and password or whether you need to configure the endpoint for username authentication. A static residential (ISP) endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=viber-built-in-proxy-setup) is a good fit when you need a stable exit address for a long-lived session; copy the host, port, and credentials exactly from your dashboard.
+Viber's SOCKS5 form expects an IP address or hostname, a port, and a username and password. If your proxy endpoint uses IP allowlisting instead of credentials, check whether Viber accepts a blank username and password or whether you need to configure the endpoint for username authentication. A static residential (ISP) endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/) is a good fit when you need a stable exit address for a long-lived session; copy the host, port, and credentials exactly from your dashboard.
 
 If your ProxyJam configuration uses a protocol other than SOCKS5, check the dashboard or provider documentation before filling in Viber. Do not assume an HTTP-only endpoint will work in the SOCKS5 fields, because Viber does not offer a plain HTTP proxy option in this menu.
 

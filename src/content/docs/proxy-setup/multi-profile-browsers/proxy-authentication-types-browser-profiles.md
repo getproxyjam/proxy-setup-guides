@@ -9,7 +9,7 @@ last_reviewed: "2026-12-16"
 sources:
   - "https://curl.se/docs/manpage.html"
   - "https://www.rfc-editor.org/rfc/rfc1929"
-  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=proxy-authentication-types-browser-profiles"
+  - "https://proxyjam.com/isp-proxies/"
 related:
   - "prevent-webrtc-dns-leaks-browser-profiles"
   - "proxy-list-format-for-browser-profiles"
@@ -98,4 +98,4 @@ Do not remove the old method before the new one is verified. A short overlap win
 | One profile fails while others work | A typo or stale value in that profile's stored credentials | Compare it with the dashboard and save again |
 | A correct password fails only in a connection string | Reserved characters such as `@` or `:` were not percent-encoded | Encode them, or use separate username and password fields |
 
-ProxyJam endpoint credentials and configuration are shown in the dashboard; use the values exactly as issued for [static residential endpoints](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=proxy-authentication-types-browser-profiles) before changing profile fields in bulk.
+ProxyJam endpoint credentials and configuration are shown in the dashboard; use the values exactly as issued for [static residential endpoints](https://proxyjam.com/isp-proxies/) before changing profile fields in bulk.

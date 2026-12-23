@@ -10,7 +10,7 @@ sources:
   - "https://github.com/zero-peak/ZeroOmega/blob/master/omega-web/src/omega/controllers/fixed_profile.coffee"
   - "https://github.com/zero-peak/ZeroOmega"
   - "https://developer.chrome.com/docs/extensions/reference/api/proxy"
-  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=switchyomega-zeroomega-browser-profiles"
+  - "https://proxyjam.com/isp-proxies/"
 related:
   - "safari-macos-system-proxy-setup"
   - "vivaldi-browser-proxy-configuration"
@@ -47,7 +47,7 @@ Fill in the connection fields:
 
 ![ZeroOmega Proxy Authentication dialog with user name proxy_user and a masked password](../../../../assets/screenshots/zeroomega-proxy-authentication.png)
 
-For SOCKS5, keep **Proxy DNS requests via SOCKS proxy** ticked so hostnames are resolved through the proxy instead of your local resolver. If the endpoint is a static residential address from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=switchyomega-zeroomega-browser-profiles), copy the host, port, and credentials exactly as they appear in the dashboard and do not add an `http://` prefix inside the server field; the protocol dropdown already supplies the scheme.
+For SOCKS5, keep **Proxy DNS requests via SOCKS proxy** ticked so hostnames are resolved through the proxy instead of your local resolver. If the endpoint is a static residential address from [ProxyJam](https://proxyjam.com/isp-proxies/), copy the host, port, and credentials exactly as they appear in the dashboard and do not add an `http://` prefix inside the server field; the protocol dropdown already supplies the scheme.
 
 ![ZeroOmega proxy profile Office ISP US using HTTP, server 203.0.113.10 and port 8080, with a bypass list for localhost](../../../../assets/screenshots/zeroomega-proxy-profile.png)
 

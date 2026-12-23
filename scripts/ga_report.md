@@ -20,12 +20,12 @@ Through the Data API the same filter is the dimension `hostName`, value `guides.
 
 ## Clicks to proxyjam.com
 
-The site sends the event `proxyjam_click` with `link_url`, `link_path` and `link_campaign`. Filter **Event name** exactly `proxyjam_click`.
+The site sends the event `proxyjam_click` with `link_url`, `link_path` and `place`. Filter **Event name** exactly `proxyjam_click`.
 
-To break it down by parameter, first register event-scoped custom dimensions (Admin > Data display > Custom definitions) for `link_path` and `link_campaign`. They collect from the moment of registration, not backwards.
+`link_path` (the target page) and `place` are already registered as custom dimensions in the property: use **Link path** and **Place**, or `customEvent:link_path` and `customEvent:place` in the Data API. Add **Page path** to see which guide the click came from.
 
-`link_campaign` tells the placements apart: `guide-context-cta` is the block under a guide, `guide-product-links` is a link in the text or Sources.
+`place` is `guide_cta` for the block under a guide, `guide_sources` for the Sources list, `guide_text` for a link in the text and `guide_nav` for anything outside the content.
 
-On proxyjam.com itself the visits arrive with `utm_source=proxy-setup-guides`, so Session source there shows the same traffic from the receiving side.
+Links from the site carry no UTM tags. It shares the property and cookies with proxyjam.com, so a tag would replace the visitor's original source (for example Google) with the guides. Only README.md, which is read on github.com, keeps them.
 
 GA4 enhanced measurement may also record its own outbound `click` event for the same link. Do not add the two together.

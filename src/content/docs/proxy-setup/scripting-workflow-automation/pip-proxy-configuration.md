@@ -10,7 +10,7 @@ sources:
   - "https://pip.pypa.io/en/stable/user_guide/"
   - "https://pip.pypa.io/en/stable/cli/pip/"
   - "https://pip.pypa.io/en/stable/topics/configuration/"
-  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=pip-proxy-configuration"
+  - "https://proxyjam.com/isp-proxies/"
 related:
   - "python-proxy-configuration-socks-http"
   - "curl-proxy-configuration"
@@ -24,7 +24,7 @@ Pass the proxy with `--proxy`, in the form `scheme://[user:passwd@]proxy.server:
 python -m pip install requests --proxy "$PIP_PROXY_URL"
 ```
 
-Set `PIP_PROXY_URL` to something like `http://proxy.example.com:8080` first. Use the `python -m pip` form so you know which interpreter's pip you are configuring. If you buy a static residential proxy such as a [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=pip-proxy-configuration) ISP plan (HTTP and SOCKS5), use its HTTP port for pip, for reasons covered below.
+Set `PIP_PROXY_URL` to something like `http://proxy.example.com:8080` first. Use the `python -m pip` form so you know which interpreter's pip you are configuring. If you buy a static residential proxy such as a [ProxyJam](https://proxyjam.com/isp-proxies/) ISP plan (HTTP and SOCKS5), use its HTTP port for pip, for reasons covered below.
 
 Tested on 2026-12-23: pip 26.3.1 on Python 3.14.11 (python:3.14.11-slim), against a local authenticated test proxy.
 
@@ -108,4 +108,4 @@ unset PIP_PROXY http_proxy https_proxy no_proxy
 python -m pip config unset global.proxy
 ```
 
-For one command, add `--no-proxy-env` and omit `--proxy`. Plan pricing is on the [ProxyJam pricing page](https://proxyjam.com/pricing/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=pip-proxy-configuration).
+For one command, add `--no-proxy-env` and omit `--proxy`. Plan pricing is on the [ProxyJam pricing page](https://proxyjam.com/pricing/).

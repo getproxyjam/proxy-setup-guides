@@ -9,7 +9,7 @@ last_reviewed: "2026-12-23"
 sources:
   - "https://learning.postman.com/docs/getting-started/installation/proxy"
   - "https://learning.postman.com/docs/getting-started/installation/settings/settings-overview"
-  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=postman-proxy-configuration"
+  - "https://proxyjam.com/isp-proxies/"
 related:
   - "http-402-payment-required-x402-l402"
   - "python-json-dumps-proxy-payloads"
@@ -39,7 +39,7 @@ For a custom proxy, turn on **Add a custom proxy configuration** and fill in:
 
 Postman's documentation lists HTTP, SOCKS5, SOCKS5H, SOCKS4, and SOCKS4A for the protocol dropdown, and says a SOCKS proxy carries only HTTP and HTTPS requests. In our test of the Lightweight API Client (Postman 12.42.3 on Linux, no account) the Proxy tab had no dropdown and no SOCKS option, as in the screenshot. If yours looks the same, use the HTTP listener of your endpoint.
 
-For a static residential endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=postman-proxy-configuration), select HTTP if you were given an HTTP proxy host and port, enter the host and port without a scheme, and enable proxy auth with the credentials from the dashboard. A static endpoint is a good fit for API testing where you want stable results across repeated runs and saved examples.
+For a static residential endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/), select HTTP if you were given an HTTP proxy host and port, enter the host and port without a scheme, and enable proxy auth with the credentials from the dashboard. A static endpoint is a good fit for API testing where you want stable results across repeated runs and saved examples.
 
 ## Choose deliberate bypass entries
 

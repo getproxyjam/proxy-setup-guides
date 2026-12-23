@@ -9,7 +9,7 @@ last_reviewed: "2026-12-16"
 sources:
   - "https://developers.google.com/custom-search/v1/overview"
   - "https://programmablesearchengine.googleblog.com/2026/01/updates-to-our-web-search-products.html"
-  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=google-custom-search-api-alternative-serp-scraping"
+  - "https://proxyjam.com/isp-proxies/"
 related:
   - "python-requests-rotating-proxy-pool"
   - "python-proxy-configuration-socks-http"
@@ -51,7 +51,7 @@ A self-managed collector has four parts: a query scheduler, a fetcher with a pro
 
 ### 1. Fetch layer
 
-Send requests through static residential or ISP proxies from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=google-custom-search-api-alternative-serp-scraping) when you need stable addresses tied to a country or city. Each request should carry an explicit proxy URL, a realistic `User-Agent`, and the correct `Accept-Language` header for the target region.
+Send requests through static residential or ISP proxies from [ProxyJam](https://proxyjam.com/isp-proxies/) when you need stable addresses tied to a country or city. Each request should carry an explicit proxy URL, a realistic `User-Agent`, and the correct `Accept-Language` header for the target region.
 
 ```python
 import os
@@ -114,7 +114,7 @@ Track parse success rate, block rate per proxy, median latency, and result count
 4. Log failures with the query, locale, proxy country, and HTTP status.
 5. Set a cutover date comfortably before January 1, 2027, and remove the old API keys afterward.
 
-For pricing and endpoint details on static residential addresses for your collector, see [ProxyJam pricing](https://proxyjam.com/pricing/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=google-custom-search-api-alternative-serp-scraping).
+For pricing and endpoint details on static residential addresses for your collector, see [ProxyJam pricing](https://proxyjam.com/pricing/).
 
 ## FAQ
 

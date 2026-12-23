@@ -9,7 +9,7 @@ last_reviewed: "2026-12-16"
 sources:
   - "https://docs.anthropic.com/en/docs/build-with-claude/overview"
   - "https://requests.readthedocs.io/en/latest/user/advanced/#proxies"
-  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=claude-assisted-web-scraping-proxy-setup"
+  - "https://proxyjam.com/isp-proxies/"
 related:
   - "python-proxy-configuration-socks-http"
   - "python-requests-rotating-proxy-pool"
@@ -18,7 +18,7 @@ related:
 
 Claude is useful for writing scrapers, explaining error traces, and turning messy HTML into a robust selector strategy. It is not a proxy client and, through the Anthropic API, it does not fetch target pages for you. That distinction matters when planning a scraping pipeline: your code owns the network connection, proxy rotation, retries, and storage, while Claude helps design and debug those pieces.
 
-This guide explains what Claude can and cannot do in a scraping workflow, then shows a practical setup where a Python collector fetches pages through static residential proxies from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=claude-assisted-web-scraping-proxy-setup) and sends cleaned markup to Claude for parser development.
+This guide explains what Claude can and cannot do in a scraping workflow, then shows a practical setup where a Python collector fetches pages through static residential proxies from [ProxyJam](https://proxyjam.com/isp-proxies/) and sends cleaned markup to Claude for parser development.
 
 ## What Claude can and cannot do
 

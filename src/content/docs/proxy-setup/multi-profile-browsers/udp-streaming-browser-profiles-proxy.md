@@ -8,7 +8,7 @@ search_intent: "informational"
 last_reviewed: "2026-12-16"
 sources:
   - "https://www.rfc-editor.org/rfc/rfc1928"
-  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=udp-streaming-browser-profiles-proxy"
+  - "https://proxyjam.com/isp-proxies/"
 related:
   - "add-proxy-to-isolated-browser-profile"
   - "backup-export-profile-proxy-mappings"
@@ -67,4 +67,4 @@ Also respect the service's rules. Using a proxy to evade regional restrictions o
 5. Document which profiles are TCP-only and which need UDP relay.
 6. Re-test after a browser upgrade, because proxy and WebRTC policies change.
 
-Static residential [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=udp-streaming-browser-profiles-proxy) endpoints are a good match for stable TCP-based profile work such as account management, QA, and research. For media-heavy profiles, confirm protocol and UDP requirements with the provider first.
+Static residential [ProxyJam](https://proxyjam.com/isp-proxies/) endpoints are a good match for stable TCP-based profile work such as account management, QA, and research. For media-heavy profiles, confirm protocol and UDP requirements with the provider first.

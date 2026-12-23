@@ -11,7 +11,7 @@ sources:
   - "https://faq.whatsapp.com/520504143274092"
   - "https://github.com/WhatsApp/proxy/blob/main/FAQ.md"
   - "https://faq.whatsapp.com/general/security-and-privacy/end-to-end-encryption/"
-  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=whatsapp-in-app-proxy-setup"
+  - "https://proxyjam.com/isp-proxies/"
 related:
   - "viber-built-in-proxy-setup"
   - "telegram-mtproto-socks5-proxy"
@@ -20,7 +20,7 @@ related:
 
 WhatsApp's built-in proxy setting is under **Settings > Storage and data > Proxy**. It needs a server that forwards raw TCP to WhatsApp, such as one running WhatsApp's open source proxy. An ordinary HTTP or SOCKS5 proxy does not work there, and calls are not supported while a proxy is in use.
 
-That also means an HTTP or SOCKS5 endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=whatsapp-in-app-proxy-setup) will not work in this field. To send WhatsApp traffic through such an endpoint, use a device-level client or, for WhatsApp Web, a browser profile with its own proxy.
+That also means an HTTP or SOCKS5 endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/) will not work in this field. To send WhatsApp traffic through such an endpoint, use a device-level client or, for WhatsApp Web, a browser profile with its own proxy.
 
 ## Where to find the proxy setting
 

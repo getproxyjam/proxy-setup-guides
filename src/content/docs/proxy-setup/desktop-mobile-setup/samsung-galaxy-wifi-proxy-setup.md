@@ -9,7 +9,7 @@ last_reviewed: "2026-12-16"
 sources:
   - "https://developer.android.com/studio/run/emulator-networking"
   - "https://docs.oracle.com/javase/8/docs/api/java/net/doc-files/net-properties.html"
-  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=samsung-galaxy-wifi-proxy-setup"
+  - "https://proxyjam.com/isp-proxies/"
 related:
   - "iphone-ipad-wifi-proxy-setup"
   - "android-wifi-proxy-setup"
@@ -21,7 +21,7 @@ On a Galaxy phone, open **Settings > Connections > Wi-Fi**, tap the gear next to
 
 Samsung phones and tablets run One UI on top of Android, so their proxy controls are the same per-network Wi-Fi settings you find on other Android devices, with slightly different labels. There is no global proxy switch for the whole phone: you attach an HTTP proxy to one saved Wi-Fi network, and only apps that respect Android's network proxy setting will use it. This guide walks through the current One UI screens, explains what the setting can and cannot do, and shows how to confirm traffic really leaves through your proxy.
 
-If you are configuring a static residential (ISP) endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=samsung-galaxy-wifi-proxy-setup), keep the proxy host, port, and any credentials from your dashboard nearby before you start.
+If you are configuring a static residential (ISP) endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/), keep the proxy host, port, and any credentials from your dashboard nearby before you start.
 
 ## Before you edit the network
 
@@ -73,7 +73,7 @@ For a second check, open a site that reports request headers, or watch the provi
 
 ## ProxyJam example
 
-Assume ProxyJam gives you an HTTP endpoint at `gateway.example.net:8080` that accepts connections from your allowlisted home IP. In One UI you would enter `gateway.example.net` as the host and `8080` as the port, leave the bypass list with local addresses only, and save. Then verify the exit address in a browser. For endpoints that rotate or change addresses by plan, compare the IP in the [ProxyJam dashboard](https://proxyjam.com/pricing/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=samsung-galaxy-wifi-proxy-setup) with the echo test before assuming something is broken.
+Assume ProxyJam gives you an HTTP endpoint at `gateway.example.net:8080` that accepts connections from your allowlisted home IP. In One UI you would enter `gateway.example.net` as the host and `8080` as the port, leave the bypass list with local addresses only, and save. Then verify the exit address in a browser. For endpoints that rotate or change addresses by plan, compare the IP in the [ProxyJam dashboard](https://proxyjam.com/pricing/) with the echo test before assuming something is broken.
 
 ## FAQ
 

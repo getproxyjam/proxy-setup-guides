@@ -11,7 +11,7 @@ sources:
   - "https://axios-http.com/docs/req_config"
   - "https://github.com/TooTallNate/proxy-agents"
   - "https://nodejs.org/api/http.html"
-  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=axios-nodejs-proxy-configuration"
+  - "https://proxyjam.com/isp-proxies/"
 related:
   - "curl-proxy-configuration"
   - "python-proxy-configuration-socks-http"
@@ -30,7 +30,7 @@ Browser note: Axios's `proxy`, `httpAgent`, and `httpsAgent` options are **Node.
 
 Older Axios 0.19 blog posts often claim Axios's built-in `proxy` object breaks on `https://` URLs. Current Axios 1.x establishes a proper HTTP `CONNECT` tunnel for `https://` targets, performs end-to-end TLS verification against the origin server, and sends `Proxy-Authorization` exclusively on the `CONNECT` handshake.
 
-Use your [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=axios-nodejs-proxy-configuration) static residential (ISP) HTTP host, port, username, and password, and add `redact: ['auth', 'proxy']` so serialized `AxiosError.toJSON()` objects never leak your proxy password into application logs:
+Use your [ProxyJam](https://proxyjam.com/isp-proxies/) static residential (ISP) HTTP host, port, username, and password, and add `redact: ['auth', 'proxy']` so serialized `AxiosError.toJSON()` objects never leak your proxy password into application logs:
 
 ```js
 import axios from 'axios';
@@ -58,7 +58,7 @@ Set `protocol: 'https'` inside `proxy` **only** when the proxy server itself ter
 
 ## Method 2: SOCKS5 proxies with `socks-proxy-agent`
 
-Axios's built-in `proxy` object does not speak SOCKS. To use a [SOCKS5 endpoint](https://proxyjam.com/socks5-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=axios-nodejs-proxy-configuration), install `socks-proxy-agent` from the maintained `TooTallNate/proxy-agents` packages:
+Axios's built-in `proxy` object does not speak SOCKS. To use a [SOCKS5 endpoint](https://proxyjam.com/socks5-proxies/), install `socks-proxy-agent` from the maintained `TooTallNate/proxy-agents` packages:
 
 ```bash
 npm install axios socks-proxy-agent

@@ -9,7 +9,7 @@ last_reviewed: "2026-12-16"
 sources:
   - "https://www.proxycap.com/"
   - "https://netdetour.com/"
-  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=proxycap-proxy-rules-setup"
+  - "https://proxyjam.com/isp-proxies/"
 related:
   - "proxifier-proxy-rules-dns-setup"
   - "win2socks-transparent-proxy-windows"
@@ -40,7 +40,7 @@ Open the Proxy Servers list and add a new entry. You will need:
 | Username / password | Endpoint credentials if the server requires authentication |
 | Key file | Only for SSH proxy types that use key authentication |
 
-For a static residential (ISP) proxy from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=proxycap-proxy-rules-setup), choose SOCKS5 for the SOCKS5 port, or the HTTP-based type that your build's documentation gives for a `CONNECT` proxy for the HTTP port, then enter the host, port, username, and password. Give the entry a clear name such as `ISP-SOCKS5` so rules are readable later.
+For a static residential (ISP) proxy from [ProxyJam](https://proxyjam.com/isp-proxies/), choose SOCKS5 for the SOCKS5 port, or the HTTP-based type that your build's documentation gives for a `CONNECT` proxy for the HTTP port, then enter the host, port, username, and password. Give the entry a clear name such as `ISP-SOCKS5` so rules are readable later.
 
 Use the built-in test function on the proxy entry to check reachability. If the test fails, confirm that the protocol type matches the port, that the endpoint is not restricted by IP allowlisting, and that no local firewall blocks outbound access to the proxy port. If the test succeeds, the client can complete a handshake with the proxy; testing a real destination through a rule is still required.
 
@@ -87,4 +87,4 @@ With rules applied:
 
 Because ProxyCap's site points to NetDetour, treat this article as guidance for existing licenses and for learning the rule model. NetDetour lists proxy chains, name resolution options, SSH tunnels, connection monitoring, in-app testing, UDP blocking rules, and single sign-on. Review its release notes before migrating.
 
-When choosing a new client, compare rule granularity, DNS-through-proxy support, UDP handling, logging, and licensing. For a stable single endpoint, a static ISP proxy from ProxyJam pairs well with simple per-app rules. Review [ProxyJam plans](https://proxyjam.com/pricing/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=proxycap-proxy-rules-setup) when planning multiple endpoints, and use proxy routing only in line with the terms of the services you access.
+When choosing a new client, compare rule granularity, DNS-through-proxy support, UDP handling, logging, and licensing. For a stable single endpoint, a static ISP proxy from ProxyJam pairs well with simple per-app rules. Review [ProxyJam plans](https://proxyjam.com/pricing/) when planning multiple endpoints, and use proxy routing only in line with the terms of the services you access.

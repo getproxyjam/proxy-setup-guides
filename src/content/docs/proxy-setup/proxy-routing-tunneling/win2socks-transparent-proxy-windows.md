@@ -8,7 +8,7 @@ search_intent: "navigational"
 last_reviewed: "2026-12-16"
 sources:
   - "https://www.win2socks.com/"
-  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=win2socks-transparent-proxy-windows"
+  - "https://proxyjam.com/isp-proxies/"
 related:
   - "proxifier-proxy-rules-dns-setup"
   - "proxycap-proxy-rules-setup"
@@ -19,7 +19,7 @@ Install Win2Socks as administrator, add your SOCKS5 server, then create a rule t
 
 Win2Socks is a Windows client that makes applications use a proxy even when those applications have no proxy settings. It installs a kernel service and routes selected traffic through a local virtual interface, so games, store clients, updaters, and other programs can be sent through a SOCKS5, HTTPS, Shadowsocks, Trojan, or AnyTLS proxy. Rules can match a process, executable name, domain, IP address, or port, and it supports both TCP and UDP redirection.
 
-This guide covers a plain SOCKS5 or HTTP(S) endpoint such as a static residential (ISP) proxy from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=win2socks-transparent-proxy-windows), how to build rules that capture only what you intend, and how to avoid the common driver and DNS issues. Win2Socks is a paid third-party product with a free trial; it is a client only and does not supply proxy servers. The vendor's site lists Windows 10 and 11 64-bit as supported, with no 32-bit or virtual machine support.
+This guide covers a plain SOCKS5 or HTTP(S) endpoint such as a static residential (ISP) proxy from [ProxyJam](https://proxyjam.com/isp-proxies/), how to build rules that capture only what you intend, and how to avoid the common driver and DNS issues. Win2Socks is a paid third-party product with a free trial; it is a client only and does not supply proxy servers. The vendor's site lists Windows 10 and 11 64-bit as supported, with no 32-bit or virtual machine support.
 
 ## Prerequisites and installation
 
@@ -92,4 +92,4 @@ If the connection list is empty when the app clearly uses the network, the execu
 
 ## When to choose it
 
-Win2Socks is aimed at Windows apps that cannot be configured for proxies and at per-process control on a single machine. It is not a full VPN and does not encrypt traffic beyond whatever the proxy protocol provides. Keep a direct fallback and test after Windows feature updates, because driver compatibility can change. For current endpoint options, review [ProxyJam](https://proxyjam.com/pricing/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=win2socks-transparent-proxy-windows) plans, and use the tool only for lawful traffic that the target service permits.
+Win2Socks is aimed at Windows apps that cannot be configured for proxies and at per-process control on a single machine. It is not a full VPN and does not encrypt traffic beyond whatever the proxy protocol provides. Keep a direct fallback and test after Windows feature updates, because driver compatibility can change. For current endpoint options, review [ProxyJam](https://proxyjam.com/pricing/) plans, and use the tool only for lawful traffic that the target service permits.

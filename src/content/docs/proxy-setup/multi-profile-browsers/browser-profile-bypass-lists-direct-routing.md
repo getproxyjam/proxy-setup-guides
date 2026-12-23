@@ -8,7 +8,7 @@ search_intent: "informational"
 last_reviewed: "2026-12-16"
 sources:
   - "https://www.rfc-editor.org/rfc/rfc1928"
-  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=browser-profile-bypass-lists-direct-routing"
+  - "https://proxyjam.com/isp-proxies/"
 related:
   - "vless-proxy-routing-browser-profiles"
   - "backup-export-profile-proxy-mappings"
@@ -70,4 +70,4 @@ Use the browser's developer tools Network panel or a proxy log to confirm which 
 
 Store the bypass list with the profile assignment map and review it when the proxy or workflow changes. Remove exceptions that no longer have a reason. A short list of localhost, private ranges, and one internal domain is easier to trust than a long legacy list copied from a former employee's machine.
 
-If you only need a stable exit for public web work, keep local development separate from the proxied profile and let the profile send all public traffic through the endpoint, such as a static residential [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=browser-profile-bypass-lists-direct-routing) address. That reduces the number of rules that can go wrong.
+If you only need a stable exit for public web work, keep local development separate from the proxied profile and let the profile send all public traffic through the endpoint, such as a static residential [ProxyJam](https://proxyjam.com/isp-proxies/) address. That reduces the number of rules that can go wrong.

@@ -9,7 +9,7 @@ last_reviewed: "2026-12-23"
 sources:
   - "https://pkg.go.dev/net/http"
   - "https://pkg.go.dev/golang.org/x/net/proxy"
-  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=go-net-http-proxy-configuration"
+  - "https://proxyjam.com/isp-proxies/"
 related:
   - "curl-proxy-configuration"
   - "python-proxy-configuration-socks-http"
@@ -54,7 +54,7 @@ func main() {
 }
 ```
 
-Run it with `PROXY_USER=... PROXY_PASS=... go run .`. The printed address should be the proxy's exit IP, for example the one shown for a [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=go-net-http-proxy-configuration) static residential proxy. ProxyJam static residential proxies support HTTP and SOCKS5, so either URL scheme below applies.
+Run it with `PROXY_USER=... PROXY_PASS=... go run .`. The printed address should be the proxy's exit IP, for example the one shown for a [ProxyJam](https://proxyjam.com/isp-proxies/) static residential proxy. ProxyJam static residential proxies support HTTP and SOCKS5, so either URL scheme below applies.
 
 Tested on 2026-12-23: Go 1.27.5 (golang:1.27.5), against a local authenticated test proxy.
 

@@ -7,8 +7,8 @@ primary_keyword: "magadan proxy"
 search_intent: "informational"
 last_reviewed: "2026-12-16"
 sources:
-  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=magadan-location-proxy-guide"
-  - "https://proxyjam.com/pricing/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=magadan-location-proxy-guide"
+  - "https://proxyjam.com/isp-proxies/"
+  - "https://proxyjam.com/pricing/"
   - "https://www.iana.org/time-zones"
 related:
   - "curl-proxy-configuration"
@@ -35,7 +35,7 @@ For regional content, a static residential or ISP endpoint is usually a better f
 
 Provider location lists vary over time and may offer country-level targeting rather than city-level targeting. A Russian exit in another Far Eastern city can be a reasonable fallback if the target site groups the region broadly, but verify the actual page result rather than assuming equivalence.
 
-ProxyJam lists its proxy products on the [ISP proxies page](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=magadan-location-proxy-guide) and current options on the [pricing page](https://proxyjam.com/pricing/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=magadan-location-proxy-guide). Confirm location availability in your dashboard before building a workflow around a specific city.
+ProxyJam lists its proxy products on the [ISP proxies page](https://proxyjam.com/isp-proxies/) and current options on the [pricing page](https://proxyjam.com/pricing/). Confirm location availability in your dashboard before building a workflow around a specific city.
 
 ## Configure the client for regional content
 

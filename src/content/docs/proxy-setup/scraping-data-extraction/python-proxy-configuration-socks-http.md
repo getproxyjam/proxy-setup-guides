@@ -13,8 +13,8 @@ sources:
   - "https://requests.readthedocs.io/en/latest/user/advanced/#proxies"
   - "https://www.python-httpx.org/advanced/proxies/"
   - "https://docs.aiohttp.org/en/stable/client_advanced.html#proxy-support"
-  - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=python-proxy-configuration-socks-http"
-  - "https://proxyjam.com/socks5-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=python-proxy-configuration-socks-http"
+  - "https://proxyjam.com/isp-proxies/"
+  - "https://proxyjam.com/socks5-proxies/"
 related:
   - "python-requests-rotating-proxy-pool"
   - "curl-proxy-configuration"
@@ -25,7 +25,7 @@ In Python, pass the proxy to the HTTP library you use: a `proxies` mapping in `r
 
 Python has no global proxy setting of its own. Each HTTP library decides whether to read environment variables and how to accept an explicit proxy. That is why a script can work on one machine and fail in a container where `HTTP_PROXY` is set differently, or why `requests` succeeds while a SOCKS endpoint rejects the same credentials.
 
-This guide covers the common ways to configure a proxy in Python, how DNS behaves for each protocol, and how to verify which address a target site actually sees. Examples assume endpoints from a provider such as [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=python-proxy-configuration-socks-http) in the form `host:port` with username and password.
+This guide covers the common ways to configure a proxy in Python, how DNS behaves for each protocol, and how to verify which address a target site actually sees. Examples assume endpoints from a provider such as [ProxyJam](https://proxyjam.com/isp-proxies/) in the form `host:port` with username and password.
 
 ## 1. Environment variables
 
