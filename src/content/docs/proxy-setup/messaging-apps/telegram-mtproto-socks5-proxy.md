@@ -7,9 +7,11 @@ primary_keyword: "telegram proxy"
 search_intent: "navigational"
 last_reviewed: "2026-12-16"
 sources:
+  - "https://github.com/telegramdesktop/tdesktop/blob/dev/Telegram/Resources/langs/lang.strings"
   - "https://telegram.org/faq"
   - "https://core.telegram.org/mtproto"
   - "https://core.telegram.org/proxy"
+  - "https://github.com/telegramdesktop/tdesktop/blob/dev/Telegram/SourceFiles/mtproto/mtproto_proxy_data.h"
   - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=telegram-mtproto-socks5-proxy"
 related:
   - "viber-built-in-proxy-setup"
@@ -17,7 +19,9 @@ related:
   - "android-wifi-proxy-setup"
 ---
 
-Telegram handles proxies differently from most messaging apps. Its built-in Add Proxy screen offers two distinct types: **MTProto** and **SOCKS5**. Neither is a generic HTTP proxy, and they are not interchangeable. An MTProto proxy is a Telegram-specific relay that understands Telegram's own protocol and requires a secret shared by the proxy operator. A SOCKS5 proxy is a general-purpose TCP proxy that carries Telegram's encrypted traffic without understanding it. Picking the wrong type for the credentials you have is the most common reason a proxy will not connect.
+In Telegram, add a proxy under **Settings > Data and Storage > Proxy** on mobile or **Settings > Advanced > Connection type** on desktop, then choose SOCKS5 (server, port, login) or MTProto (server, port, secret). Telegram Desktop also has an HTTP type; on phones use one of the other two.
+
+Telegram handles proxies differently from most messaging apps. Its mobile Add Proxy screen offers two distinct types, **MTProto** and **SOCKS5**, and Telegram Desktop adds **HTTP**. They are not interchangeable. An MTProto proxy is a Telegram-specific relay that understands Telegram's own protocol and requires a secret shared by the proxy operator. A SOCKS5 proxy is a general-purpose TCP proxy that carries Telegram's encrypted traffic without understanding it. Picking the wrong type for the credentials you have is the most common reason a proxy will not connect.
 
 This guide explains both options, shows where to add them on each platform, and covers verification and troubleshooting. If you use a static residential (ISP) endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=telegram-mtproto-socks5-proxy), it is the kind of endpoint you would use as a SOCKS5 proxy if your plan provides SOCKS5 access.
 
@@ -90,15 +94,17 @@ Telegram Desktop can also accept proxy parameters on the command line or through
 
 **Check the status screen first.** Connected means the client reached the proxy. It does not guarantee message delivery, so send a message to a known contact or Saved Messages.
 
-**MTProto fails with an invalid secret.** Copy the full hexadecimal secret, including any `dd` or `ee` prefix. If you generated or received a link without an `ee` prefix, Telegram may still connect, but the fake-TLS camouflage is not active. Long secrets can wrap in chat apps; copy them from the original link text.
+## Common errors
 
-**SOCKS5 fails with authentication errors.** Confirm the protocol is SOCKS5 and not HTTP. Telegram's SOCKS5 form does not accept an HTTP proxy. Re-enter the username and password, and verify the endpoint accepts connections from your current IP.
+| Symptom or error | Cause | Fix |
+|---|---|---|
+| Status stays on connecting | Endpoint unreachable, port filtered or wrong credentials | Check the values and try another network |
+| Telegram Desktop says the proxy link is invalid or unsupported | Damaged link, or an old app version | Copy the whole link again and update the app |
+| MTProto link rejected for its secret | The secret was cut or the server uses an invalid one | Copy the full secret including any `dd` or `ee` prefix, or ask the operator for a new link |
+| SOCKS5 authentication fails | An HTTP port was entered, or the login is wrong | Use the SOCKS5 port and re-enter the login |
+| Messages work but calls do not | Calls use a separate path that the proxy may not carry | Enable proxy use for calls if your client offers it, or test on a direct connection |
 
-**Proxy connects but media or calls do not work.** Telegram calls use a separate connection path and may not travel through the proxy in every client version. Test messaging separately from calls. Large media downloads may also be slow on a distant endpoint.
-
-**Captive portal or local network blocks the proxy port.** Try a different port or network, or use an MTProto proxy on port 443 with TLS camouflage if the network heavily filters outbound ports.
-
-**You want all apps, not just Telegram, to use the proxy.** Telegram's built-in proxy only routes Telegram. Configure the operating system Wi-Fi proxy for HTTP-aware apps, or use a device tunnel for full coverage.
+Telegram's in-app proxy affects only Telegram. Other apps need a system proxy or a device tunnel.
 
 ## Choosing between MTProto and SOCKS5
 

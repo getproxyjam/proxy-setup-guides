@@ -16,6 +16,8 @@ related:
   - "per-profile-proxy-configuration-workflow"
 ---
 
+Group profiles by the one attribute where a mistake would cost most, usually the client, and use names and tags for region and endpoint type. Keep a separate inventory outside the browser that maps every profile to its endpoint, without passwords.
+
 Once a multi-profile browser holds more than a handful of profiles, the list becomes hard to read. Profiles with names like "Profile 1" and endpoints from three regions are easy to mix up, and reassigning the wrong proxy can invalidate a session or break a client's login. Grouping and labeling take a little planning, but they turn the profile list into something you can scan and trust.
 
 ## Choose one primary grouping axis
@@ -106,6 +108,16 @@ When the grouping stops matching reality, for example after a client adds region
 5. Update the mapping sheet.
 
 Do not rename profiles while automation or scripts refer to them by name. Update the references at the same time.
+
+## Common errors
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| Nobody can tell which endpoint a profile should use | Profiles have default names and no external record | Rename with one pattern and add an inventory row per profile |
+| The same profile differs between two groups | Duplicated membership drifted after one copy was edited | Keep one primary group and use tags for the rest |
+| Several sessions break after one edit | A group-level proxy default was changed while profiles used it | Set endpoints per profile and leave group defaults for new, empty profiles |
+| A script can no longer find a profile | It was renamed or moved without updating the reference | Update automation in the same change as the rename |
+| A client profile ends up on a datacenter endpoint | Endpoint types are not visible in the list | Tag the type on each profile and separate those groups |
 
 ## Retire and recycle
 

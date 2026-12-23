@@ -17,6 +17,8 @@ related:
   - "screaming-frog-seo-spider-proxy-setup"
 ---
 
+To use proxies in A-Parser, add a proxy checker, give it your list as a local file or source URL, set the proxy type, wait until **Total alive** is above zero, and select that checker in the task's proxy settings.
+
 A-Parser is a desktop scraping platform with prebuilt parsers for search engines, marketplaces, and SEO metrics. Its proxy model is different from tools that take a flat list on the main screen: proxies are loaded and tested by a **proxy checker**, and tasks then reference that checker. Understanding this two-layer design prevents most setup confusion.
 
 This guide walks through creating a proxy checker for endpoints from a provider such as [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=a-parser-proxy-checker-task-setup), checking the live count, and tuning task settings.
@@ -82,15 +84,14 @@ A-Parser exposes a configuration option `proxies_dns_local` in `config.txt`:
 
 For geo-targeted parsing or when local DNS leaks your region, value 0 is usually appropriate. Use 1 if the proxy cannot resolve names or if internal hostnames must resolve on the local network.
 
-## Troubleshooting
+## Common errors
 
-**Total alive is zero after saving.** The checker is disabled, `sites.txt` is empty or malformed, the local file path is wrong, or the protocol does not match the endpoints. Check the working directory path shown in the checker settings.
-
-**Authentication errors on every attempt.** Verify the line order matches `IP:port:login:password` or the provider's supported format. If the provider uses `login:pass@ip:port`, update the line format or the checker parser. Confirm the username and password do not contain extra spaces.
-
-**Some endpoints pass, others fail.** Static residential endpoints can be slower than datacenter ones. Raise the checker timeout before deleting slow lines, and check that the failing lines belong to an active billing period.
-
-**Task returns empty results even though proxies are alive.** The target may be blocking the exit IP. Run one query manually through the same endpoint with curl and compare the response.
+| Symptom or error | Cause | Fix |
+|---|---|---|
+| **Total alive** stays at zero | Checker disabled, wrong file path or format, or wrong protocol | Check the checker's working directory and type |
+| Authentication fails on every line | Field order does not match, or stray spaces | Use one consistent layout such as `login:pass@host:port` |
+| Only slower lines drop out | Checker timeout too short | Raise the timeout before deleting lines |
+| Task returns empty results while proxies are alive | The target refuses the exit address or serves a different page | Run one query through the same endpoint with curl and compare |
 
 ## Keep endpoint hygiene
 

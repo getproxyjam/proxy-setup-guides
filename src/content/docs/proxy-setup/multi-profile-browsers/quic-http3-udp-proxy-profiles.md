@@ -18,6 +18,8 @@ related:
   - "browser-profile-bypass-lists-direct-routing"
 ---
 
+An HTTP proxy does not carry QUIC, which runs over UDP, and SOCKS5 carries it only when both the endpoint and the browser implement UDP relay. For predictable profile behavior, disable QUIC so page traffic uses TCP, then confirm the protocol and exit IP inside the profile.
+
 Modern browsers prefer QUIC for many HTTPS connections. QUIC runs over UDP, and that difference matters when the browser is configured to use a proxy. An HTTP proxy delegates TCP connections through the `CONNECT` method. It has no general path for UDP. When a browser tries HTTP/3 through an HTTP proxy, it usually falls back to TCP and HTTP/2, but fallback behavior varies by browser, version, and whether the site advertises an alternative route.
 
 ## Why QUIC can look like a leak
@@ -51,6 +53,16 @@ Disabling QUIC is not a security fix for a badly isolated profile. It only narro
 ## WebRTC is a separate path
 
 WebRTC can use UDP directly even when pages load through a proxy, which is why a profile can pass an IP check and still expose a local candidate. Browser profiles may expose a policy to disable non-proxied UDP or to restrict WebRTC to proxied traffic. The exact setting depends on the browser engine. Test WebRTC separately from HTTP/3; both use UDP, but they are different features with different controls.
+
+## Common errors
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| A site loads in one profile and stalls in another | One attempts HTTP/3 over a path that does not carry UDP | Disable QUIC in the failing profile, restart it, and compare |
+| The proxy log has no record of some requests | They went over UDP outside the TCP tunnel | Check the protocol column in developer tools and turn QUIC off |
+| HTTP/3 is still used after you changed the flag | The browser was not fully restarted, or a managed policy sets the value | Close all profile processes and read the policy page |
+| The first load is slow, then works | The browser tried QUIC before falling back to TCP | Disable QUIC in that profile and time the load again |
+| QUIC is off but a WebRTC test still shows another address | WebRTC uses UDP under its own settings | Set the WebRTC policy separately |
 
 ## Practical defaults for proxy workflows
 

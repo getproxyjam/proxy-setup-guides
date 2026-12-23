@@ -1,9 +1,14 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 
+// The only place that knows where the site lives (see docs/MOVE.md). Canonical URLs,
+// sitemap, robots.txt, llms.txt, raw Markdown links and the agent prompt derive from these.
+const SITE_ORIGIN = process.env.SITE_ORIGIN || 'https://getproxyjam.github.io';
+const BASE_PATH = process.env.BASE_PATH || '/proxy-setup-guides';
+
 export default defineConfig({
-  site: 'https://getproxyjam.github.io',
-  base: '/proxy-setup-guides',
+  site: SITE_ORIGIN,
+  base: BASE_PATH,
   integrations: [
     starlight({
       title: 'ProxyJam',
@@ -13,7 +18,11 @@ export default defineConfig({
       editLink: {
         baseUrl: 'https://github.com/getproxyjam/proxy-setup-guides/edit/main/',
       },
-      components: { Head: './src/components/Head.astro', MarkdownContent: './src/components/MarkdownContent.astro' },
+      components: {
+        Head: './src/components/Head.astro',
+        MarkdownContent: './src/components/MarkdownContent.astro',
+        Footer: './src/components/Footer.astro',
+      },
       description: 'Original proxy setup guides for browsers, desktop and mobile devices, proxy clients, automation, and scraping, with practical steps and technical references.',
       social: [
         { icon: 'github', label: 'GitHub', href: 'https://github.com/getproxyjam/proxy-setup-guides' },
@@ -28,6 +37,7 @@ export default defineConfig({
         { label: 'Browsers & Extensions', items: [{ autogenerate: { directory: 'proxy-setup/browsers-extensions' } }] },
         { label: 'Multi-Profile Browsers', items: [{ autogenerate: { directory: 'proxy-setup/multi-profile-browsers' } }] },
         { label: 'Campaign Tracking Tools', items: [{ autogenerate: { directory: 'proxy-setup/campaign-tracking-tools' } }] },
+        { label: 'Comparisons', items: [{ autogenerate: { directory: 'compare' } }] },
       ],
     }),
   ],

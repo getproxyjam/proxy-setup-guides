@@ -15,6 +15,8 @@ related:
   - "choosing-browser-proxy-extension"
 ---
 
+In Browser Automation Studio, add the **Proxy** action at the start of the script, set the type to HTTP or SOCKS5 and enter the endpoint, then switch the action to **Execute And Add** so it also runs while you test in the editor.
+
 Browser Automation Studio, usually shortened to BAS, is a Windows tool from Bablosoft for building scripts that drive a browser or send HTTP requests. It is commonly used for workflows that run in many threads, each with its own account, session, or region. BAS has a single dedicated action for browser proxies, called simply Proxy, plus resources for feeding different addresses to different threads.
 
 This guide covers where the Proxy action lives, which formats it accepts, the development-mode setting that confuses almost everyone at first, and the resource setup for multithreaded work.
@@ -82,13 +84,15 @@ curl -x "http://USERNAME:PASSWORD@HOST:PORT" https://api.ipify.org
 
 If that fails, the endpoint, port, scheme, or credentials are the issue rather than BAS.
 
-Troubleshooting checklist:
+## Common errors
 
-- **Real IP appears in the editor:** the action is in Only Add mode.
-- **First requests go direct:** the Proxy action sits below a page load; move it to the top.
-- **Authentication errors:** the string format has credentials in the wrong place, or login and password are duplicated in the separate fields.
-- **Threads fail immediately:** the list contains dead proxies, wrong schemes or ports, or the public IP is not allowlisted.
-- **SOCKS5 does not work:** the type field or scheme is set to HTTP, or the port is not a SOCKS5 port.
+| Symptom or error | Cause | Fix |
+|---|---|---|
+| Your real IP appears while testing in the editor | The action is in **Only Add** mode | Change it to **Execute And Add** |
+| First page loads direct | The Proxy action sits below a page load | Move it to the top of the script |
+| Authentication fails | Credentials are in the string and in the login fields, or in the wrong order | Use one form only: `http://user:pass@host:port` |
+| SOCKS5 line fails | Type or scheme is set to HTTP, or the port is the HTTP port | Match type, scheme and port |
+| Threads fail immediately | Dead lines in the resource file, or your IP is not allowlisted | Test a line with curl and clean the list |
 
 ## Automation boundaries
 

@@ -5,7 +5,7 @@ section: "scripting-workflow-automation"
 slug: "proxy-setup/scripting-workflow-automation/puppeteer-proxy-configuration"
 primary_keyword: "puppeteer proxy"
 search_intent: "informational"
-last_reviewed: "2026-12-16"
+last_reviewed: "2026-12-23"
 sources:
   - "https://pptr.dev/api/puppeteer.launchoptions"
   - "https://pptr.dev/api/puppeteer.page.authenticate"
@@ -17,7 +17,9 @@ related:
   - "embedding-proxy-in-application-code"
 ---
 
-Puppeteer controls Chromium or Chrome over the DevTools Protocol, so proxy configuration happens at browser launch. The Python and Node.js APIs both accept Chromium command line switches, and page-level authentication handles proxy username and password challenges. A common mistake is passing credentials inside the proxy URL at launch, which Chrome ignores. Separating the server from the credentials fixes it.
+Puppeteer controls Chromium or Chrome over the DevTools Protocol, so proxy configuration happens at browser launch. The Python and Node.js APIs both accept Chromium command line switches, and page-level authentication handles proxy username and password challenges. A common mistake is passing credentials inside the proxy URL at launch, which does not work. Separating the server from the credentials fixes it.
+
+Tested on 2026-12-23: Puppeteer 26.3.0 with Chromium 156.0.8078.159 (node:26.15.1-trixie-slim), against a local authenticated test proxy.
 
 ## Launch Chrome with a proxy server
 
@@ -48,6 +50,8 @@ args: [
 
 Chrome separates bypass entries with semicolons, not commas. The bypass list accepts hostnames and wildcard patterns. Always include loopback unless you have a reason to proxy it, otherwise local test servers and health endpoints can fail.
 
+If you run as root in a container, Chromium refuses to start without `--no-sandbox`; prefer running as a normal user.
+
 For SOCKS5, change the scheme to `socks5://proxy.example.com:1080`. Chromium sends the hostname to the proxy for remote resolution when using a proxy of this type. Keep in mind that Chrome's SOCKS5 implementation does not prompt for or accept username and password from a SOCKS endpoint. Authenticated SOCKS5 needs a different client strategy, so check whether your provider offers authenticated HTTP endpoints or IP allowlisting instead.
 
 A static residential endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=puppeteer-proxy-configuration) works here the same way as any HTTP proxy: use the host, port, and credentials from the dashboard in the argument and the authentication call below.
@@ -75,7 +79,7 @@ Never hardcode the proxy password in source control. Read it from environment va
 
 Chromium proxy flags are browser-wide. Launching one browser per proxy endpoint is the simplest way to isolate egress addresses. If you need many concurrent sessions, each with its own address, create one browser per proxy rather than trying to switch proxies on a single browser. It costs more memory but avoids state leaking between addresses.
 
-If you must keep one browser, create separate incognito browser contexts for cookie isolation, but remember they still share the browser's network configuration. There is no Puppeteer API to assign a different launched proxy per context. Some teams use a local forwarding proxy that selects upstream endpoints based on a session header or port, then point Puppeteer at that local proxy. That adds a component to operate, but it allows per-session routing.
+If you must keep one browser, give each browser context its own proxy with `browser.createBrowserContext({ proxyServer: "http://proxy.example.com:8080" })`, then call `page.authenticate` on each new page in that context.
 
 ## Other Chromium flags worth knowing
 
@@ -88,6 +92,16 @@ If you must keep one browser, create separate incognito browser contexts for coo
 
 ## Verify the route and debug failures
 
-Load an IP echo endpoint through the same page and compare the result. On an HTTPS site, the request goes through a `CONNECT` tunnel; if the proxy logs show `CONNECT example.com:443`, the proxy is being used. If Puppeteer throws `net::ERR_PROXY_CONNECTION_FAILED`, the host or port is unreachable. `net::ERR_TUNNEL_CONNECTION_FAILED` can mean the bypass or protocol is wrong or that the proxy refused the tunnel. An auth dialog that never resolves usually means `page.authenticate` was not called before navigation or the credentials are wrong.
+Load an IP echo endpoint through the same page and compare the result. On an HTTPS site, the request goes through a `CONNECT` tunnel; if the proxy logs show `CONNECT example.com:443`, the proxy is being used.
 
 Set default navigation and timeout values so a slow proxy fails predictably, and close the browser in a `finally` block to avoid orphan Chrome processes. Log the proxy host and port, not the password, alongside each failed run. Proxies change the outbound path; they do not change a target site's terms, rate limits, or your responsibility to automate respectfully.
+
+## Common errors
+
+| Error | Cause | Fix |
+|---|---|---|
+| `Error: net::ERR_INVALID_AUTH_CREDENTIALS at https://api.ipify.org` | The proxy wants a login and `page.authenticate` was not called (the first example as written, against such a proxy). | Call `page.authenticate` before `goto`. |
+| The page text contains Chrome's `HTTP ERROR 407` | Wrong username or password. | Check `PROXY_USER` and `PROXY_PASS`. |
+| `Error: net::ERR_PROXY_CONNECTION_FAILED at https://api.ipify.org` | Wrong proxy host or port. | Check `--proxy-server`. |
+| `Error: net::ERR_SOCKS_CONNECTION_FAILED at https://api.ipify.org` | A SOCKS5 proxy that requires a login. | Use an HTTP endpoint or IP allowlisting. |
+| `Running as root without --no-sandbox is not supported.` | Container running as root. | Run as a normal user, or add the flag knowingly. |

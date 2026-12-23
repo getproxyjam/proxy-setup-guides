@@ -7,6 +7,12 @@ primary_keyword: "mitmproxy"
 search_intent: "informational"
 last_reviewed: "2026-12-18"
 sources:
+  - "https://docs.mitmproxy.org/stable/concepts/certificates/"
+  - "https://docs.mitmproxy.org/stable/overview/installation/"
+  - "https://github.com/mitmproxy/mitmproxy/blob/main/mitmproxy/tools/web/webaddons.py"
+  - "https://github.com/mitmproxy/mitmproxy/blob/main/mitmproxy/proxy/layers/http/_upstream_proxy.py"
+  - "https://github.com/mitmproxy/mitmproxy/blob/main/mitmproxy/proxy/layers/tls.py"
+  - "https://github.com/mitmproxy/mitmproxy/blob/main/mitmproxy/proxy/mode_specs.py"
   - "https://docs.mitmproxy.org/stable/concepts/modes/"
   - "https://docs.mitmproxy.org/stable/concepts/options/"
   - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=mitmproxy-upstream-proxy-setup"
@@ -16,7 +22,18 @@ related:
   - "curl-proxy-configuration"
 ---
 
-`mitmproxy` normally connects straight from your machine to the destination server after inspecting a request. When you need to inspect decrypted HTTP/HTTPS requests locally *and* have those requests exit from a remote IP address, such as a static residential (ISP) endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=mitmproxy-upstream-proxy-setup), start it in **upstream proxy mode**.
+`mitmproxy` normally connects straight from your machine to the destination server after inspecting a request. When you need to inspect decrypted HTTP/HTTPS requests locally *and* have those requests exit from a remote IP address, such as a static residential (ISP) endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=mitmproxy-upstream-proxy-setup), start it in **upstream proxy mode**: `mitmproxy --mode upstream:http://host:port --set upstream_auth="username:password"`.
+
+## Install mitmproxy
+
+- **macOS:** `brew install --cask mitmproxy`, or a standalone binary from mitmproxy.org (Apple Silicon only).
+- **Linux:** the standalone binaries from mitmproxy.org. Distribution packages often lag behind the current release.
+- **Windows:** the installer from mitmproxy.org or the Microsoft Store.
+- **Python users:** `uv tool install mitmproxy`.
+
+Run `mitmproxy --version` to confirm the install.
+
+## Start in upstream mode
 
 All three tools in the suite (`mitmproxy` terminal UI, `mitmweb` browser UI on port `8081`, and `mitmdump` scriptable CLI) accept the exact same `--mode upstream:...` and authentication options:
 
@@ -26,11 +43,11 @@ mitmproxy \
   --set upstream_auth="username:password"
 ```
 
-By default, mitmproxy listens locally on `127.0.0.1:8080` (or `0.0.0.0:8080` unless restricted by `listen_host`) and forwards every incoming HTTP request and HTTPS `CONNECT` tunnel unconditionally to `proxy.example.com:8080`.
+By default, mitmproxy listens on port `8080` on all interfaces, so add `--listen-host 127.0.0.1` when only this computer should reach it. It forwards every incoming HTTP request and HTTPS `CONNECT` tunnel unconditionally to `proxy.example.com:8080`.
 
 ## Protocol rules that save debugging time
 
-1. **Upstream mode accepts `http://` and `https://` specs only.** In mitmproxy's `mode` parser (`upstream:SPEC`), `SPEC` must begin with `http://` or `https://`. Use `http://` for standard HTTP `CONNECT` proxy ports (even when inspecting `https://` websites), and `https://` only when the upstream proxy port itself expects TLS on connection setup.
+1. **Upstream mode accepts `http://` and `https://` specs only.** In mitmproxy's `mode` parser (`upstream:SPEC`), `SPEC` takes an `http` or `https` scheme, and `http` is assumed when you leave it out. Use `http://` for standard HTTP `CONNECT` proxy ports (even when inspecting `https://` websites), and `https://` only when the upstream proxy port itself expects TLS on connection setup.
 2. **What if you only have a SOCKS5 endpoint?** `--mode socks5` makes mitmproxy *listen* locally as a SOCKS5 server for clients; it does not connect *out* to an upstream SOCKS5 proxy. When using ProxyJam, pick the HTTP proxy port from your dashboard for mitmproxy's `upstream:` flag instead of the SOCKS5 port.
 3. **Keep passwords out of `ps` on shared hosts.** Passing `--set upstream_auth="user:pass"` on the command line exposes credentials to other local users inspecting running processes. On multi-user Linux or macOS machines, put the configuration inside `~/.mitmproxy/config.yaml` with `chmod 600`:
 
@@ -55,6 +72,10 @@ mitmweb --listen-host 127.0.0.1 --listen-port 8080 \
   --mode upstream:http://proxy.example.com:8080 \
   --set upstream_auth="user:pass"
 
+# mitmweb opens http://127.0.0.1:8081 and protects it with a random
+# token included in the URL it opens or prints. To keep one password
+# across restarts, set the web_password option.
+
 # Terminal 2: test plain HTTP or HTTPS with mitmproxy's generated CA
 curl -x http://127.0.0.1:8080 \
   --cacert ~/.mitmproxy/mitmproxy-ca-cert.pem \
@@ -67,9 +88,11 @@ If you are capturing traffic from a physical iPhone or Android test device on th
 
 Without trusting mitmproxy's local root CA, plain `http://` flows appear in full while `https://` requests fail TLS verification on the client.
 
-1. Confirm traffic already passes through the chain by opening `http://mitm.it` in the proxied browser or app environment. If you see the message *"If you can see this, traffic is not passing through mitmproxy"*, fix your client proxy setting before touching certificates.
-2. Download the platform certificate (`mitmproxy-ca-cert.pem` or `.cer`) for your test OS or browser profile and mark it trusted for websites:
-   - **Isolated Firefox profile:** import `~/.mitmproxy/mitmproxy-ca-cert.pem` under **Settings > Privacy & Security > Certificates > View Certificates > Authorities**. This keeps the debug CA out of your main OS trust store.
+![The mitm.it page opened through mitmproxy, offering certificate downloads for Windows, Linux, macOS, iOS and Android](../../../../assets/screenshots/mitmproxy-mitm-it-certificates.png)
+
+1. Confirm traffic already passes through the chain by opening `http://mitm.it` in the proxied browser or app environment. If you see the message *"If you can see this, traffic is not going through mitmproxy."*, fix your client proxy setting before touching certificates.
+2. Download the platform certificate from that page (`.p12` for Windows, `.pem` for Linux, macOS and iOS, `.cer` for Android) for your test OS or browser profile and mark it trusted for websites:
+   - **Isolated Firefox profile:** import `~/.mitmproxy/mitmproxy-ca-cert.pem` under **Settings > Privacy and security > Certificates > View Certificates > Authorities**. This keeps the debug CA out of your main OS trust store.
    - **CLI tools (`curl`, Python `requests`, Node.js):** pass `--cacert`, `REQUESTS_CA_BUNDLE`, or `NODE_EXTRA_CA_CERTS=~/.mitmproxy/mitmproxy-ca-cert.pem` per command instead of installing a system-wide root CA.
 3. For mobile apps or SDKs that enforce **certificate pinning**, exclude those domains from TLS interception so mitmproxy forwards their encrypted bytes untouched through the upstream proxy:
 
@@ -87,10 +110,23 @@ A working upstream setup satisfies two checks at once:
 1. Run `curl -x http://127.0.0.1:8080 --cacert ~/.mitmproxy/mitmproxy-ca-cert.pem https://api.ipify.org`.
 2. Confirm **mitmproxy's flow list** records `GET https://api.ipify.org/` with status `200` and decrypted headers, *and* confirm the response body prints your ProxyJam endpoint's public IP rather than your workstation's IP.
 
+![mitmweb flow list with HTTP and HTTPS test requests to example domains and the status bar showing upstream mode to 203.0.113.10 port 8080](../../../../assets/screenshots/mitmweb-upstream-flow-list.png)
+
 What the upstream proxy sees: for `https://` targets, mitmproxy terminates the client's local TLS session and opens a fresh TLS session through the upstream proxy's `CONNECT` tunnel to the origin server (verifying the origin's real certificate unless you disable verification, which you should avoid). The upstream proxy provider sees the destination `host:port` and TLS ciphertext, never your decrypted payloads or local `mitm.it` CA key.
 
-## Troubleshooting and cleanup
+## Common errors
 
-- **`502 Bad Gateway` (`HttpException` / `ProxyError`) inside mitmproxy.** Open the mitmproxy event log (`E` key in the TUI). `407 Proxy Authentication Required` from upstream means `upstream_auth` is missing, malformed (`user:pass`), or rejected; `Connection refused` or timeout means the upstream host/port is unreachable or expects IP allowlisting.
-- **No flows appear in mitmproxy at all.** The client is bypassing `127.0.0.1:8080`. Check `no_proxy` environment variables, browser extensions overriding system settings, or Wi-Fi client isolation when testing from a phone.
-- **Clean up after debugging.** Stop `mitmproxy`, revert any OS or browser proxy settings, delete `upstream_auth` from `~/.mitmproxy/config.yaml` if you no longer need it, and remove the mitmproxy root CA from any shared or mobile device you tested on.
+| Symptom or error | Cause | Fix |
+|---|---|---|
+| `Upstream proxy <address> refused HTTP CONNECT request: 407 ...` | `upstream_auth` is missing, mistyped or rejected | Set `upstream_auth` as `username:password` and retest the same endpoint with curl |
+| `The client does not trust the proxy's certificate for <host>` in the event log | The mitmproxy CA is not trusted on the client, or the app pins its certificate | Install the CA from `mitm.it`; for pinned apps use `--ignore-hosts` |
+| `If you can see this, traffic is not going through mitmproxy.` at `http://mitm.it` | The client is not using the local listener | Set the client proxy to `127.0.0.1:8080`, or the workstation LAN IP from a phone |
+| No flows appear | The client bypasses the listener | Check `no_proxy`, browser proxy extensions and Wi-Fi client isolation |
+| Startup fails with a SOCKS5 upstream address | Upstream mode accepts only `http` and `https` | Use the endpoint's HTTP port |
+| The mitmweb page asks for a token or password | The web interface is protected by default | Open the URL with the token that mitmweb printed, or set `web_password` |
+
+Press `E` in the console UI to open the event log.
+
+## Cleanup
+
+Stop `mitmproxy`, revert any OS or browser proxy settings, delete `upstream_auth` from `~/.mitmproxy/config.yaml` if you no longer need it, and remove the mitmproxy root CA from any shared or mobile device you tested on.

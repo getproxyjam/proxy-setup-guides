@@ -18,6 +18,8 @@ related:
   - "browser-profile-bypass-lists-direct-routing"
 ---
 
+Separate browser profiles isolate cookies and storage, but not the whole machine. To keep them apart, give each working profile an explicit proxy, remove or map the default profile, audit shared extensions and sync, and use separate OS accounts when files or credentials must not cross.
+
 Multi-profile browsers create separate cookie jars and fingerprint settings, but the operating system and the browser's own shared components can still connect two profiles. The default profile is the most common culprit. Many tools ship with an unconfigured `Default` or `System` profile that launches when a shortcut, extension, or automation script does not name a profile. That launch uses the system proxy or no proxy at all.
 
 ## Decide which profile is allowed to exist
@@ -43,6 +45,16 @@ Two profiles can also share data outside the browser: a downloaded file saved to
 The proxy changes the exit address, but the operating system still supplies the clock, language, and often the DNS resolver. A profile that claims to be in one region while its DNS resolution happens elsewhere can produce inconsistent results on sites that compare signals. Set timezone and locale per profile where the browser supports it, and understand how DNS is resolved. HTTP proxies resolve names on the proxy side for normal requests; SOCKS5 behavior depends on whether the client sends the hostname or a locally resolved IP.
 
 Do not rely on a browser fingerprint test alone. Check the exit IP, DNS resolver region, WebRTC candidates, and a real site's account page or local content. Record the baseline for each profile type so a later change is visible.
+
+## Common errors
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| A shortcut or script opens a session from the office IP | It launched the default profile because none was named | Name the profile in every launch command and remove the unused default |
+| A new profile arrives already using a production endpoint | It inherited the application-wide proxy | Set the global default to direct or a test endpoint |
+| One profile's route changes when another is configured | An extension installed for all profiles controls proxy settings | Install it only where needed or remove it |
+| Old proxy settings or bookmarks reappear | Cloud sync restored them from a shared or personal account | Turn off sync for isolated profiles |
+| Files from one client turn up in another's session | Profiles share the download folder or clipboard | Set separate folders, or separate OS accounts |
 
 ## A minimal isolation checklist
 

@@ -17,6 +17,8 @@ related:
   - "add-proxy-to-isolated-browser-profile"
 ---
 
+To assign a proxy to a browser profile, install a proxy extension inside that profile or use the profile's own proxy field in a multi-profile manager, enter the host, port and login, then check the exit address from that profile. Operating system and launch-flag settings can apply more widely than one profile.
+
 A browser proxy can apply to one browser profile, every window in a browser, or only selected requests. The available scope depends on the browser and its proxy manager. Decide which sessions need the route before entering credentials, then verify each profile independently. A proxy changes the network path; it does not create separate cookies or guarantee that every browser request uses the same route.
 
 ## Choose the scope before configuring the endpoint
@@ -50,6 +52,14 @@ curl -x http://user:password@proxy.example.com:8080 https://api.ipify.org
 ```
 
 This confirms that the endpoint accepts a request from that command. It does not prove that browser DNS, WebRTC, or every extension request follows the proxy. If those paths matter, check the browser's documented behavior and test them separately. A failed page load can also come from an unsupported protocol, rejected credentials, or a browser extension that controls proxy settings at a different scope.
+
+## Common errors
+
+| Symptom or error | Cause | Fix |
+|---|---|---|
+| Two profiles show the same exit address | The route is set browser-wide or in the operating system | Use a per-profile extension or manager setting |
+| Private window shows your own address | The proxy extension is not allowed in private or incognito windows | Allow it in the extension's details page |
+| A profile reverts to direct after import | Assignments point to list positions that changed | Reassign by entry name and retest |
 
 ## Keep profile assignments maintainable
 

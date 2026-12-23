@@ -19,6 +19,8 @@ related:
   - "charles-proxy-upstream-setup"
 ---
 
+Run a proxy that supports intercept mode on the gateway, then add an `iptables` NAT `REDIRECT` rule that sends client TCP port 80 to its listening port, excluding the proxy's own traffic. HTTPS needs a separately configured TLS interception setup or TPROXY-capable software.
+
 A transparent proxy intercepts traffic that was not explicitly addressed to a proxy. On a Linux gateway or test host, Netfilter rules built with `iptables` can send outgoing TCP connections to a local proxy process, so client applications do not need proxy settings of their own. This is useful for lab machines, IoT devices that cannot be configured, container networks, and controlled environments where you want one egress point. It is also easy to misconfigure, so treat the commands below as a starting point and test on a non-production host first.
 
 Only intercept traffic on networks and devices you own or administer. Transparent interception changes where packets go; it does not grant permission to inspect other people's traffic or to bypass a service's terms.
@@ -98,6 +100,17 @@ conntrack -L | head
 ```
 
 If nothing is redirected, check the interface name, the source subnet, and whether another firewall manager such as `firewalld` or Docker has inserted rules ahead of yours. Docker commonly adds its own NAT chains, so place rules in a dedicated chain reached from `PREROUTING` to keep ordering predictable.
+
+## Common errors
+
+| Symptom or error | Cause | Fix |
+|---|---|---|
+| Rule packet counters stay at zero | Wrong `-i` interface or source subnet, or an earlier rule matched first | Check `iptables -t nat -L PREROUTING -v -n` and rule order |
+| Connections loop or the proxy exhausts itself | Its own outbound traffic is redirected back to it | Keep the `--uid-owner` exclusion and run the proxy as that user |
+| TLS errors on every HTTPS site | Port 443 is redirected to a plain HTTP intercept listener | Remove that rule or configure transparent TLS interception |
+| LAN clients lose connectivity | IP forwarding is off on the router host | Set `net.ipv4.ip_forward=1` |
+| Some clients bypass the proxy | They reach destinations over IPv6 | Add matching `ip6tables` or nftables rules |
+| TPROXY rules match but nothing arrives | The policy route is missing or the software lacks TPROXY support | Check `ip rule` and `ip route show table 100` |
 
 ## Roll back cleanly
 

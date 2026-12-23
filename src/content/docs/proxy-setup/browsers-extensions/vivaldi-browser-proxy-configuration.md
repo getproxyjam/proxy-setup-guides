@@ -67,7 +67,7 @@ Flags apply to that browser process only, so a shortcut edited to include the fl
 
 Extensions built on the Chromium proxy API can switch between several endpoints without changing the rest of the computer. Install one from the Chrome Web Store, such as SwitchyOmega or the maintained ZeroOmega fork, and open its options page.
 
-Create a Proxy Profile with the protocol, host, port, and credentials. Then create a Switch Profile that points to it and to Direct. Select the switch profile from the toolbar before visiting the target site. Some extensions also support PAC URLs and per-host rules, which are useful when only one group of sites should use the proxy.
+Create a Proxy Profile with the scheme, server and port, add credentials through the lock button, and click **Apply changes**. Then select that profile from the toolbar menu; Direct and System Proxy are listed there too. Some extensions also support PAC URLs and per-host rules, which are useful when only one group of sites should use the proxy.
 
 Remember that the extension controls browser requests under the permissions it was granted. Vivaldi's built-in mail, calendar, or sync features may not use the extension's route. Check each feature separately if it matters to your workflow.
 
@@ -75,18 +75,17 @@ Remember that the extension controls browser requests under the permissions it w
 
 Open a new tab and load an IP echo service such as `https://api.ipify.org` or `https://ipinfo.io/json`. Note the address, then compare it with the proxy details in the provider dashboard. If it matches your regular connection address, the route is not active.
 
-A few quick checks narrow down the cause:
+## Common errors
 
-- For command-line launches, confirm no existing Vivaldi process was already running. On Windows and macOS, a single-instance browser may hand the request to the old process, which lacks the flag.
-- For system settings, check whether another proxy entry, such as a PAC URL or autoconfiguration, overrides manual settings.
-- For extensions, reload the page after switching and confirm the active profile name in the toolbar.
-- For SOCKS5, decide whether DNS should go through the proxy. Chromium resolves names through SOCKS5 proxies, which helps align the exit region, but check a DNS leak test if you need certainty.
-- Test the same endpoint with `curl -x http://user:pass@host:port https://api.ipify.org` to separate a proxy failure from a Vivaldi configuration problem.
+| Symptom or error | Cause | Fix |
+|---|---|---|
+| Tabs use the proxy but Vivaldi Mail or Calendar do not seem to | Extension routing covers only the requests it controls | Test each feature; use a system proxy if all of them must share the route |
+| Another Vivaldi profile does not get its own route | Profiles share the browser process and its proxy settings | Use extension profiles and switch deliberately |
 
-A 407 status means the proxy received the request and rejected the login. A timeout points to the host, port, firewall, or an IP allowlist. A page that loads but shows the wrong country can still be using the proxy, for example if the provider's endpoint geolocation differs from what you expected.
+If none of these applies, test the same endpoint with `curl -x http://user:pass@host:port https://api.ipify.org`. A failure there points to the endpoint rather than the browser.
 
 ## Practical notes for Vivaldi users
 
-Vivaldi profiles and private windows share the browser process, so the command-line proxy applies to all windows started from that process. Separate Vivaldi profiles do not create separate proxy routes by themselves. Workspaces group tabs for convenience, not network isolation. For distinct routes, use separate switch profiles in the extension and switch deliberately.
+Vivaldi profiles and private windows share the browser process, so the command-line proxy applies to all windows started from that process. Separate Vivaldi profiles do not create separate proxy routes by themselves. Workspaces group tabs for convenience, not network isolation. For distinct routes, use separate proxy profiles in the extension and switch deliberately.
 
 Vivaldi's built-in tracking and ad blocking features are content filters, not network proxies. A proxy also is not a guarantee of anonymity: sites still see browser fingerprints, cookies, and login sessions unless you manage those separately. Keep Vivaldi current, since updates occasionally move where the network panel lives.

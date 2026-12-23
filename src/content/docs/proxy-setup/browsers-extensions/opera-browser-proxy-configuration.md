@@ -19,6 +19,8 @@ related:
   - "choosing-browser-proxy-extension"
 ---
 
+To use your own proxy in Opera, set it in the operating system proxy settings, start Opera with `--proxy-server`, or add it to a proxy extension. Opera's built-in VPN cannot take a custom host and port, so turn it off while testing.
+
 Opera is a Chromium-based browser with an extra network feature that confuses many setup guides: the built-in Opera VPN. The VPN is a browser-level privacy feature that sends traffic through Opera's own servers. It is not the same thing as configuring an HTTP, HTTPS, or SOCKS5 proxy that you obtained from a provider. If you need your own endpoint, such as a static residential address or a proxy tied to a specific region, you cannot enter it into Opera's VPN toggle. You need one of the standard Chromium methods described below.
 
 This guide focuses on getting Opera and Opera GX onto a proxy you control. Opera's engine is Chromium, so the same system, flag, and extension concepts apply.
@@ -67,7 +69,7 @@ The flag does not accept credentials the way a command-line tool does. When the 
 
 Extensions are the most flexible option for multiple endpoints. Install SwitchyOmega or the maintained ZeroOmega fork from the Chrome Web Store. Opera accepts Chromium extensions, though some stores and versions may request an extra confirmation when installing.
 
-Create a Proxy Profile with the protocol, host, port, and credentials. Then create a Switch Profile that lists that proxy alongside Direct and System Proxy. Pick the switch profile from the toolbar to activate it. If you use a static residential proxy from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=opera-browser-proxy-configuration), for example, you can keep one profile for that endpoint and a second for testing, without touching the computer's network settings.
+Create a Proxy Profile with the scheme, server and port, add credentials through the lock button, and click **Apply changes**. Then select that profile from the toolbar menu; Direct and System Proxy are listed there too. If you use a static residential proxy from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=opera-browser-proxy-configuration), for example, you can keep one profile for that endpoint and a second for testing, without touching the computer's network settings.
 
 Extensions can also use PAC files and hostname rules. That is handy when only a subset of sites should go through the endpoint. Remember that an extension only controls requests inside the browser profile, and its permissions allow it to observe or modify network requests. Install only extensions whose publisher you trust and review the permissions.
 
@@ -75,13 +77,14 @@ Extensions can also use PAC files and hostname rules. That is handy when only a 
 
 Open a fresh tab and visit `https://api.ipify.org` or `https://ipinfo.io/json`. The returned address should match the proxy endpoint listed by your provider, not your regular connection address. Also confirm that Opera's VPN is off, otherwise your test may show an Opera VPN address instead of your proxy's address.
 
-Troubleshooting steps:
+## Common errors
 
-- If you launched Opera with a flag while another Opera window was open, the new flag may have been ignored. Quit completely and relaunch.
-- If system settings do not appear to apply, check whether a PAC or auto-configuration URL is enabled, since it can override a manual proxy.
-- If authentication fails repeatedly, check for a 407 response in the developer tools Network panel and confirm the username and password. Some providers require URL encoding or a specific port for authenticated access.
-- If SOCKS5 fails, verify that the port is a SOCKS5 port and that the scheme is `socks5://`. An HTTP proxy used on a SOCKS port or the reverse is a common cause.
-- Test the same credentials with `curl -x http://user:pass@host:port https://api.ipify.org`. A failure there points to the endpoint, not Opera.
+| Symptom or error | Cause | Fix |
+|---|---|---|
+| The IP page shows an address that is neither yours nor the proxy's | Opera's built-in VPN is on | Turn the VPN off and reload |
+| Launch flag has no effect | Opera is still running, possibly in the background | Quit completely and relaunch |
+
+If none of these applies, test the same endpoint with `curl -x http://user:pass@host:port https://api.ipify.org`. A failure there points to the endpoint rather than the browser.
 
 ## Opera GX and profiles
 

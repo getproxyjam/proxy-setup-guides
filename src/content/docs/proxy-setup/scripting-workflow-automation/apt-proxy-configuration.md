@@ -5,7 +5,7 @@ section: "scripting-workflow-automation"
 slug: "proxy-setup/scripting-workflow-automation/apt-proxy-configuration"
 primary_keyword: "apt proxy"
 search_intent: "informational"
-last_reviewed: "2026-12-21"
+last_reviewed: "2026-12-23"
 sources:
   - "https://manpages.debian.org/trixie/apt/apt-transport-http.1.en.html"
   - "https://manpages.debian.org/trixie/apt/apt.conf.5.en.html"
@@ -27,7 +27,9 @@ echo 'Acquire::http::Proxy "http://proxy.example.com:8080";' | sudo tee /etc/apt
 sudo apt-get update
 ```
 
-For a single run with no file, pass the same option on the command line: `sudo apt-get -o Acquire::http::Proxy="http://proxy.example.com:8080" update`. The syntax below follows the Debian trixie manual pages (APT 3.0.4); Ubuntu uses the same APT options, though its version number differs. I did not run these commands on a Debian host in this review, so verify with the checks at the end.
+For a single run with no file, pass the same option on the command line: `sudo apt-get -o Acquire::http::Proxy="http://proxy.example.com:8080" update`. The syntax below follows the Debian trixie manual pages (APT 3.0.4); Ubuntu uses the same APT options, though its version number differs.
+
+Tested on 2026-12-23: APT 3.0.4 and sudo 1.9.16p2 on Debian 13.8 (debian:trixie-slim), against a local authenticated test proxy.
 
 ## What APT accepts as a proxy
 
@@ -35,7 +37,7 @@ The `apt-transport-http` manual says APT-specific proxies are set with `Acquire:
 
 If your provider offers both, as a [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=apt-proxy-configuration) static residential (ISP) proxy does with HTTP and SOCKS5, either the `http://` or the `socks5h://` form is valid for APT. `socks5h` is the only SOCKS spelling in the manual; do not write `socks5://`.
 
-The manual documents the `http` option names. HTTPS repositories are normally configured with a matching `Acquire::https::Proxy` line, which is common in distribution Q&A but is not spelled out on that page, so confirm it with `apt-config dump` on your release.
+The manual documents the `http` option names. `Acquire::https::Proxy` sets the proxy for HTTPS repositories. In the test, HTTPS sources also went through the proxy when only `Acquire::http::Proxy` was set; add the `https` line when the two should differ or to make the intent explicit.
 
 ## Config file layout
 
@@ -68,7 +70,7 @@ sudo install -m 600 /dev/null /etc/apt/auth.conf.d/proxy.conf
 printf 'machine http://proxy.example.com login %s password %s\n' "$PROXY_USER" "$PROXY_PASS" | sudo tee /etc/apt/auth.conf.d/proxy.conf >/dev/null
 ```
 
-Leave the credentials out of the proxy URI in `95proxy`. Note the format rule: with no protocol in the `machine` token, an entry matches only `https` and `tor+https`, so an `http://` proxy needs the `http://` prefix as above. I have not tested this entry against a live proxy, so check it against the debug output below. Percent-encode special characters if you ever embed credentials in the URI itself.
+Leave the credentials out of the proxy URI in `95proxy`. Note the format rule: with no protocol in the `machine` token, an entry matches only `https` and `tor+https`, so an `http://` proxy needs the `http://` prefix as above. This entry authenticated in the test. Percent-encode special characters if you ever embed credentials in the URI itself.
 
 One security note from the transport manual: plain HTTP can be observed by an attacker on the path, but cannot be used to tamper with package contents, because APT verifies signatures independently of the transport.
 
@@ -96,17 +98,20 @@ Installers and cloud images sometimes drop their own proxy fragment, and later f
 
 ## Common errors
 
-These are typical messages, not output captured for this guide.
-
-- **`407  Proxy Authentication Required`.** The proxy rejected the credentials. Check `auth.conf` and the machine token.
-- **`Could not connect to proxy.example.com:8080 ... Connection refused`.** Wrong host or port, or the proxy is down.
-- **`Could not resolve` for the proxy or repository host.** Check the proxy hostname resolves on the machine with `getent hosts proxy.example.com`.
-- **Fetches still go direct.** A `DIRECT` rule or `no_proxy` entry matches the host, or the `https` line is missing.
+| Error | Cause | Fix |
+|---|---|---|
+| `407  Proxy Authentication Required [IP: ... 8080]`, then an unsigned repository error | Missing or wrong proxy credentials. | Check `auth.conf.d` and the `machine` token. |
+| `Credentials for proxy.example.com match, but the protocol is not encrypted. Annotate with http:// to use.` | The `machine` entry has no `http://` prefix. | Write `machine http://proxy.example.com`. |
+| `Could not connect to proxy.example.com:8081 (...). - connect (111: Connection refused)` | Wrong port, or the proxy is down. | Fix the port. |
+| `Temporary failure resolving 'nohost.invalid'` | The named host (proxy or repository) does not resolve. A repository name here can mean APT went direct. | Check with `getent hosts`, then `DIRECT` rules and `apt-config dump`. |
+| `Unsupported proxy configured: socks5://proxy.example.com:1080` | APT does not accept the `socks5://` spelling. | Use `socks5h://`. |
+| `SOCKS proxy socks5h://proxy.example.com:1080 reported authorization failure: username or password incorrect? (1)` | Wrong SOCKS5 login. | Check the credentials. |
+| Fetches go direct after `export http_proxy` with `sudo` | `sudo` reset the environment. | Use the config file or `sudo env`. |
 
 ## Undo
 
 ```bash
-sudo rm /etc/apt/apt.conf.d/95proxy /etc/apt/auth.conf.d/proxy.conf
+sudo rm -f /etc/apt/apt.conf.d/95proxy /etc/apt/auth.conf.d/proxy.conf
 apt-config dump | grep -i proxy
 ```
 

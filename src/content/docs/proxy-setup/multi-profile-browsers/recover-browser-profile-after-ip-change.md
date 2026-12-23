@@ -18,6 +18,8 @@ related:
   - "browser-profile-bypass-lists-direct-routing"
 ---
 
+Pause work on the profile, confirm which address it is using now, and compare it with the recorded endpoint. Restore the intended route and check that it stays the same before you log in again, and complete any verification the site asks for only once.
+
 An exit IP can change without warning: a provider rotates a session, a lease expires, a region rebalances, or a profile accidentally uses a different endpoint. What matters next is speed and discipline. Refreshing the page repeatedly from a new address can look like suspicious activity and make recovery harder.
 
 ## Confirm the change before touching the account
@@ -43,6 +45,16 @@ For a static endpoint with an unexpected address, compare the current IP with th
 Some sites bind a login to an IP range or require a fresh verification when the address changes; others only care about the cookie. Log in once, complete any challenge, and use the account normally for a short observation period before resuming scheduled work.
 
 If the site restricts the account or asks for evidence of ownership, stop automation and follow the site's support process. Do not create a new account to bypass a restriction. If the profile belongs to a client, tell them what happened, the old and new addresses, and what action you took.
+
+## Common errors
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| A static profile suddenly shows your own address | A proxy extension, bypass rule, or wrong profile took over | Open the intended profile, remove the override, and recheck |
+| It shows a different proxy address | The endpoint was replaced, or the profile's fields were changed | Compare with the dashboard and your change log before editing |
+| Two checks a minute apart differ | The endpoint rotates or the sticky session is not holding | Do not log in; correct the session settings or move to a static endpoint |
+| The site logs you out or locks the account for review | It saw a session move between networks | Stop retrying and follow the site's verification or support process |
+| The address drifts again after the fix | A second machine or sync is applying another configuration | Stop the other instance and confirm the synced settings |
 
 ## Record the incident
 

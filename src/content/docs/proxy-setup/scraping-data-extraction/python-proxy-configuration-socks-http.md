@@ -7,6 +7,9 @@ primary_keyword: "python proxy"
 search_intent: "informational"
 last_reviewed: "2026-12-16"
 sources:
+  - "https://github.com/psf/requests/blob/main/src/requests/adapters.py"
+  - "https://github.com/encode/httpx/blob/master/httpx/_transports/default.py"
+  - "https://github.com/encode/httpx/blob/master/httpx/_config.py"
   - "https://requests.readthedocs.io/en/latest/user/advanced/#proxies"
   - "https://www.python-httpx.org/advanced/proxies/"
   - "https://docs.aiohttp.org/en/stable/client_advanced.html#proxy-support"
@@ -17,6 +20,8 @@ related:
   - "curl-proxy-configuration"
   - "scrapy-rotating-proxy-downloader-middleware"
 ---
+
+In Python, pass the proxy to the HTTP library you use: a `proxies` mapping in `requests`, the `proxy` argument in `httpx` and `aiohttp`, or a `ProxyHandler` in `urllib`. SOCKS5 needs an extra package, and `socks5h://` resolves hostnames through the proxy.
 
 Python has no global proxy setting of its own. Each HTTP library decides whether to read environment variables and how to accept an explicit proxy. That is why a script can work on one machine and fail in a container where `HTTP_PROXY` is set differently, or why `requests` succeeds while a SOCKS endpoint rejects the same credentials.
 
@@ -146,6 +151,15 @@ print("direct:", direct, "proxied:", proxied)
 ```
 
 If both addresses are identical, the request did not use the proxy. Common causes are an explicit `proxies=None` in a higher-level wrapper, `trust_env=False` combined with no per-call proxy, or a `no_proxy` rule that matches the target host.
+
+## Common errors
+
+| Symptom or error | Cause | Fix |
+|---|---|---|
+| `Missing dependencies for SOCKS support.` from requests | The SOCKS extra is not installed | `pip install "requests[socks]"` |
+| `Using SOCKS proxy, but the 'socksio' package is not installed.` from httpx | The httpx SOCKS extra is missing | `pip install "httpx[socks]"` |
+| `Unknown scheme for proxy URL` from httpx | The URL scheme is missing or unsupported | Use `http://`, `https://` or `socks5://` |
+| The exit address equals your own | A bypass rule or `trust_env=False` with no explicit proxy | Pass the proxy on the call and check `NO_PROXY` |
 
 ## Practical tips
 

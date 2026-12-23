@@ -1,0 +1,25 @@
+keyword,search_volume,keyword_difficulty,intent,target_page,tool,location_code,language,measured_date,note
+how to find my ip address,14800,51,informational,find-ip-address-through-proxy,OpenSEO get_keyword_metrics,2840,en,2026-12-23,
+how to check my ip address,3600,83,informational,,OpenSEO get_keyword_metrics,2840,en,2026-12-23,
+forward proxy vs reverse proxy,880,1,informational,compare/forward-proxy-vs-reverse-proxy,OpenSEO get_keyword_metrics,2840,en,2026-12-23,
+proxychains,480,20,informational,proxy-setup/proxy-routing-tunneling/proxychains-linux-chain-configuration,OpenSEO get_keyword_metrics,2840,en,2026-12-23,head term; the pair keyword was not returned
+tun2socks,390,4,navigational,compare/proxychains-vs-tun2socks,OpenSEO get_keyword_metrics,2840,en,2026-12-23,head term; the pair keyword was not returned
+check proxy ip address,260,46,informational,find-ip-address-through-proxy,OpenSEO get_keyword_metrics,2840,en,2026-12-23,
+proxy types,90,0,informational,compare/index,OpenSEO get_keyword_metrics,2840,en,2026-12-23,
+socks4 vs socks5,70,6,informational,compare/socks4-vs-socks5,OpenSEO get_keyword_metrics,2840,en,2026-12-23,
+socks5 vs http proxy,70,1,informational,compare/http-vs-socks5-proxy,OpenSEO get_keyword_metrics,2840,en,2026-12-23,
+http vs socks5,30,0,informational,compare/http-vs-socks5-proxy,OpenSEO get_keyword_metrics,2840,en,2026-12-23,
+how to check proxy ip,10,,informational,,OpenSEO get_keyword_metrics,2840,en,2026-12-23,some metrics not returned
+https proxy vs socks5,10,,informational,,OpenSEO get_keyword_metrics,2840,en,2026-12-23,some metrics not returned
+proxy leak test,10,,informational,,OpenSEO get_keyword_metrics,2840,en,2026-12-23,some metrics not returned
+rotating vs static proxies,10,8,informational,,OpenSEO get_keyword_metrics,2840,en,2026-12-23,
+transparent proxy vs forward proxy,10,37,informational,,OpenSEO get_keyword_metrics,2840,en,2026-12-23,
+which proxy should i use,10,50,informational,,OpenSEO get_keyword_metrics,2840,en,2026-12-23,
+proxy vs vpn,,16,informational,,OpenSEO get_keyword_metrics,2840,en,2026-12-23,some metrics not returned
+static residential proxy vs rotating,,,,,OpenSEO get_keyword_metrics,2840,en,2026-12-23,not returned by the tool
+residential vs static residential proxies,,,,,OpenSEO get_keyword_metrics,2840,en,2026-12-23,not returned by the tool
+isp proxy vs residential proxy,,,,,OpenSEO get_keyword_metrics,2840,en,2026-12-23,not returned by the tool
+datacenter vs residential proxy,,,,,OpenSEO get_keyword_metrics,2840,en,2026-12-23,not returned by the tool
+proxychains vs tun2socks,,,,,OpenSEO get_keyword_metrics,2840,en,2026-12-23,not returned by the tool
+browser proxy vs system proxy,,,,compare/browser-extension-vs-system-proxy,OpenSEO get_keyword_metrics,2840,en,2026-12-23,not returned by the tool
+proxy extension vs system proxy,,,,compare/browser-extension-vs-system-proxy,OpenSEO get_keyword_metrics,2840,en,2026-12-23,not returned by the tool

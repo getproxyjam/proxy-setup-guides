@@ -16,6 +16,8 @@ related:
   - "add-proxy-to-isolated-browser-profile"
 ---
 
+A bypass list names the hosts a browser profile reaches directly instead of through its proxy. Keep it to destinations that must stay local, such as `localhost` and specific internal hosts, and test one listed and one unlisted address after every change.
+
 A profile proxy is rarely all-or-nothing. Developers need localhost and internal admin pages to stay direct while external sites go through the proxy. Browser extensions, PAC scripts, and operating system settings add bypass rules, and a stale exception can quietly send a work site out from the real address.
 
 ## What a bypass list does
@@ -53,6 +55,16 @@ Testing only `https://example.com` does not prove that a client portal or intern
 - A domain not in the list should never fall back to direct unless that is the documented behavior.
 
 Use the browser's developer tools Network panel or a proxy log to confirm which requests created tunnels. A page can load mixed content: the main document through the proxy and some subresources direct. Look at the domains, not only the page title.
+
+## Common errors
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| Local development pages stop loading in a proxied profile | Loopback or local names are being sent to the proxy | Add `localhost`, `127.0.0.1`, and `::1` to the direct rules and retest |
+| A public site shows your own address | A broad wildcard, a `DIRECT` fallback in a PAC file, or an extension rule matches it | Find the matching rule, narrow or remove it, and relaunch the profile |
+| An entry for a domain has no effect on its subdomains | The tool matches exact hostnames unless a dot or wildcard is used | Write the pattern in the syntax that tool documents and test a subdomain |
+| The page loads through the proxy but some content arrives directly | Subresources come from other domains that match a bypass rule | Check request domains in the Network panel and review the list against them |
+| Profile settings are ignored altogether | A managed policy or installed extension controls routing | Read the browser's policy page and the extension list before editing the profile |
 
 ## Keep the list small and reviewed
 

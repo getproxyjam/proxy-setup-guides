@@ -18,6 +18,8 @@ related:
   - "prevent-webrtc-dns-leaks-browser-profiles"
 ---
 
+Pick the type that matches what your endpoint serves on that port; for ordinary web pages HTTP and SOCKS5 both work. HTTP proxies tunnel HTTPS with `CONNECT` and carry no UDP, while SOCKS5 forwards TCP generally and can relay UDP only if both the provider and the browser support it.
+
 Most multi-profile browsers let you pick a proxy type from a dropdown with options such as HTTP, HTTPS, SOCKS5, or a provider-specific scheme. For ordinary page loads both HTTP and SOCKS5 can carry the same traffic, which makes the choice look cosmetic. It is not. The two protocols differ in what the proxy understands, how hostnames are resolved, and whether UDP traffic has a path through the tunnel. Those differences determine which one you should choose for a given profile.
 
 ## How HTTP proxies handle browser traffic
@@ -73,6 +75,16 @@ curl -sS -x "socks5://user:pass@proxy.example.com:1080" https://api.ipify.org
 All three should return the proxy's exit IP if the endpoint and port are correct for the scheme. If the HTTP command works on port 1080 or the SOCKS5 command fails on port 8080, you have found a protocol and port mismatch. That is the single most common reason a profile reports "connection failed" right after someone switches the dropdown without changing the port.
 
 Inside the launched profile, load an IP echo page and a leak test page that reports WebRTC candidates and DNS resolver. If the test exposes a local address while page traffic uses the proxy, the UDP path is not carried by the tunnel. HTTP proxies never carry UDP, and SOCKS5 carries it only with relay support. Adjust the profile's WebRTC setting or disable UDP where appropriate.
+
+## Common errors
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| The profile stops connecting right after you change the type | The port still belongs to the other protocol | Change type and port together, using the values issued for that protocol |
+| The command with `socks5h://` works but the profile does not resolve some hosts | The profile resolves names locally | Enable the remote or proxy DNS option if the manager has one |
+| HTTPS pages fail through an HTTP endpoint while plain HTTP loads | The gateway does not allow `CONNECT` to that destination port | Test the same address with `curl` and ask the provider which ports are allowed |
+| Calls or media fail after moving to SOCKS5 | Choosing SOCKS5 did not add UDP relay | Confirm UDP support with the provider or keep that workflow off the proxy type |
+| Choosing HTTPS as the type breaks a working HTTP endpoint | HTTPS as a proxy type means TLS to the proxy itself, not HTTPS destinations | Select HTTP unless the provider states that the gateway accepts TLS |
 
 ## Match the protocol to the task
 

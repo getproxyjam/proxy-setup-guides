@@ -5,7 +5,7 @@ section: "scripting-workflow-automation"
 slug: "proxy-setup/scripting-workflow-automation/playwright-browser-proxy-setup"
 primary_keyword: "playwright proxy"
 search_intent: "informational"
-last_reviewed: "2026-12-16"
+last_reviewed: "2026-12-23"
 sources:
   - "https://playwright.dev/docs/network#http-proxy"
   - "https://playwright.dev/docs/api/class-browsertype"
@@ -16,6 +16,10 @@ related:
   - "puppeteer-proxy-configuration"
   - "selenium-proxy-authentication"
 ---
+
+Pass a `proxy` object with `server`, `username` and `password` to `chromium.launch()` or to `browser.newContext()`. Use an `http://` endpoint when the proxy needs a login.
+
+Tested on 2026-12-23: Playwright 1.66.1 for Node.js and Python with its bundled Chromium (node:26.15.1-trixie-slim), against a local authenticated test proxy.
 
 Playwright supports HTTP, HTTPS, and SOCKSv5 proxies at two levels: on the browser when it launches, or on each browser context created inside it. The context-level option is the more flexible one. Each context has its own cookies, storage, and cache, so pairing one context with one proxy endpoint gives each session an independent network path without launching a separate browser process.
 
@@ -101,15 +105,25 @@ Remember that browser-level network features such as DNS caching inside the brow
 
 Playwright accepts `http://`, `https://`, and `socks5://` proxy URLs. For an HTTPS target through an HTTP proxy, Chromium sends `CONNECT target:443` and performs TLS with the target through the tunnel. The proxy sees the destination hostname and port, not the request body.
 
-For SOCKSv5, hostname resolution policy depends on the browser and proxy configuration. If regional DNS behavior matters, test with an endpoint that reports both the exit address and DNS resolver hints, and compare results with a request made through the same SOCKS proxy from a command line client using remote DNS. Username and password authentication with `socks5://` is not uniformly supported by all Chromium builds; verify on your target browser before depending on it. If authentication fails with SOCKS, switch to an authenticated HTTP endpoint or check with your provider about the supported authentication mode.
+For SOCKSv5, hostname resolution policy depends on the browser and proxy configuration. If regional DNS behavior matters, test with an endpoint that reports both the exit address and DNS resolver hints, and compare results with a request made through the same SOCKS proxy from a command line client using remote DNS. Playwright's Chromium does not support SOCKS5 logins: launching with a `socks5://` server and a username fails. Use an authenticated HTTP endpoint instead.
 
 ## When the proxy does not seem to apply
 
 Test with a direct IP echo page inside the browser. If the printed address is your own, check the order of calls: the proxy must be set in `launch` or `newContext` before the page makes the first request. Changing a context's proxy after creation is not supported, so create a new context instead.
 
-If the echo request fails, read the error message. `net::ERR_PROXY_CONNECTION_FAILED` points to a wrong host or port, or a network that cannot reach the proxy. `net::ERR_TUNNEL_CONNECTION_FAILED` often means the proxy refused the tunnel, the credentials were rejected, or the protocol in `server` is wrong. A `407` status on an HTTP target means authentication was rejected even though Playwright supplied credentials; confirm the username and password and check for stray whitespace copied from a dashboard.
+If the echo request fails, read the error message and compare it with the table below.
 
 A target that returns `403` or `429` is not a proxy configuration failure. It means the request reached the destination and was rejected by the site's own rules. Consider pacing, session reuse, or endpoint selection rather than changing proxy fields.
+
+## Common errors
+
+| Error | Cause | Fix |
+|---|---|---|
+| `page.goto: Timeout 30000ms exceeded.` | On an HTTPS target, a wrong password showed up only as this timeout. | Check the credentials first, for example with curl. |
+| Response status 407 on a plain `http://` target | The proxy rejected the login. | Check username and password. |
+| `page.goto: net::ERR_PROXY_CONNECTION_FAILED at https://api.ipify.org/` | Wrong proxy host or port. | Check `server`. |
+| `browserType.launch: Browser does not support socks5 proxy authentication` | A username with a `socks5://` server. | Use an HTTP endpoint. |
+| 403 or 429 from the target | The site rejected the request; the proxy worked. | Slow down and follow the site's rules. |
 
 ## Good practices for long-running automation
 

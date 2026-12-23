@@ -16,6 +16,8 @@ related:
   - "per-profile-proxy-configuration-workflow"
 ---
 
+Save the list in the exact column order, delimiter, and header style your browser's importer documents, then import two or three test rows before the full file. Open those profiles and confirm that host, port, protocol, and credentials landed in the right fields.
+
 When a project has dozens of profiles, entering proxy details one by one is slow and error-prone. Most multi-profile browsers support some form of bulk import or batch proxy creation, usually from a CSV, tab-separated file, or pasted list in a fixed format. The import itself is quick; the work is in preparing a clean file and confirming that the browser interpreted every column correctly.
 
 ## Understand the target format
@@ -82,6 +84,16 @@ Bulk import can succeed in the interface while the network configuration is wron
 4. A quick load of the intended target site.
 
 For a large batch, sample every profile for IP and DNS checks; do not rely on a spot check of a few profiles, because a single misaligned column can affect a contiguous block of rows.
+
+## Common errors
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| The first profile has column names as its host | The importer treats the header row as data | Remove the header or turn on the header option, then import again |
+| Usernames appear in the port field or the reverse | The file's column order differs from the importer's | Reorder to the sample template or map the columns by name |
+| The whole line lands in one field | The delimiter does not match what the importer expects | Export again with the expected delimiter |
+| Profiles import but the password is empty | The template has no password column, or the tool skips authentication on import | Check the sample template and enter credentials by the method the tool documents |
+| A second attempt creates duplicate profile names | The failed batch was not removed first | Delete or rename the failed set after confirming it holds no needed data |
 
 ## Recover from a failed import
 

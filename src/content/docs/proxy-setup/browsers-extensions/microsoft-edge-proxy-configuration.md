@@ -43,7 +43,7 @@ On macOS:
 open -a "Microsoft Edge" --args --proxy-server="http://proxy.example.com:8080"
 ```
 
-For a SOCKS5 endpoint, use `socks5://proxy.example.com:1080`. The scheme matters: if you omit it, Chromium assumes HTTP. To exclude local or internal hosts from the tunnel, add `--proxy-bypass-list="localhost;127.0.0.1;*.internal.example"`. Semantically, `--proxy-server` overrides the system proxy for that browser process only.
+For a SOCKS5 endpoint without a login, use `socks5://proxy.example.com:1080`. The scheme matters: if you omit it, Chromium assumes HTTP. To exclude local or internal hosts from the tunnel, add `--proxy-bypass-list="localhost;127.0.0.1;*.internal.example"`. Semantically, `--proxy-server` overrides the system proxy for that browser process only.
 
 One limitation catches people out. The flag does not carry a username and password. If your proxy requires authentication, Edge will show a credential prompt, and you need to enter the credentials each time the browser starts. A proxy profile or extension is more practical for authenticated endpoints. If you already have a dedicated proxy from a provider such as [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=microsoft-edge-proxy-configuration), check whether it authenticates by username and password or by IP allowlist before choosing the launch-flag method.
 
@@ -53,7 +53,7 @@ You can make the flag persistent by editing the Edge shortcut's Target field, or
 
 Extensions such as SwitchyOmega and its maintained fork ZeroOmega give Chromium browsers named proxy profiles, per-site switching, and PAC support. They are the usual choice when separate tasks need different endpoints: one profile for a client account, another for local browsing, and a direct connection for internal tools.
 
-Install the extension from the Edge Add-ons store or, if it is published there, the Chrome Web Store. Create a proxy profile, enter the scheme, host, port, and credentials, and assign it to a switch profile. Then select that switch profile from the toolbar. Verify the setup in a fresh tab, because some already-open connections may keep the previous route until reloaded.
+Install the extension from the Edge Add-ons store or, if it is published there, the Chrome Web Store. Create a proxy profile, enter the scheme, host and port, add credentials through the lock button, and click **Apply changes**. Then select the profile from the toolbar menu. Verify the setup in a fresh tab, because some already-open connections may keep the previous route until reloaded.
 
 An extension changes only traffic handled by the browser. It cannot configure Windows updates, command-line tools, or another browser. It also has broad permissions over network requests, so install extensions you trust and review the permissions prompt carefully.
 
@@ -71,7 +71,7 @@ Open a new tab and visit an IP echo page such as `https://api.ipify.org` or `htt
 2. Make sure the proxy scheme matches the port. A SOCKS5 port used with `http://` fails quietly in some interfaces.
 3. Check `edge://settings/system` to see whether a system proxy is still active and contradicting the launch flag.
 4. Look at `edge://policy` for an overriding policy.
-5. For extensions, confirm the switch profile is active and that the target site does not match a direct rule.
+5. For extensions, confirm the intended profile is active and that the target site does not match a direct rule.
 
 A 407 response in the network log means the proxy was reached but rejected the credentials. A connection timeout usually means the host, port, or firewall is wrong, or the provider requires your public IP to be allowlisted.
 

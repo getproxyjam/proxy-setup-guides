@@ -84,15 +84,14 @@ If curl succeeds, the proxy and credentials work and the problem lies in the app
 
 Open Safari and visit `https://api.ipify.org` or `https://ipinfo.io/json`. The returned address should match the endpoint in your provider dashboard. Compare it with a direct check after turning the proxy off to make sure the two addresses differ.
 
-If the address is unchanged:
+## Common errors
 
-- Check that the proxy toggle for the correct proxy type is on and that the host and port are saved.
-- On macOS, confirm no PAC URL or auto-discovery setting is overriding the manual proxy.
-- Check whether a VPN or a configuration profile installed by work is rewiring traffic. VPN clients often have their own proxy behavior.
-- On iOS, ensure you are editing the currently connected Wi-Fi network and that cellular data is not being used. Mobile data does not use the Wi-Fi proxy.
-- Look for the authentication prompt. If no prompt appears and pages time out, the endpoint may require credentials or an allowlist update.
-
-A 407 response means the proxy rejected authentication. A timeout points to the host, port, firewall, or allowlist. A page that loads with an unexpected region can still be using the proxy, but the endpoint may be registered in a different location than you expect.
+| Symptom or error | Cause | Fix |
+|---|---|---|
+| HTTP pages use the proxy but HTTPS pages do not | Only **Web proxy (HTTP)** is on | Turn on **Secure web proxy (HTTPS)** with the same host and port |
+| iPhone shows its own address on mobile data | The HTTP proxy setting belongs to one Wi-Fi network | Connect to that Wi-Fi network |
+| Manual values are saved but not used | A PAC file, auto-discovery, VPN or configuration profile overrides them | Check `scutil --proxy` on macOS |
+| Pages time out without a sign-in prompt | Wrong port, or the endpoint expects a login or allowlisted IP | Test the endpoint with curl, then check the dashboard |
 
 ## What Safari extensions and private browsing do
 

@@ -16,6 +16,8 @@ related:
   - "win2socks-transparent-proxy-windows"
 ---
 
+Tap the plus sign in Shadowrocket, choose HTTP or SOCKS5, enter the server, port and credentials, then select that server and turn the tunnel on. Set routing to **Proxy** for the first test and allow the VPN configuration when iOS asks.
+
 Shadowrocket is a paid iOS network proxy client that installs a local Packet Tunnel through Apple's Network Extension framework. Once the tunnel is enabled, apps on the device can reach the network through the proxy or outbound profile you selected, including apps that have no proxy setting of their own. The interface is compact, so the main difficulty is knowing which screen controls routing and which one just stores the server details.
 
 This guide uses the App Store version of Shadowrocket and a standard HTTP or SOCKS5 endpoint such as a static residential (ISP) proxy from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=shadowrocket-proxy-server-setup). Menu labels can shift slightly between releases; if a label differs, look for the equivalent option in the same group.
@@ -62,15 +64,17 @@ To check the result, keep the tunnel on and open a browser to an IP echo service
 
 Some apps use their own encrypted DNS or hardcoded DoH resolvers and can bypass the app-level DNS setting. If a particular app shows the wrong region, test it separately rather than assuming the global setting covers everything.
 
-## Common problems
+## Common errors
 
-**The toggle will not stay on.** iOS may have another VPN or per-app VPN active. Remove or disable the other configuration in Settings, then reconnect.
+| Symptom or error | Cause | Fix |
+|---|---|---|
+| Main switch turns itself off | Another VPN or per-app VPN configuration is active | Disable it in iOS Settings and reconnect |
+| Server latency test fails | Type, port or credentials are wrong, or the endpoint does not accept your current IP | Match HTTP or SOCKS5 to the port and retype the password |
+| Tunnel is on but the IP check shows your own address | Routing is **Direct**, or **Config** rules send that site direct | Switch to **Proxy** and retest |
+| Router, printer or captive portal is unreachable | Local traffic goes into the tunnel | Keep LAN bypass on and add the portal hostname to the bypass list |
+| Tunnel reconnects on cellular when you did not expect it | **On Demand** is enabled | Turn it off or narrow its conditions |
+| Right IP, wrong country on one site | The site uses signals other than the IP address, or its own DNS | Compare with another site before changing the server |
 
-**Authentication fails or the server shows a red test.** Recheck the username and password, confirm the port and protocol type, and verify that the endpoint allows connections from your current public IP if it uses IP allowlisting.
-
-**Local devices become unreachable.** Add their subnets to the bypass list. Captive Wi-Fi portals can also fail until their hostname is bypassed.
-
-**Everything works, but a site still shows the wrong country.** That site may use its own resolver or geolocation signals beyond IP address. Test with a different target host to isolate the cause.
 
 ## Where Shadowrocket fits
 

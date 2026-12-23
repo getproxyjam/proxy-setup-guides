@@ -30,7 +30,7 @@ The app ships with an empty server list because it provides the local routing cl
 | Authenticated HTTP `CONNECT` proxy | Partial (browser prompts on iOS; no fields on Android) | No | Yes |
 | Authenticated SOCKS5 proxy | No | Yes | Yes |
 | App picker for per-app bypass (Android) | No | Manual package names | Visual app list |
-| Free download on Google Play & App Store | Built in | Google Play / GitHub | Google Play & App Store (with optional in-app upgrades) |
+| Free download on Google Play & App Store | Built in | GitHub releases | Google Play & App Store (with optional in-app upgrades) |
 
 Verify the publisher name (**Stefan Scheler** / **SCHELER Software**, package `com.scheler.superproxy` on Android and app ID `6478274781` on iOS) before installing; mobile app stores list dozens of unrelated free-VPN clones with "Super" in their titles.
 
@@ -67,8 +67,14 @@ Configure bypass entries for private RFC 1918 ranges (`10.0.0.0/8`, `172.16.0.0/
 2. Run a quick WebRTC check page in the mobile browser to confirm no carrier IPv4 or IPv6 address appears alongside the proxy exit.
 3. Tap **Stop** inside Super Proxy and reload `https://api.ipify.org` to confirm the device cleanly reverts to its direct network IP.
 
-## Troubleshooting
+## Common errors
 
-- **Tunnel starts immediately, every app times out.** Because the local VPN interface starts on the phone before an external website is requested, **Start** succeeds even if the proxy server is offline or the port protocol is wrong. Double-check whether you picked `HTTP` for a `SOCKS5` port (or `HTTPS` for a plain HTTP proxy port), and test the exact host, port, and credentials with `curl` on another machine.
-- **Captive hotel or airport Wi-Fi will not load.** Stop Super Proxy, complete the Wi-Fi captive portal sign-in directly, then start the proxy profile again.
-- **Privacy note before enterprise use.** Review the developer's App Store / Google Play privacy disclosure (`superproxy.cc/privacy.html`, which notes ad/analytics identifiers in the free tier) if your organization enforces strict mobile MDM compliance; for zero-telemetry open-source SOCKS5 routing on Android, compare with SocksDroid.
+| Symptom or error | Cause | Fix |
+|---|---|---|
+| Profile starts but every app times out | **Start** brings up the local tunnel without proving the proxy works | Match **Protocol** to the port and test the same values with `curl` on a computer |
+| `HTTPS` profile fails on a plain HTTP proxy port | `HTTPS` expects TLS on the proxy's listening port | Choose `HTTP`; `https://` sites still work through `CONNECT` |
+| Server field shows a warning icon | Trailing whitespace from pasting | Delete the extra spaces |
+| Calls or games have no audio or connection | Outbound UDP is blocked by default | Stop the tunnel for those apps or exclude them in the app list |
+| Hotel or airport login page never loads | The captive portal sits in front of the tunnel | Stop the profile, sign in, then start it again |
+
+Before enterprise use, review the developer's store privacy disclosure and `superproxy.cc/privacy.html`. If you prefer an open-source SOCKS5-only client on Android, compare [SocksDroid](../socksdroid-android-socks5-setup/).

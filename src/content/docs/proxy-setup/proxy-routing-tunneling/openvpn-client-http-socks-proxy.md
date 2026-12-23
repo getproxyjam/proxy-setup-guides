@@ -7,6 +7,9 @@ primary_keyword: "openvpn proxy"
 search_intent: "informational"
 last_reviewed: "2026-12-16"
 sources:
+  - "https://github.com/OpenVPN/openvpn/blob/master/src/openvpn/proxy.c"
+  - "https://github.com/OpenVPN/openvpn/blob/master/src/openvpn/socks.c"
+  - "https://github.com/OpenVPN/openvpn/blob/master/src/openvpn/options.c"
   - "https://openvpn.net/community-resources/reference-manual-for-openvpn-2-6/"
   - "https://openvpn.net/community-resources/how-to/"
   - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=openvpn-client-http-socks-proxy"
@@ -15,6 +18,8 @@ related:
   - "proxychains-linux-chain-configuration"
   - "proxifier-proxy-rules-dns-setup"
 ---
+
+Add `http-proxy host port authfile` or `socks-proxy host port authfile` to the client `.ovpn` file, where the auth file holds the username and password on two lines. The HTTP option requires `proto tcp-client`, and the two options cannot be combined in one connection entry.
 
 OpenVPN is a tunnel protocol, not a proxy-aware application in the browser sense. When you tell an OpenVPN client to use a proxy, the proxy carries the OpenVPN transport connection between the client and the OpenVPN server. The inner tunnel still does the encryption and carries all traffic that the VPN configuration routes into it. This distinction matters because the proxy only sees the address and port of your OpenVPN server, not the sites you visit inside the tunnel.
 
@@ -92,7 +97,7 @@ Inline credentials make the config file sensitive; protect it with file permissi
 
 ## Transport choice matters
 
-OpenVPN can carry its tunnel over UDP or TCP. Proxy support is most predictable with TCP transport (`proto tcp-client`), because both HTTP CONNECT and SOCKS5 are stream-oriented and the OpenVPN client can open a TCP connection to the proxy and ask it to reach the server. With UDP transport, behavior depends on the proxy's UDP support and the client's implementation details, and many HTTP proxies do not relay UDP at all. If you must go through an HTTP proxy, use `tcp-client` in the client config. With SOCKS5 and a server that supports UDP ASSOCIATE, verify the specific combination in a test before relying on it.
+OpenVPN can carry its tunnel over UDP or TCP. An HTTP proxy works only with TCP transport: the client refuses to start with `http-proxy` unless the protocol is `tcp-client`. A SOCKS5 proxy is also simplest over TCP. With UDP transport, the SOCKS5 server has to support UDP relay. With SOCKS5 and a server that supports UDP ASSOCIATE, verify the specific combination in a test before relying on it.
 
 Using TCP also interacts with performance: TCP over TCP can amplify retransmissions on lossy links. Expect slower throughput than a direct UDP connection, and keep the proxy path as short as practical.
 
@@ -106,12 +111,16 @@ curl -x http://user:pass@proxy.example.com:8080 https://api.ipify.org
 
 Then start OpenVPN with the proxy directives. In the client log, look for the proxy negotiation or connection lines near the start, followed by the TLS handshake with the VPN server. A successful log shows the initial connection moving from the proxy to the VPN server, then TLS session establishment and tunnel device configuration.
 
-Common failures:
+## Common errors
 
-- **HTTP proxy returns 407.** Authentication failed. Confirm the auth method (`basic` versus `ntlm` or `auto`), check the credentials file has exactly two lines, and verify the proxy allows `CONNECT` to the VPN server's port.
-- **Proxy refuses the destination port.** Many HTTP proxies only allow `CONNECT` to ports 443 or 8443. If your OpenVPN server listens on another port, ask the proxy administrator or move the server to an allowed port over TCP.
-- **SOCKS5 handshake fails.** Confirm the port is a SOCKS5 port, that the username and password order in the file is correct, and that the proxy does not require IP allowlisting instead of authentication.
-- **Tunnel connects but no traffic flows.** This is a VPN routing or server-side push issue, not a proxy issue. Compare a direct connection to the same server without proxy directives.
-- **TLS handshake resets through the proxy.** An inspecting HTTP proxy may block or interfere with long-lived or non-HTTP-looking TLS flows. Check whether the proxy permits long-lived `CONNECT` tunnels.
+| Symptom or error | Cause | Fix |
+|---|---|---|
+| `--http-proxy MUST be used in TCP Client mode` | `proto udp` is still set | Set `proto tcp-client` and point `remote` at a TCP listener on the VPN server |
+| `--http-proxy can not be used together with --socks-proxy` | Both directives are present for the same connection | Keep one of them |
+| Log at `verb 2` or higher shows `Proxy requires authentication` | The HTTP proxy answered 407 | Supply an auth file with username on line one and password on line two; check the auth method |
+| `HTTP proxy returned bad status` | The `CONNECT` request was answered with something other than 200, for example a blocked destination port | Set `verb 2` or higher to see the `HTTP proxy returned` line; ask whether `CONNECT` to your VPN port is allowed |
+| `socks_username_password_auth: server refused the authentication` | The SOCKS5 server rejected the username or password | Check the two lines of the auth file and that the port is the SOCKS5 one |
+| `recv_socks_reply: Socks proxy returned bad reply` | The SOCKS5 server did not complete the request to the VPN server | Confirm the proxy may reach that host and port |
+| Tunnel comes up but no traffic flows | Routing or server-side push settings, after the proxy step already succeeded | Test the same profile without the proxy directives and compare routes |
 
 Remember that the proxy sees the VPN server address, and the VPN server sees the traffic exiting the tunnel. The two layers provide different visibility and control. Use an endpoint you are authorized to use, and follow your organization's network policy along with [ProxyJam](https://proxyjam.com/pricing/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=openvpn-client-http-socks-proxy) terms when choosing an endpoint for the tunnel transport.

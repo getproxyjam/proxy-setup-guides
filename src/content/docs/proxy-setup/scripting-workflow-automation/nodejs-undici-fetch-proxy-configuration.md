@@ -5,7 +5,7 @@ section: "scripting-workflow-automation"
 slug: "proxy-setup/scripting-workflow-automation/nodejs-undici-fetch-proxy-configuration"
 primary_keyword: "node fetch proxy"
 search_intent: "informational"
-last_reviewed: "2026-12-21"
+last_reviewed: "2026-12-23"
 sources:
   - "https://nodejs.org/api/http.html"
   - "https://github.com/nodejs/undici/blob/main/docs/docs/api/ProxyAgent.md"
@@ -37,11 +37,13 @@ const res = await fetch('https://api.ipify.org?format=json', { dispatcher });
 console.log(await res.json());
 ```
 
-This was written against undici 8.14.1 (latest on npm at review time; it declares `node >=22.19.0`) and the Node.js 26.15.1 documentation. If you cannot add a dependency and only need environment-variable proxying, skip to the built-in option below.
+undici 8.14.1 declares `node >=22.19.0`. If you cannot add a dependency and only need environment-variable proxying, skip to the built-in option below.
+
+Tested on 2026-12-23: Node.js 26.15.1 with undici 8.14.1 (node:26.15.1-trixie-slim), against a local authenticated test proxy.
 
 ## Why a plain fetch ignores your proxy
 
-Global `fetch` does not read `HTTP_PROXY` or `HTTPS_PROXY` by default. I confirmed this on Node.js 26.7.0: with `HTTP_PROXY=http://127.0.0.1:9` set and no flag, a request to `http://example.com` went straight out and returned 200, while the same command with `NODE_USE_ENV_PROXY=1` failed with `ECONNREFUSED 127.0.0.1:9`, which proves the request was sent to the proxy address. Many "fetch ignores my proxy" reports are exactly this.
+Global `fetch` does not read `HTTP_PROXY` or `HTTPS_PROXY` by default. In the test, `HTTPS_PROXY` was set with no flag on a network with no direct route, and the request failed with `getaddrinfo EAI_AGAIN api.ipify.org`: it never tried the proxy. With `NODE_USE_ENV_PROXY=1` the same request went through. On an ordinary network the unflagged request succeeds from your own address, which is why "fetch ignores my proxy" is easy to miss.
 
 ## Option A: built-in environment proxy support
 
@@ -123,7 +125,14 @@ Fetch an IP echo service with and without the dispatcher and compare. Matching v
 
 ## Common errors
 
-- `TypeError: fetch failed` with `cause: ... ECONNREFUSED`: the proxy host or port is wrong or unreachable. The `cause` property holds the real reason, so log `err.cause`.
-- Request works but shows your own IP: the proxy variables were set without `NODE_USE_ENV_PROXY=1` or `--use-env-proxy`, or the call used a different `fetch` than the one given the dispatcher.
-- `InvalidArgumentError` when creating `ProxyAgent`: `auth` and `token` were both set, or no URI was given.
-- A rejected credential on a `CONNECT` tunnel: on Node.js 26.7.0 a stub proxy answering 407 surfaced as `fetch failed` with the cause message `Request was cancelled.`, so check the proxy credentials directly when you see it.
+| Error | Cause | Fix |
+|---|---|---|
+| `TypeError: fetch failed`, deepest cause `Proxy response (407) !== 200 when HTTP Tunneling` (above it: `Request was cancelled.`) | Rejected credentials on an HTTPS target. | Log the whole `err.cause` chain and check the token. |
+| `Proxy Authentication Required (407)` | Rejected credentials on a plain `http://` target. | Check the token. |
+| `connect ECONNREFUSED ...:8081` | Wrong proxy port. | Check host and port. |
+| `ERR_SSL_WRONG_VERSION_NUMBER` | `https://` proxy URI on a plain HTTP port. | Use `http://`. |
+| `Proxy Connection failed`, cause `other side closed` | `http://` URI pointed at a SOCKS5 port. | Use `socks5://` or the HTTP port. |
+| `Connect Timeout Error (attempted address: proxy.example.com:8080, timeout: 5000ms)` | `socks5://` URI pointed at an HTTP port. | Match the scheme to the port. |
+| `Socks5ProxyError: Authentication failed` | Wrong SOCKS5 login. | Check the credentials. |
+| `InvalidArgumentError: opts.auth cannot be used in combination with opts.token` or `Proxy uri is mandatory` | Bad `ProxyAgent` options. | Pass one of `auth` and `token`, and a URI. |
+| Request works but shows your own IP | Proxy variables without `NODE_USE_ENV_PROXY=1`, or a different `fetch` than the one given the dispatcher. | Set the flag or pass `dispatcher`. |

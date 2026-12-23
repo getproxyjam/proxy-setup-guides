@@ -15,6 +15,8 @@ related:
   - "v2rayn-windows-proxy-routing"
 ---
 
+Install Win2Socks as administrator, add your SOCKS5 server, then create a rule that matches the program's process name and sends it to that server. It runs on 64-bit Windows 10 and 11 and is not supported inside virtual machines.
+
 Win2Socks is a Windows client that makes applications use a proxy even when those applications have no proxy settings. It installs a kernel service and routes selected traffic through a local virtual interface, so games, store clients, updaters, and other programs can be sent through a SOCKS5, HTTPS, Shadowsocks, Trojan, or AnyTLS proxy. Rules can match a process, executable name, domain, IP address, or port, and it supports both TCP and UDP redirection.
 
 This guide covers a plain SOCKS5 or HTTP(S) endpoint such as a static residential (ISP) proxy from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=win2socks-transparent-proxy-windows), how to build rules that capture only what you intend, and how to avoid the common driver and DNS issues. Win2Socks is a paid third-party product with a free trial; it is a client only and does not supply proxy servers. The vendor's site lists Windows 10 and 11 64-bit as supported, with no 32-bit or virtual machine support.
@@ -41,7 +43,7 @@ Open the server or proxy list and add a new entry. The exact labels differ sligh
 | Username / Password | Endpoint credentials if authentication is required |
 | Name | A recognizable label |
 
-For a ProxyJam ISP endpoint, use the host, port, username, and password from the dashboard. HTTPS means TLS to the proxy itself. Do not select Shadowsocks unless the server speaks that protocol.
+For a ProxyJam ISP endpoint, use the host, port, username, and password from the dashboard. The vendor page lists SOCKS5 and HTTPS but does not say how its HTTPS type talks to the proxy, so SOCKS5 is the clearer choice for a ProxyJam endpoint. Do not select Shadowsocks unless the server speaks that protocol.
 
 Win2Socks includes batch testing for server availability and latency. Use it after adding an entry to see whether the endpoint is reachable from this machine. A failed test points to wrong credentials, a blocked port, or a protocol mismatch. A successful latency number is only the proxy connection test; it does not prove that the final destination will accept the proxy IP.
 
@@ -77,6 +79,16 @@ With the proxy rule enabled and Win2Socks running:
 5. Check the Windows Event Viewer or the application log if the kernel service stops unexpectedly.
 
 If the connection list is empty when the app clearly uses the network, the executable name or path may not match the rule, or the app may use a child process with a different executable. Match on the child process or use a broader process rule while testing.
+
+## Common errors
+
+| Symptom or error | Cause | Fix |
+|---|---|---|
+| `Service 'Win2SocksKernel' was not found on computer '.'.` | Memory Integrity is on, the machine is a virtual machine, or antivirus removed the driver | Weigh the security cost before turning Memory Integrity off; use a physical host; restore the driver by reinstalling |
+| No websites or DNS after running Win2Socks | The vendor points to other VPN or network-modifying software | Close that software, reset the system network and reboot |
+| Rule exists but the connection list stays empty | Process name differs, often a child process | Match the process that opens the connection |
+| WSL traffic is not redirected | WSL needs extra setup | Follow the vendor FAQ: wsl-vpnkit, interception mode **All**, and a rule for `wsl-gvproxy.exe` |
+| UDP app fails while browsers work | The proxy server does not relay UDP | Limit the rule to TCP traffic or use a server that supports UDP |
 
 ## When to choose it
 

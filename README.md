@@ -10,7 +10,7 @@ The documentation site uses Astro and [Starlight](https://starlight.astro.build/
 
 ## Guide collection
 
-There are 112 guides across nine task-based sections. Start with a section index or open its source directory:
+There are 113 guides across nine task-based sections. Start with a section index or open its source directory:
 
 | Section | Guides | Browse |
 | --- | --- | --- |
@@ -57,11 +57,12 @@ npm run preview
 src/
   assets/                 ProxyJam logo used in the site header
   components/             Starlight content components, including guide references
-  content/docs/           Home page, section indexes, and the 112 guides
+  content/docs/           Home page, section indexes, and the 113 guides
   styles/                 ProxyJam visual styling for Starlight
-public/                   Static assets such as the favicon
+public/                   Favicon, social image and the IndexNow key file
 schemas/                  Guide frontmatter schema
-scripts/                  Repository validation script
+scripts/                  Validation, IndexNow and quarterly review scripts, GA4 notes
+docs/MOVE.md              Steps for moving the site to another domain
 .github/workflows/        GitHub Pages build and deployment workflow
 data/guides-catalog.csv   Public guide catalog metadata, without source URLs
 ```
@@ -78,6 +79,15 @@ GitHub Actions builds and deploys the site to GitHub Pages when `main` is update
 
 - [Latest Pages workflow runs](https://github.com/getproxyjam/proxy-setup-guides/actions/workflows/pages.yml)
 - [Published site](https://getproxyjam.github.io/proxy-setup-guides/)
+
+## Site services
+
+- **Comparison pages** live in `src/content/docs/compare/` and have no `section`.
+- **Screenshots** go in `src/assets/screenshots/` and are referenced with a relative path, for example `![Alt text](../../../../assets/screenshots/name.png)` from a guide or `![Alt text](../../../assets/screenshots/name.png)` from a comparison page.
+- **Raw Markdown** of each guide and comparison page is served at `<page-url>.md`, listed in `llms.txt`.
+- **Analytics** loads only after cookie consent. See [`scripts/ga_report.md`](scripts/ga_report.md). The GA4 ID and the Search Console token are in `src/consts.ts`.
+- **IndexNow** runs after each deploy (`scripts/indexnow.py`).
+- **Quarterly review**: `.github/workflows/review.yml` keeps one issue listing guides not reviewed in 90 days.
 
 ## Editorial principles
 

@@ -19,6 +19,8 @@ related:
   - "windows-system-proxy-setup"
 ---
 
+On GNOME use **Settings > Network > Network Proxy**, and on KDE Plasma the Proxy page in System Settings. Terminal tools, package managers and services need their own settings, usually `HTTP_PROXY` and `HTTPS_PROXY`.
+
 Unlike Windows or macOS, Linux has no single system proxy switch that every desktop and command line program respects. GNOME and KDE each expose a desktop proxy configuration that sandboxed apps and toolkit libraries may read, while shells, package managers, browsers, and services read environment variables or their own configuration files. A working setup therefore means configuring the layer your application actually uses, and then verifying the exit address instead of assuming it changed.
 
 The examples below use a static residential (ISP) endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=linux-desktop-proxy-setup). Keep the host, port, and credentials from your dashboard ready; substitute them wherever `proxy.example.net:8080` appears.
@@ -107,12 +109,17 @@ If `-x` works but the environment test does not, the variable is missing or miss
 
 To rule out DNS leakage with SOCKS5 or HTTP proxies, check what DNS resolution path your client takes. A browser that does DNS over HTTPS may resolve names locally even when the proxy is active. Test a geo-specific site and confirm the rendered region matches the endpoint.
 
-## Common pitfalls
+## Common errors
 
-- **GNOME proxy set, terminal command still direct.** Expected. Set `HTTPS_PROXY` or use a command flag.
-- **`sudo` commands ignore the proxy.** Many systems reset environment variables under `sudo`. Use `sudo -E` only for trusted commands, or configure the root tool directly.
-- **Captive portal login fails.** Add the portal hostname to `NO_PROXY`, or disable the proxy until authentication completes.
-- **Service hangs at startup.** Add a short timeout and a bypass for local health checks so a dead proxy does not block the service.
+| Symptom or error | Cause | Fix |
+|---|---|---|
+| GNOME proxy is set but `curl` goes direct | curl reads environment variables, not `gsettings` | Export `https_proxy` or pass `-x` |
+| Works as your user, direct under `sudo` | `sudo` resets the environment | Configure the root tool itself, or use `sudo -E` for trusted commands |
+| `apt` ignores the shell proxy | APT under `sudo` has its own configuration | Add `Acquire::http::Proxy` in `/etc/apt/apt.conf.d/` |
+| A systemd service stays direct | Services do not read your shell profile | Add `Environment=` in a drop-in, reload and restart |
+| A program misbehaves once `ALL_PROXY` is set | It conflicts with the HTTP and HTTPS variables | Unset `ALL_PROXY` unless you need SOCKS |
+| Captive portal login page does not load | The request goes to the proxy | Disable the proxy until you have signed in |
+
 
 ## FAQ
 

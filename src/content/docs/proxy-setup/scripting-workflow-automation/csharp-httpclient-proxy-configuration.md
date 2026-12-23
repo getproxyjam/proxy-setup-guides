@@ -5,7 +5,7 @@ section: "scripting-workflow-automation"
 slug: "proxy-setup/scripting-workflow-automation/csharp-httpclient-proxy-configuration"
 primary_keyword: "c# httpclient proxy"
 search_intent: "informational"
-last_reviewed: "2026-12-21"
+last_reviewed: "2026-12-23"
 sources:
   - "https://learn.microsoft.com/en-us/dotnet/api/system.net.http.httpclient.defaultproxy"
   - "https://learn.microsoft.com/en-us/dotnet/api/system.net.http.httpclienthandler.proxy"
@@ -44,6 +44,8 @@ Console.WriteLine(await client.GetStringAsync("https://api.ipify.org"));
 ```
 
 Set the variables first with `export PROXY_USER=...` and `read -rs PROXY_PASS && export PROXY_PASS` (PowerShell: `$env:PROXY_PASS = Read-Host`), then run `dotnet run`. The printed address should be your proxy's exit IP, for instance one from a [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=csharp-httpclient-proxy-configuration) static residential proxy. ProxyJam static residential proxies support HTTP and SOCKS5, so both URI schemes below apply.
+
+Tested on 2026-12-23: .NET SDK 10.0.405 (mcr.microsoft.com/dotnet/sdk:10.0), against a local authenticated test proxy.
 
 ## The handler decides, not the client
 
@@ -101,9 +103,15 @@ Run the program twice, once with `UseProxy = false` and once with the proxy, and
 
 ## Common errors
 
-- **`The proxy tunnel request to proxy '...' failed with status code '407'`**: the proxy rejected the credentials for the HTTPS `CONNECT`. Re-check the username and password and that `Credentials` is set on the `WebProxy` you assigned.
-- **`The request was canceled due to the configured HttpClient.Timeout`**: the proxy or target was too slow, or the proxy address is unreachable; test `ConnectTimeout` separately.
-- **Requests skip the proxy**: the host matches `NO_PROXY`, it is a local address, `UseProxy` is false, or on Linux no variable is defined.
-- **SOCKS URI rejected**: you are on .NET Framework or an older runtime.
+| Error | Cause | Fix |
+|---|---|---|
+| `The proxy tunnel request to proxy 'http://proxy.example.com:8080/' failed with status code '407'` | The proxy rejected the `CONNECT` login. A plain `http://` target returns status 407 with no exception. | Check the credentials on the `WebProxy` you assigned. |
+| `Connection refused (proxy.example.com:8081)` | Nothing is listening on that port. | Check the port; HTTP and SOCKS5 usually differ. |
+| `The SSL connection could not be established, see inner exception.` | `https://` proxy URI on a plain HTTP port. | Use `http://`. |
+| `An error occurred while sending the request.` with inner `The response ended prematurely. (ResponseEnded)` | `http://` URI pointed at a SOCKS5 port. | Use `socks5://` or the HTTP port. |
+| `An error occurred while establishing a connection to the proxy tunnel.` with inner `Failed to authenticate with the SOCKS server.` | Wrong SOCKS5 login. | Check the username and password. |
+| `The request was canceled due to the configured HttpClient.Timeout of ... seconds elapsing.` | The proxy did not answer in time (tested with `socks5://` on an HTTP port). | Check the scheme and port, then the timeout. |
+| Requests skip the proxy | The host matches `NO_PROXY`, it is a local address, `UseProxy` is false, or on Linux no variable is defined. | Set `Proxy` on the handler. |
+| A SOCKS URI is not accepted | SOCKS needs .NET 6 or later. | Upgrade, or use the HTTP port. |
 
 Keep traffic within each site's terms. A proxy does not guarantee access, anonymity, or a particular result.

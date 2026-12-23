@@ -5,7 +5,7 @@ section: "scripting-workflow-automation"
 slug: "proxy-setup/scripting-workflow-automation/run-python-script-from-terminal"
 primary_keyword: "how to run python script"
 search_intent: "informational"
-last_reviewed: "2026-12-16"
+last_reviewed: "2026-12-23"
 sources:
   - "https://docs.python.org/3/using/windows.html"
   - "https://docs.python.org/3/library/venv.html"
@@ -16,6 +16,10 @@ related:
   - "embedding-proxy-in-application-code"
   - "python-etl-pipeline-proxy"
 ---
+
+Open a terminal in the script's folder and run `python3 script.py` on Linux or macOS, or `py script.py` on Windows. If the script needs packages, create a virtual environment first and install them there.
+
+Tested on 2026-12-23: the Linux commands on Python 3.14.11 (python:3.14.11-slim), with the install step going through a local authenticated test proxy; the Windows and macOS variants were not run.
 
 Python scripts run from the terminal on Linux, macOS, and Windows with the same basic command, but the executable name, path handling, and environment setup differ enough to trip people up. This guide covers the common workflow from opening a terminal to passing arguments and environment variables, plus the errors that appear most often.
 
@@ -115,13 +119,15 @@ printf "example.com\n" | python3 check.py
 
 If the script reads from standard input and you want to test interactively, type the value and press Enter. To stop a running script, press Ctrl+C. That raises `KeyboardInterrupt`, which you can catch for cleanup. Ctrl+D on Linux and macOS or Ctrl+Z then Enter on Windows sends end-of-file on an interactive stream.
 
-## Common errors and what they mean
+## Common errors
 
-- **`command not found: python3` or `python3` is not recognized.** Python is not installed or not on `PATH`. Install it and reopen the terminal, or call it by full path.
-- **`can't open file ... No such file or directory`.** The working directory or filename is wrong. Run `pwd` (or `Get-Location` in PowerShell) and `ls` (or `dir`) to confirm where you are.
-- **`ModuleNotFoundError`.** The package is missing from the active interpreter, or the script imports a local module that is not next to it. Activate the right environment and check the import path.
-- **A permission error on activation or on a script file.** On Linux and macOS, make the file executable with `chmod +x script.py`, or simply run it through the interpreter. Avoid changing permissions on system directories.
-- **Output shows a different IP than expected when using a proxy.** Ensure the environment variable is set in the same shell that launches Python, or pass the proxy explicitly in code. A proxy configured in another terminal tab or in an IDE does not affect this process.
+| Error | Cause | Fix |
+|---|---|---|
+| `can't open file '...': [Errno 2] No such file or directory` | Wrong folder or file name. | Check with `pwd` and `ls` (`Get-Location` and `dir` in PowerShell). |
+| `python3` is not found | Python is not installed or not on `PATH`. | Install it and reopen the terminal. |
+| `ModuleNotFoundError` | The package is missing from the active interpreter. | Activate the right environment and compare `sys.executable`. |
+| A permission error on activation or on a script file | Execution policy or a missing execute bit. | Run it through the interpreter, or `chmod +x`. |
+| A different IP than expected when using a proxy | The variable is not set in the shell that launched Python. | Set it in that shell or pass the proxy in code. |
 
 Running a script from an IDE uses the editor's own interpreter setting, which may differ from your terminal virtual environment. When results diverge, compare the `sys.executable` path in both places.
 

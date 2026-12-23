@@ -5,7 +5,7 @@ section: "scripting-workflow-automation"
 slug: "proxy-setup/scripting-workflow-automation/php-curl-proxy-configuration"
 primary_keyword: "php curl proxy"
 search_intent: "informational"
-last_reviewed: "2026-12-21"
+last_reviewed: "2026-12-23"
 sources:
   - "https://www.php.net/manual/en/function.curl-setopt.php"
   - "https://www.php.net/manual/en/curl.constants.php"
@@ -22,6 +22,8 @@ related:
 To send a PHP request through a proxy, set `CURLOPT_PROXY` to `host:port`, choose the protocol with `CURLOPT_PROXYTYPE`, pass credentials in `CURLOPT_PROXYUSERPWD`, add timeouts, leave TLS verification on, and read `curl_error()` when `curl_exec()` returns `false`. That is the whole job. The rest of this guide explains each option so you can pick the right values for an HTTP or SOCKS5 endpoint, such as a static residential (ISP) proxy from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=php-curl-proxy-configuration), which offers both HTTP and SOCKS5.
 
 PHP's cURL extension wraps libcurl, so the behavior below follows libcurl's own documentation. For the command-line tool see [cURL proxy configuration](../../scraping-data-extraction/curl-proxy-configuration/).
+
+Tested on 2026-12-23: PHP 8.5.14 with libcurl 8.14.1 (php:8.5.14-cli), against a local authenticated test proxy.
 
 ## A working example
 
@@ -59,7 +61,6 @@ if ($body === false) {
     exit(1);
 }
 echo $body, PHP_EOL;
-curl_close($ch);
 ```
 
 ## What each option does
@@ -101,14 +102,16 @@ Run the script and compare the address it prints with the one you get without th
 
 ## Common errors
 
-`curl_errno()` returns the code, `curl_error()` the text. From libcurl's error list:
-
-- 5, could not resolve proxy: typo in the host.
-- 7, failed to connect to host or proxy: wrong port, firewall, or the protocol type does not match the port.
-- 28, operation timeout: raise `CURLOPT_TIMEOUT` only after confirming the proxy is reachable.
-- 97, proxy handshake error: usually credentials or the wrong `CURLOPT_PROXYTYPE`.
-
-If the proxy rejects your login, recheck `CURLOPT_PROXYUSERPWD` first.
+| Error | Cause | Fix |
+|---|---|---|
+| `cURL error 56: CONNECT tunnel failed, response 407` | Wrong login on the HTTP proxy. A plain `http://` target returns status 407 and `curl_exec()` does not fail. | Recheck `CURLOPT_PROXYUSERPWD`. |
+| `cURL error 97: User was rejected by the SOCKS5 server (1 1).` | Wrong login on the SOCKS5 proxy. | Recheck the username and password. |
+| `cURL error 97: Could not resolve proxy: proxy.example.com` | With `CURLPROXY_SOCKS5`, the target name did not resolve locally, despite what the text says. | Use `CURLPROXY_SOCKS5_HOSTNAME`. |
+| `cURL error 5: Could not resolve proxy: nohost.invalid` | Typo in the proxy host. | Fix `PROXY_HOST`. |
+| `cURL error 7: Failed to connect to proxy.example.com port 8081 after 0 ms: Could not connect to server` | Nothing is listening on that port. | Check the port and firewall. |
+| `cURL error 56: Proxy CONNECT aborted` | HTTP proxy type pointed at a SOCKS5 port. | Use the SOCKS5 type or the HTTP port. |
+| `cURL error 28: Connection timed out after ... milliseconds` | SOCKS5 type pointed at an HTTP port. | Match the type to the port. |
+| `cURL error 35: TLS connect error: error:0A00010B:SSL routines::wrong version number` | `https://` proxy URL on a plain HTTP port. | Use `http://` or `CURLPROXY_HTTP`. |
 
 ## Undo
 

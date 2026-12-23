@@ -16,6 +16,8 @@ related:
   - "win2socks-transparent-proxy-windows"
 ---
 
+SocksCap64 routed a Windows program through SOCKS5 when you added a proxy profile, added the program's executable and launched it from inside SocksCap64. The project is no longer maintained, so use a current tool such as Proxifier or Win2Socks for anything beyond an isolated legacy machine.
+
 SocksCap64 was a Windows utility that ran selected applications inside a "capped" environment. When you launched a program from inside SocksCap64, its network calls were intercepted and redirected through a SOCKS proxy without changing the application's own settings. This made it popular for games and legacy software that had no proxy option.
 
 Before following any old tutorial, note the project's status. The official site states that SocksCap64 and SSTap are no longer maintained. The last releases are old, there are no security updates, and the installer and site may be unavailable or served over plain HTTP. Treat SocksCap64 as a legacy tool for testing or for an isolated legacy machine, not as a current production solution. This guide explains how it worked, what to check if you still need it, and how to choose a maintained alternative.
@@ -45,6 +47,15 @@ If the application fails to start or crashes, it may be incompatible with the ol
 - **UDP and DNS.** Games and streaming apps rely on UDP more than web apps do. Proxy support for UDP is limited and DNS resolution may still occur locally, exposing queries to the local network.
 - **Security exposure.** Running an unsigned, unmaintained program with the ability to intercept network calls is a meaningful security risk. Isolate it or avoid it if possible.
 - **No encryption beyond the proxy protocol.** SocksCap64 is a routing wrapper, not a VPN. It does not protect traffic that the proxy protocol itself does not encrypt.
+
+## Common errors
+
+| Symptom or error | Cause | Fix |
+|---|---|---|
+| Program runs but connects directly | It was started from Explorer or a shortcut, outside SocksCap64 | Launch it from the SocksCap64 list |
+| Launcher is proxied but the game is not | The child process did not inherit the hook | Add the child executable as its own entry |
+| Program crashes or refuses to start when launched from the list | Process protection or anticheat rejects the injected code | Do not work around the protection; use a different network path |
+| Voice or game traffic fails while TCP works | The tool was built mainly around TCP | Use a maintained client and confirm your proxy supports UDP |
 
 ## Maintained alternatives
 

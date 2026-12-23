@@ -78,12 +78,15 @@ A gateway that accepts anyone is a liability. Before you leave it running:
 4. Use web access control rules for sites the network should not reach, and review the logs.
 5. Keep upstream credentials only in WinGate's configuration, not on client machines.
 
-## Common problems
+## Common errors
 
-- Clients get connection refused: wrong LAN IP, wrong service port, or the service is bound to another interface.
-- Works for HTTP but SOCKS clients fail: the SOCKS service is not installed.
-- Exit IP unchanged: the Connection tab was set on a different service than the one the client uses.
-- Upstream rejects you: recheck the username and password, or the protocol-to-port match.
+| Symptom or error | Cause | Fix |
+|---|---|---|
+| Clients get connection refused | Wrong LAN IP or service port, or the service is not bound to that adapter | Check the service's port and **Bindings** tab |
+| HTTP clients work but SOCKS clients fail | The SOCKS service is not installed | Install it and use port 1080 unless you changed it |
+| Exit IP is still the office address | The **Connection** tab was changed on a different service | Set the upstream on the service your clients use |
+| Upstream proxy rejects requests | Connection type or credentials do not suit the endpoint | Use **HTTP proxy using CONNECT** with the HTTP port and recheck credentials |
+| Strangers can use the proxy | A service is bound to the internet-facing adapter | Bind to internal interfaces only, require authentication and block the port at the firewall |
 
 ## Undo
 

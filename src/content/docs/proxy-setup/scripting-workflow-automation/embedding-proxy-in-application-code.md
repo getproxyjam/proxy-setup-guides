@@ -5,7 +5,7 @@ section: "scripting-workflow-automation"
 slug: "proxy-setup/scripting-workflow-automation/embedding-proxy-in-application-code"
 primary_keyword: "proxy server code"
 search_intent: "informational"
-last_reviewed: "2026-12-16"
+last_reviewed: "2026-12-23"
 sources:
   - "https://docs.python.org/3/library/urllib.parse.html"
   - "https://www.rfc-editor.org/rfc/rfc9110"
@@ -17,6 +17,10 @@ related:
   - "run-python-script-from-terminal"
   - "python-json-dumps-proxy-payloads"
 ---
+
+Build the proxy URL with a percent-encoded username and password, load it from configuration, and pass it explicitly to your HTTP client with a timeout. Report a `407` as a proxy credential problem, separate from errors the target returns.
+
+Tested on 2026-12-23: requests 2.34.2 on Python 3.14.11 (python:3.14.11-slim) and undici 8.14.1 on Node.js 26.15.1 (node:26.15.1-trixie-slim), against a local authenticated test proxy.
 
 Embedding a proxy in application code means more than typing a host and port into a client option. The URL has to be well formed, credentials have to survive special characters, and the process has to behave predictably when the proxy is slow or rejects authentication. A good integration also keeps secrets out of source files and logs.
 
@@ -103,6 +107,14 @@ There are three practical ways to apply a proxy in code:
 3. Per process. Rely on environment variables inherited by libraries and subprocesses. This is convenient in containers and CI, but it affects every library that honors those variables.
 
 Mixing scopes is a common source of confusion. If the environment sets `HTTPS_PROXY` and the code also passes an explicit proxy, most libraries give the explicit argument precedence. Document which one wins in your stack and test it.
+
+## Common errors
+
+| Error | Cause | Fix |
+|---|---|---|
+| `requests.exceptions.ProxyError: ... Tunnel connection failed: 407 Proxy Authentication Required` | Rejected credentials. | Check and encode the login; do not retry blindly. |
+| `requests.exceptions.ProxyError: ... [Errno 111] Connection refused` | Wrong proxy port. | Check host and port. |
+| `requests.exceptions.InvalidSchema: Missing dependencies for SOCKS support.` | SOCKS URL without PySocks. | `pip install "requests[socks]"`. |
 
 ## Verify and observe
 

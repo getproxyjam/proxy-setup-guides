@@ -5,7 +5,7 @@ section: "scripting-workflow-automation"
 slug: "proxy-setup/scripting-workflow-automation/java-httpclient-proxy-configuration"
 primary_keyword: "java httpclient proxy"
 search_intent: "informational"
-last_reviewed: "2026-12-21"
+last_reviewed: "2026-12-23"
 sources:
   - "https://docs.oracle.com/en/java/javase/21/docs/api/java.net.http/java/net/http/HttpClient.Builder.html"
   - "https://docs.oracle.com/en/java/javase/22/core/java-networking.html"
@@ -55,6 +55,10 @@ public class ProxyCheck {
             .build();
 
         HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+        if (response.statusCode() != 200) {
+            System.err.println("HTTP " + response.statusCode());
+            System.exit(1);
+        }
         System.out.println(response.body());
     }
 }
@@ -70,9 +74,11 @@ java -Djdk.http.auth.tunneling.disabledSchemes="" ProxyCheck.java
 
 The printed address should be the proxy's exit IP, such as the one assigned to a [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=java-httpclient-proxy-configuration) static residential proxy. ProxyJam static residential proxies support HTTP and SOCKS5; the HTTP port is the one this guide uses.
 
+Tested on 2026-12-23: OpenJDK 25.0.5.1 (eclipse-temurin:25-jdk) and 21.0.13.1 (eclipse-temurin:21-jdk), against a local authenticated test proxy.
+
 ## Why the tunneling property matters
 
-An `https://` request goes through an HTTP proxy as a `CONNECT` tunnel. The JDK's own `conf/net.properties` ships with `jdk.http.auth.tunneling.disabledSchemes=Basic`, and the Java networking guide describes that property as the list of authentication schemes disabled when tunneling HTTPS over a proxy with `CONNECT`. The same guide notes that `HttpClient` honors both this property and `jdk.http.auth.proxying.disabledSchemes`. The result: your `Authenticator` is never asked for credentials on an HTTPS request, and the proxy's 407 reply surfaces as an error.
+An `https://` request goes through an HTTP proxy as a `CONNECT` tunnel. The JDK's own `conf/net.properties` ships with `jdk.http.auth.tunneling.disabledSchemes=Basic`, and the Java networking guide describes that property as the list of authentication schemes disabled when tunneling HTTPS over a proxy with `CONNECT`. The same guide notes that `HttpClient` honors both this property and `jdk.http.auth.proxying.disabledSchemes`. The result: your `Authenticator` is never asked for credentials on an HTTPS request, and `send` returns normally with status 407 and no useful body. Check `statusCode()`, as the program above does.
 
 Setting it to an empty value re-enables Basic for tunnels. The JDK disables Basic because it sends the password without encryption on the leg between you and the proxy, so only do this for proxies you trust and reach over a network you control. Prefer the `-D` flag; do not rely on setting it late in `main`. Plain `http://` requests use the separate `jdk.http.auth.proxying.disabledSchemes` property, which the file leaves unset.
 
@@ -84,12 +90,14 @@ Setting it to an empty value re-enables Basic for tunnels. The JDK disables Basi
 
 Those properties are `https.proxyHost` and `https.proxyPort` for HTTPS, `http.proxyHost` and `http.proxyPort` for HTTP, and `http.nonProxyHosts` for exceptions (the default list is `localhost|127.*|[::1]`, and HTTPS shares it). Mind the defaults: `https.proxyPort` falls back to `443` and `http.proxyPort` to `80`, so always set the port. Java does not read `HTTP_PROXY` or `HTTPS_PROXY` environment variables on its own; pass them through to the `-D` flags yourself.
 
+To route through the properties, delete the `.proxy(...)` line from the program, then run:
+
 ```bash
 java -Dhttps.proxyHost=proxy.example.com -Dhttps.proxyPort=8080 \
      -Djdk.http.auth.tunneling.disabledSchemes="" ProxyCheck.java
 ```
 
-When you call `.proxy(...)` explicitly, the properties no longer apply to that client.
+When you call `.proxy(...)` explicitly, the properties no longer apply to that client. The `Authenticator` still supplies the login.
 
 ## Credentials and secrets
 
@@ -101,7 +109,7 @@ Read the username and password from environment variables, as above, or from a s
 
 ## SOCKS5
 
-`ProxySelector.of` builds an HTTP proxy selector. The documented SOCKS settings in `java.net` are the `socksProxyHost`, `socksProxyPort`, and `socksProxyVersion` properties (default version 5), plus `java.net.socks.username` and `java.net.socks.password` for authentication. I found no documentation promising that `HttpClient` routes through them, so test before relying on SOCKS. The reliable route is the HTTP port of your proxy.
+`ProxySelector.of` builds an HTTP proxy selector. `java.net` also documents `socksProxyHost`, `socksProxyPort`, `socksProxyVersion` (default 5), `java.net.socks.username` and `java.net.socks.password`, but in the test `HttpClient` did not use a SOCKS proxy set that way: it tried to connect directly. Use the HTTP port of your proxy.
 
 ## Verify the exit IP
 
@@ -109,9 +117,13 @@ Run the same request once with `HttpClient.Builder.NO_PROXY` and once with your 
 
 ## Common errors
 
-- **`java.io.IOException: Unable to tunnel through proxy. Proxy returns "HTTP/1.1 407 Proxy Authentication Required"`**: the `CONNECT` was refused. Either the tunneling property still disables Basic, or the credentials are wrong.
-- **`HttpConnectTimeoutException`**: nothing answered within `connectTimeout`; check host, port, and firewall rules.
-- **`HttpTimeoutException: request timed out`**: the per-request timeout expired; the proxy or target is slow.
-- **A direct IP is printed**: the host matches `http.nonProxyHosts`, or you built the client with `NO_PROXY`.
+| Error | Cause | Fix |
+|---|---|---|
+| `HTTP 407` (printed by the program above), no exception | The tunneling property still disables Basic, so no login was sent. | Launch with `-Djdk.http.auth.tunneling.disabledSchemes=""`. |
+| JDK 21: `java.io.IOException: too many authentication attempts. Limit: 3` | Wrong username or password with Basic enabled. | Check `PROXY_USER` and `PROXY_PASS`. |
+| JDK 25: `java.io.IOException: Cannot invoke "jdk.internal.net.http.ExchangeImpl.cancel(java.io.IOException)" because "exch.exchImpl" is null` | Also a wrong username or password on the tested build. | Check the credentials; the message does not mention them. |
+| `java.net.ConnectException` caused by `java.nio.channels.ClosedChannelException` | Nothing is listening on the proxy port. | Check host and port. |
+| `java.io.IOException: HTTP/1.1 header parser received no bytes` | `ProxySelector` pointed at a SOCKS5 port. | Use the HTTP port. |
+| A direct connection instead of the proxy | The host matches `http.nonProxyHosts`, the client was built with `NO_PROXY`, or you relied on SOCKS properties. | Set the proxy with `.proxy(...)`. |
 
 Keep request volume reasonable and respect each target site's terms. A proxy does not guarantee access or anonymity.

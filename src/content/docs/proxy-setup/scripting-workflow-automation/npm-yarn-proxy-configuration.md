@@ -5,7 +5,7 @@ section: "scripting-workflow-automation"
 slug: "proxy-setup/scripting-workflow-automation/npm-yarn-proxy-configuration"
 primary_keyword: "npm proxy"
 search_intent: "informational"
-last_reviewed: "2026-12-21"
+last_reviewed: "2026-12-23"
 sources:
   - "https://docs.npmjs.com/cli/v11/using-npm/config"
   - "https://docs.npmjs.com/cli/v11/configuring-npm/npmrc"
@@ -25,7 +25,9 @@ npm talks to its registry over HTTPS, so the setting that matters is `https-prox
 npm install left-pad --https-proxy="$NPM_PROXY_URL"
 ```
 
-Here `NPM_PROXY_URL` holds something like `http://proxy.example.com:8080`. The scheme describes how npm reaches the proxy (plain HTTP to its port), not the registry; the registry connection is still TLS inside the tunnel. The same pattern works with a [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=npm-yarn-proxy-configuration) static residential proxy, which supports HTTP and SOCKS5, as long as you use its HTTP port with npm.
+Here `NPM_PROXY_URL` holds something like `http://proxy.example.com:8080`. The scheme describes how npm reaches the proxy (plain HTTP to its port), not the registry; the registry connection is still TLS inside the tunnel. The same pattern works with a [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=npm-yarn-proxy-configuration) static residential proxy, which supports HTTP and SOCKS5. The HTTP port is the usual choice; npm also installed through a `socks5h://` URL in the test.
+
+Tested on 2026-12-23: npm 11.21.3, Yarn 4.19.0 and 1.22.22, pnpm 12.30.1 on Node.js 26.15.1 (node:26.15.1-trixie-slim), against a local authenticated test proxy.
 
 ## The three places npm reads a proxy
 
@@ -73,14 +75,16 @@ npm config set cafile /etc/ssl/certs/corp-root.pem
 **Yarn Berry (2 and later)** keeps settings in `.yarnrc.yml`, which must be valid YAML. It has its own keys and does not read npm's:
 
 ```yaml
-httpProxy: "${YARN_PROXY_URL}"
-httpsProxy: "${YARN_PROXY_URL}"
+httpProxy: "${NPM_PROXY_URL}"
+httpsProxy: "${NPM_PROXY_URL}"
 httpsCaFilePath: "./corp-root.pem"
 ```
 
+Do not name your own variable with a `YARN_` prefix: Yarn reads those as settings, and `YARN_PROXY_URL` made it stop with `Unrecognized or legacy configuration settings found: proxyUrl`.
+
 `httpProxy` applies to `http:` URLs and `httpsProxy` to `https:` URLs. `${NAME}` reads an environment variable, and by default Yarn requires it to be set (`${NAME-fallback}` supplies a default). Avoid `enableStrictSsl: false` for the same reason as above.
 
-**Yarn Classic (1.x)** is the legacy line. Its `yarn config` page documents `set`, `get`, `delete` and `list` but does not list proxy keys, so run `yarn config list` to see what your version exposes, or move to a current Yarn.
+**Yarn Classic (1.x)** is the legacy line. Its `yarn config` page does not list proxy keys, but in the test 1.22.22 installed through the proxy with `yarn config set https-proxy`, with the `HTTPS_PROXY` variable, and with `https-proxy` in a project `.npmrc`.
 
 **pnpm** has `httpsProxy`, `httpProxy` and `noProxy`, set in `pnpm-workspace.yaml` or as `https-proxy` style keys in `.npmrc` (proxy, auth, registry and TLS settings are still read from `.npmrc`). If unset, pnpm falls back to the legacy `proxy` key and then `HTTPS_PROXY`. Its docs ask you to URL-encode credentials and not to encode the colon between user and password. `proxy=false` turns proxying off.
 
@@ -96,10 +100,15 @@ Against a local test proxy that logs requests, this showed `CONNECT registry.npm
 
 ## Common errors
 
-- **`npm error code E407` / `407 Proxy Authentication Required`.** The proxy was reached but rejected the credentials. Re-check the username and password, and the percent-encoding.
-- **`npm warn invalid config https-proxy=... Must be full url with "http://"`.** The value is empty, unexpanded or missing its scheme.
-- **Direct connection despite a proxy variable.** A project `.npmrc` or `--noproxy` entry may match the host. Run `npm config ls -l`.
-- **A certificate verification error from npm.** The proxy or network may re-sign TLS. Supply `cafile`.
+| Error | Cause | Fix |
+|---|---|---|
+| `npm error code E407` and `407 Proxy Authentication Required - GET https://registry.npmjs.org/left-pad` | The proxy rejected the credentials. | Check the login and the percent-encoding. |
+| `connect ECONNREFUSED ...:8081` | Nothing is listening on the proxy port. | Check host and port. |
+| `write EPROTO ... wrong version number` | `https://` proxy URL on a plain HTTP port. | Use `http://`. |
+| `npm warn invalid config https-proxy="${NPM_PROXY_URL}"` with `Must be full url with "http://"` | The variable is unset. | Export it before running npm. |
+| `getaddrinfo EAI_AGAIN registry.npmjs.org` | No proxy was applied, or a `socks5://` URL resolved the registry name locally. | Check `npm config ls -l`; for SOCKS use `socks5h://`. |
+| `request to https://registry.npmjs.org/left-pad failed, reason: Socks5 Authentication failed` | Wrong SOCKS5 login. | Check the credentials. |
+| A certificate verification error from npm | The proxy or network re-signs TLS. | Supply `cafile`. |
 
 ## Undo
 

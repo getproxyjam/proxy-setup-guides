@@ -17,6 +17,8 @@ related:
   - "socks5-proxy-configuration-fields"
 ---
 
+To use a proxy in an existing NekoRay install, add a SOCKS or HTTP server profile with the host, port and credentials, make it the active server, then turn on system proxy or TUN mode. NekoRay is archived, so new setups should use its continuation, Throne.
+
 NekoRay was a Qt-based desktop proxy manager for Windows and Linux, built around a sing-box backend. Its interface made it easy to manage many outbound profiles, run a local proxy listener, and optionally capture system traffic through TUN. Many guides still refer to it, so users keep installing old builds.
 
 There is an important status caveat before any setup steps: the original NekoRay project has been archived. Its README and the continuation project's FAQ state that the original developer stepped back and the repository is now archived. Development continues in **Throne**, a cross-platform Qt GUI that uses sing-box and optionally Xray, supports the same general workflow, and publishes current releases from the `throneproj/Throne` repository. For new installations, start with Throne and its primary documentation. The steps below explain how NekoRay worked for readers maintaining an existing copy, with notes on where the continuation differs.
@@ -63,6 +65,15 @@ Throne is the practical upgrade path. The exact migration depends on your profil
 5. Verify the exit IP and DNS path with the new client before relying on it for work.
 
 If your old configuration relied on a core binary that is no longer bundled or updated, do not copy that binary into Throne. Use the cores shipped or managed by the current project, and update them through the client.
+
+## Common errors
+
+| Symptom or error | Cause | Fix |
+|---|---|---|
+| Subscription or share link that works elsewhere is rejected on import | The archived build cannot parse a newer protocol or subscription format | Import the same link in a current Throne release |
+| Server with a newer transport or TLS setting never connects | The bundled core receives no updates | Move the profile to Throne; do not copy old core binaries across |
+| Browser is offline after NekoRay was force-quit | The system proxy still points at the local port that is no longer listening | Reopen the client, enable system proxy, then disable it normally |
+| TUN mode does not start | The core lacks the rights needed to create the virtual interface | Run with administrator rights on Windows, or grant root or capabilities on Linux |
 
 ## Practical recommendation
 

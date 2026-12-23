@@ -17,6 +17,8 @@ related:
   - "iphone-ipad-wifi-proxy-setup"
 ---
 
+To chain Charles to an upstream proxy, open **Proxy > External Proxy Settings**, enable the protocol that matches your endpoint, enter host, port and credentials, and click **OK**. Your client still connects to Charles on port `8888`, and Charles sends the requests out through the upstream.
+
 Charles Proxy is a desktop debugging proxy available for macOS, Windows, and Linux. It sits between a client and the destination, records requests, and lets you inspect or edit them. Its own listener is the local endpoint your browser or mobile device connects to. Separately, Charles can forward all outbound requests through an **external proxy**, which is where an upstream provider endpoint fits in.
 
 This setup is useful when you need to see exactly what an app sends while the requests leave from a different address, for example a static residential (ISP) endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=charles-proxy-upstream-setup). Have the upstream host, port, protocol, and credentials ready before starting.
@@ -66,17 +68,14 @@ Useful places to look in Charles:
 
 If the client has its own proxy extension or VPN active, disable it, because two proxies on one client can conflict. Also remember that local services and apps that do not use the system proxy may bypass Charles entirely.
 
-## Troubleshooting
+## Common errors
 
-**All requests hang or fail after enabling the external proxy.** The upstream host or port is unreachable, or credentials were rejected. Check with a direct request using curl from the same machine.
-
-**Only CONNECT tunnels appear for HTTPS.** SSL proxying is not enabled for that host, or the client does not trust the Charles certificate. Check the SSL Proxying Settings host pattern.
-
-**Some apps fail only during debugging.** Certificate pinning or mutual TLS rejects the Charles MITM certificate. Exclude those hosts from SSL proxying and inspect only the connection metadata.
-
-**SOCKS5 endpoint connects but no traffic flows.** Confirm the endpoint speaks SOCKS5 and that the client protocol matches the field you filled in. An HTTP listener chained to a SOCKS5 upstream should work for HTTPS via CONNECT, but test with a single request first.
-
-**Mobile device cannot connect.** Verify both devices are on the same network, the computer firewall permits inbound port `8888`, and Charles's access control list includes the device IP or subnet.
+| Symptom or error | Cause | Fix |
+|---|---|---|
+| Every request hangs or fails once the external proxy is on | Upstream host or port unreachable, or credentials rejected | Test the same endpoint with curl from that computer |
+| HTTPS shows only `CONNECT` tunnels | The host is not in SSL Proxying, or the client does not trust the Charles certificate | Add the host under **SSL Proxying Settings** and install the root certificate |
+| One app fails only while capturing | Certificate pinning or mutual TLS | Exclude the host from SSL proxying |
+| A phone cannot connect | Different network, firewall or Charles access control | Allow port `8888` and add the phone under **Access Control Settings** |
 
 ## Clean up
 

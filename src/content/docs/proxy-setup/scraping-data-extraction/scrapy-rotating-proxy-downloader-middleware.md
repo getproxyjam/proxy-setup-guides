@@ -7,6 +7,7 @@ primary_keyword: "scrapy rotating proxies"
 search_intent: "informational"
 last_reviewed: "2026-12-16"
 sources:
+  - "https://github.com/scrapy/scrapy/blob/master/scrapy/core/downloader/handlers/http11.py"
   - "https://docs.scrapy.org/en/latest/topics/downloader-middleware.html"
   - "https://docs.scrapy.org/en/latest/topics/settings.html"
   - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=scrapy-rotating-proxy-downloader-middleware"
@@ -15,6 +16,8 @@ related:
   - "python-requests-rotating-proxy-pool"
   - "curl-proxy-configuration"
 ---
+
+Scrapy sets a proxy per request through `request.meta["proxy"]` and has no built-in rotation. To rotate, add a small downloader middleware that picks an HTTP endpoint for each request and cools down the ones that fail.
 
 Scrapy does not rotate proxies out of the box. It supports a single proxy per request through `request.meta["proxy"]` and leaves pool management to you or to a third-party package. A small custom downloader middleware gives you full control over how endpoints are selected, how credentials are attached, and what happens when one fails.
 
@@ -157,6 +160,15 @@ If all four requests show the same IP, either the list contains one endpoint, th
 Scrapy's bundled `HttpProxyMiddleware` works with HTTP proxy URLs. For SOCKS5, either install a third-party middleware or pass the SOCKS proxy to the underlying request through `request.meta["proxy"]` with a `socks5h://` URL if your Scrapy version supports it, and test carefully. A common alternative is to terminate SOCKS locally with a client that exposes an HTTP listener, then point Scrapy at that local HTTP port.
 
 For remote DNS through SOCKS5, prefer `socks5h://` so hostnames resolve at the proxy rather than on the crawling host.
+
+## Common errors
+
+| Symptom or error | Cause | Fix |
+|---|---|---|
+| `Could not open CONNECT tunnel with proxy` (TunnelError) | The proxy refused or failed the HTTPS tunnel, often a 407 or a blocked port | Test the same endpoint with curl `-v` |
+| All requests leave from one address | The middleware is not enabled, the list has one entry, or the gateway rotates on its side | Check `DOWNLOADER_MIDDLEWARES` and `PROXY_LIST` |
+| Retries keep failing on the same endpoint | No cooldown in the selector | Skip failed endpoints for a period |
+| A SOCKS5 URL does not work | The bundled proxy handling is for HTTP proxies | Use the HTTP port |
 
 ## Tuning tips
 

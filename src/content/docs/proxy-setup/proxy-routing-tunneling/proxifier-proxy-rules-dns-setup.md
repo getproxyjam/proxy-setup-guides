@@ -18,6 +18,8 @@ related:
   - "sockscap64-legacy-app-proxy-setup"
 ---
 
+Add your endpoint under **Profile > Proxy Servers**, choosing SOCKS Version 5, or HTTPS for an HTTP proxy that supports `CONNECT`. Then add a rule under **Profile > Proxification Rules** that names the application and selects that server, and confirm the match in the connection list.
+
 Proxifier is a desktop client for Windows and macOS that sends connections from applications through SOCKS or HTTPS proxies, even when the applications have no proxy settings. You define proxy servers in a profile, then create rules that match applications and target hosts. It also supports proxy chains, redundancy, logging, and name resolution options.
 
 The examples here use a Windows installation and a static residential (ISP) endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=proxifier-proxy-rules-dns-setup). The same workflow applies on macOS. Proxifier's site changed ownership recently, but its version 4 documentation remains published at `proxifier.com/docs/win-v4/`; check that documentation for your exact build if a dialog differs.
@@ -34,7 +36,7 @@ Open Profile, then Proxy Servers, and click Add. The dialog asks for:
 | Username / Password | Endpoint credentials if required |
 | Encryption | Only if the proxy type and provider specify it |
 
-Proxifier's "HTTPS" proxy type means a TLS connection to the proxy itself, not an HTTP proxy for HTTPS targets. If your provider gives you an `http://` endpoint, check the Proxifier documentation for how that maps to its proxy types; its supported list focuses on SOCKS and HTTPS. For a ProxyJam endpoint, pick SOCKS5 or HTTPS according to the protocol and port shown in the dashboard, and enter the credentials exactly.
+Proxifier's **HTTPS** type is what its documentation calls an HTTP proxy with SSL tunneling support, also known as a `CONNECT` proxy. It does not mean TLS to the proxy itself. The separate **HTTP** type handles only plain HTTP connections and has to be enabled under **Profile > Advanced > HTTP Proxy Servers**. For a ProxyJam endpoint, pick SOCKS Version 5 with the SOCKS5 port, or HTTPS with the HTTP port.
 
 Use the Checker tool from the Profile or main menu to test the server. The proxy checker opens a test destination through the proxy and reports whether the connection succeeds. A failure here means the endpoint is unreachable or the credentials are wrong, before any rule is involved.
 
@@ -54,9 +56,9 @@ Proxifier matches applications by executable name or path. Launchers often spawn
 
 ## DNS and name resolution
 
-Name resolution deserves its own pass. By default, some applications resolve names locally before Proxifier sees the connection, which sends DNS queries to your local network and hands the proxy an IP address instead of a domain name. Proxifier's Name Resolution settings and per-rule options let supported proxy protocols resolve names on the proxy side. In the profile settings, review the DNS-related options and the documentation page on name resolution, because behavior differs by proxy type and Proxifier version.
+Name resolution is configured under **Profile > Name Resolution**. By default Proxifier detects DNS settings automatically and enables **Resolve hostnames through proxy** only when system DNS is unavailable. To make destination names resolve on the proxy side, turn automatic detection off and enable that option yourself.
 
-The goal for region-sensitive browsing is that destination hostnames are sent to a SOCKS5 or HTTPS proxy and resolved there. After changing resolution settings, test with a DNS leak page and check the proxy's observed region. Some applications use their own DNS-over-HTTPS resolver and will bypass both the system resolver and Proxifier's settings; those apps need their own DNS setting changed or must not be used when DNS location matters.
+In this mode Proxifier hands applications a placeholder address such as `127.8.*.*`, and proxification rules based on IP addresses stop working, so match by hostname or application instead. After changing the setting, test with a DNS leak page. Applications with their own DNS-over-HTTPS resolver need that setting changed in the application.
 
 Do not enable routing DNS through the proxy for local hostnames or intranet names that only your local resolver knows, because those lookups will fail at the proxy. Keep a direct rule for localhost and local domains, and verify that rule runs before any hostname-based proxy rule.
 
@@ -71,6 +73,16 @@ Proxifier's connection list and Log window are the main diagnostic tools. With a
 5. Open the Log if a connection fails, and read the error. Authentication failures, connection refused, and TLS handshake errors point to different layers.
 
 If a connection does not appear in the connection list at all, Proxifier is not capturing it. Common causes are the app using a different executable than the rule names, an application running in a protected process, or traffic being sent through a network driver or virtual adapter that bypasses Proxifier's interception.
+
+## Common errors
+
+| Symptom or error | Cause | Fix |
+|---|---|---|
+| Proxy works in a browser but fails in Proxifier as HTTPS | The HTTP proxy does not allow SSL tunneling to that destination | Run the Proxy Checker; use the SOCKS5 port instead |
+| Connections appear twice or loop | The application still has its own proxy setting | Remove it so the application connects directly and Proxifier does the proxying |
+| IP-based rules stop matching | Resolving through the proxy gives placeholder addresses | Match on hostnames or applications, or resolve those names locally with the DNS name list |
+| Short intranet names fail | Single-label names are being sent to the proxy | Add `%SimpleHostnames%` to the list of names not resolved through the proxy |
+| Application never shows in the connection list | A child process, another user account or a service opens the socket | Add the real executable to the rule; check service mode in the documentation |
 
 ## Chains, profiles, and operational tips
 

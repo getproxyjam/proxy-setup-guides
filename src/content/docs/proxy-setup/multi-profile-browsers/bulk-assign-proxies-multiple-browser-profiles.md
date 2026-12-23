@@ -18,6 +18,8 @@ related:
   - "proxy-list-format-for-browser-profiles"
 ---
 
+Build one file with a row per profile, pair each profile name with exactly one endpoint, import it with every column mapped explicitly, and then audit the result. Check that the number of proxied profiles matches the number of rows and that no endpoint appears twice by mistake.
+
 Setting up ten profiles by hand is tedious but manageable. Setting up two hundred invites copy errors, duplicates, and profiles that quietly fall back to a direct connection. Bulk assignment solves the scale problem only when the input list is clean and the result is audited. This guide covers preparation, import, and verification for a batch of profiles.
 
 ## Decide the mapping before importing
@@ -90,9 +92,15 @@ After import, do not assume every row succeeded. Open the profile list in table 
 
 If the browser supports export, save the assignments with the import date for later troubleshooting.
 
-## Common batch mistakes
+## Common errors
 
-The usual culprits are two profiles mapped to one endpoint, wrong column order, CRLF or trailing spaces left in passwords, profiles imported without a proxy, and mixed protocol values in one column. Deduplicate and validate the input file before import, and check the imported count and proxy column afterward.
+| Symptom | Cause | Fix |
+|---|---|---|
+| Fewer profiles have a proxy than the file has rows | Blank lines, repeated headers, or rejected rows were skipped | Compare profile names with the file and import only the missing rows |
+| Every profile after a certain row has its neighbor's endpoint | An empty or deleted row shifted the pairing by position | Remove the batch assignment, restore the row order, and pair by profile name |
+| Two profiles show the same exit address | One host and port appears on two rows | Run the duplicate check on the file and give one profile a different endpoint |
+| Some profiles stay on a direct connection | Existing profiles fell outside the selection the import applied to | Filter the table view by empty proxy and assign those before launch |
+| A group of profiles fails while the rest work | The batch mixes protocols and one value was applied to all rows | Set the protocol per row to match what was issued for that endpoint |
 
 ## After the batch is live
 

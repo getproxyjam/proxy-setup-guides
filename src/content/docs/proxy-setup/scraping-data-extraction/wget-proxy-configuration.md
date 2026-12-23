@@ -7,6 +7,7 @@ primary_keyword: "wget proxy"
 search_intent: "informational"
 last_reviewed: "2026-12-18"
 sources:
+  - "https://git.savannah.gnu.org/cgit/wget.git/tree/src/http.c"
   - "https://www.gnu.org/software/wget/manual/html_node/Proxies.html"
   - "https://www.gnu.org/software/wget/manual/html_node/Wgetrc-Commands.html"
   - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=wget-proxy-configuration"
@@ -109,9 +110,11 @@ wget -qSO- \
 
 Confirm the printed body matches the IP listed in your ProxyJam dashboard, and confirm stderr prints `HTTP/1.1 200 OK` from the target server.
 
-## Common errors and fixes
+## Common errors
 
-- **`Proxy tunneling failed: Proxy Authentication RequiredUnable to establish SSL connection.`** Wget reached the proxy and sent `CONNECT`, and the proxy returned HTTP `407`. Check `--proxy-user` and `--proxy-password` (or percent-encode `@`, `:`, and `#` if you embedded `user:pass@` inside the proxy URL).
-- **`Error parsing proxy URL https://...` or immediate TLS failure to the proxy.** You wrote `https://proxy.example.com:8080` on a plain HTTP proxy port. Change the value of `https_proxy` to `http://proxy.example.com:8080`.
-- **Direct IP shown even though `HTTPS_PROXY` is set.** You exported uppercase `HTTPS_PROXY` without lowercase `https_proxy`. Export lowercase `https_proxy` and `http_proxy`.
-- **Rate limits during recursive mirroring (`wget -m` / `-r`).** A single static proxy keeps one IP across requests; add `--wait=2 --random-wait` and obey `robots.txt` and target site terms rather than hammering an origin server from a single address.
+| Symptom or error | Cause | Fix |
+|---|---|---|
+| `Proxy tunneling failed: Proxy Authentication Required` | The proxy answered `CONNECT` with 407 | Check `--proxy-user` and `--proxy-password`, or percent-encode the URL login |
+| TLS failure right away when connecting to the proxy | `https://` used for a plain HTTP proxy port | Set `https_proxy=http://host:port` |
+| Your own IP appears although `HTTPS_PROXY` is set | Wget reads the lowercase variables | Export `https_proxy` and `http_proxy` |
+| Target rate limits a recursive mirror | All requests come from one address too quickly | Add `--wait=2 --random-wait` and obey `robots.txt` |

@@ -62,11 +62,11 @@ If you use a launcher, verify that an existing Brave process is not still runnin
 
 ## Use an extension for multiple endpoints
 
-When different tabs or tasks need different proxies, use a Chromium-compatible extension such as SwitchyOmega or ZeroOmega. Create a Proxy Profile containing the scheme, server, port, and authentication details, then a Switch Profile that offers that entry alongside Direct and System Proxy.
+When different tabs or tasks need different proxies, use a Chromium-compatible extension such as SwitchyOmega or ZeroOmega. Create a Proxy Profile with the scheme, server and port, add credentials through the lock button, and click **Apply changes**. Then select that profile from the toolbar menu; Direct and System Proxy are listed there too.
 
 Install it from the Chrome Web Store, which Brave supports with a warning that extensions are not reviewed by Brave. That warning is not a technical blocker, but it is a reminder to check the extension's publisher and permissions. A proxy extension can observe and modify browser requests, so only install one you trust.
 
-Extensions are useful for account separation: one switch entry can point to a static residential endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=brave-browser-proxy-configuration) for a work portal, while another leaves local sites direct. Keep in mind that Brave profiles share the browser process. An extension's proxy setting applies to the whole profile unless it uses rules by hostname. Opening a second Brave profile does not automatically isolate network routes.
+Extensions are useful for account separation: one proxy profile can point to a static residential endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=brave-browser-proxy-configuration) for a work portal, while another leaves local sites direct. Keep in mind that Brave profiles share the browser process. An extension's proxy setting applies to the whole profile unless it uses rules by hostname. Opening a second Brave profile does not automatically isolate network routes.
 
 ## Verify the route and DNS behavior
 
@@ -74,12 +74,15 @@ After any configuration, open a new window and visit `https://api.ipify.org` or 
 
 Then test name resolution if it matters. With SOCKS5, Chromium resolves hostnames through the proxy, so the proxy sees the requested domain and performs the lookup. With an HTTP proxy, the browser sends the target hostname in the request or `CONNECT` line, but local DNS may still be involved for some connections. A DNS leak test page shows which resolver the target observed. Do not assume every protocol hides local DNS; choose the protocol and settings that fit your goal.
 
-Other checks:
+## Common errors
 
-- Open `brave://policy` to see whether an administrator policy overrides proxy settings. On a managed device, policy wins over flags and preferences.
-- If the proxy uses IP allowlisting, make sure your current public address is registered. A change of network or VPN changes your public address.
-- Look at the response code. A 407 comes from the proxy and indicates rejected credentials. A 403 or 429 usually comes from the target site and is unrelated to whether the proxy is connected.
-- Test outside the browser with `curl -x http://user:pass@host:port https://api.ipify.org`. If curl fails the same way, fix the endpoint before changing browser settings.
+| Symptom or error | Cause | Fix |
+|---|---|---|
+| Works from a terminal launch but not from the application menu on Linux | The desktop launcher does not inherit your proxy environment variables | Set the desktop proxy or add the flag to the launcher |
+| A Tor private window shows a different address | Tor windows follow their own routing | Test in a normal window |
+| Flags and settings are ignored on a work device | A policy overrides them | Check `brave://policy` |
+
+If none of these applies, test the same endpoint with `curl -x http://user:pass@host:port https://api.ipify.org`. A failure there points to the endpoint rather than the browser.
 
 ## Brave-specific points worth knowing
 

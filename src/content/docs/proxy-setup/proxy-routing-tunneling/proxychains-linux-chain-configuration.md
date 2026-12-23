@@ -7,6 +7,10 @@ primary_keyword: "proxychains"
 search_intent: "informational"
 last_reviewed: "2026-12-16"
 sources:
+  - "https://github.com/rofl0r/proxychains-ng/blob/master/src/proxychains.conf"
+  - "https://github.com/rofl0r/proxychains-ng/blob/master/src/common.c"
+  - "https://github.com/rofl0r/proxychains-ng/blob/master/src/libproxychains.c"
+  - "https://github.com/rofl0r/proxychains-ng/blob/master/src/core.c"
   - "https://github.com/rofl0r/proxychains-ng"
   - "https://raw.githubusercontent.com/rofl0r/proxychains-ng/master/README"
   - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=proxychains-linux-chain-configuration"
@@ -15,6 +19,8 @@ related:
   - "socks5-proxy-configuration-fields"
   - "proxifier-proxy-rules-dns-setup"
 ---
+
+Put your proxy on a line under `[ProxyList]` as `socks5 IP port user pass` or `http IP port user pass`, keep `proxy_dns` enabled, and start the program with `proxychains4` in front of it. It works for TCP in dynamically linked programs only.
 
 ProxyChains is a Linux and Unix tool that forces dynamically linked programs to use a proxy without changing the program itself. It preloads a library through `LD_PRELOAD` and hooks libc functions such as `connect` and name lookup routines. Every TCP connection the process opens is redirected through the configured proxy chain.
 
@@ -32,7 +38,7 @@ sudo apt install proxychains4
 
 On Arch Linux the package is `proxychains-ng`. You can also build from source using the instructions in the project README. After installation, the command is usually `proxychains4`; some distributions also provide a `proxychains` symlink.
 
-The configuration file is read from `/etc/proxychains.conf` by default, but many setups use `/etc/proxychains4.conf`. The binary checks a small list of standard paths and then a user config. To see which file your build uses or to force one explicitly:
+Without `-f`, ProxyChains-NG looks at `PROXYCHAINS_CONF_FILE`, then `./proxychains.conf`, then `~/.proxychains/proxychains.conf`, then the system configuration directory and `/etc/proxychains.conf`. Distribution packages may use a different file name, such as `/etc/proxychains4.conf`. To see which file your build uses or to force one explicitly:
 
 ```bash
 proxychains4 -f ~/.proxychains/proxychains.conf curl https://api.ipify.org
@@ -95,18 +101,30 @@ Start with an IP check:
 proxychains4 curl -sS https://api.ipify.org
 ```
 
-Compare the result with your direct address and with the proxy IP from the ProxyJam dashboard. Then check the exit status and verbose output if the connection fails:
+Compare the result with your direct address and with the proxy IP from the ProxyJam dashboard. Once it works, add `-q` to hide the diagnostic lines:
 
 ```bash
 proxychains4 -q curl -sS https://api.ipify.org
 ```
 
-Without `-q`, ProxyChains prints diagnostic lines showing which config file and chain mode it loaded and connection attempts. Common failures include a typo in the proxy line, wrong authentication order, a proxy that only allows certain source IPs, and using a program that bypasses libc.
+Without `-q`, ProxyChains prints which config file it found and each hop it tries, so leave `-q` off while debugging.
 
 Useful checks:
 
-- `ldd $(which program)` shows whether a binary is dynamically linked; "not a dynamic executable" or "statically linked" means ProxyChains will not intercept it.
+- `ldd $(which program)` shows whether a binary is dynamically linked; ProxyChains cannot intercept a statically linked one.
 - `file $(which program)` and `getcap $(which program)` help identify static or capability-bearing binaries.
 - For a chain that fails in strict mode, test each proxy in the list individually by temporarily reducing the list to one entry.
+
+## Common errors
+
+| Symptom or error | Cause | Fix |
+|---|---|---|
+| `proxy ... has invalid value or is not numeric` | A hostname is used where a numeric IP is required (always for the first proxy) | Put the proxy's IP address in `[ProxyList]` |
+| `error: no valid proxy found in config` | `[ProxyList]` is empty, or another config file is being read | Check the `config file found` line, or pass `-f` |
+| `<--denied` after a hop | SOCKS authentication was rejected, or an HTTP proxy answered `CONNECT` with something other than 200 | Recheck type, username and password; for HTTP, check the destination is allowed |
+| `<--socket error or timeout!` | The connection through the proxy failed or timed out, including a SOCKS5 server refusing the destination | Test the same proxy with `curl -x`; raise the timeouts if it is only slow |
+| Line ends in `timeout` at the first proxy | The first proxy is unreachable from this machine | Check the IP, port and outbound firewall |
+| `!!!need more proxies!!!` | Not enough working proxies for the chain mode or `chain_len` | Remove dead entries, lower `chain_len` or use `dynamic_chain` |
+| Program connects directly and prints no hop lines | Static binary, or a setuid program that drops `LD_PRELOAD` | Use an iptables or TUN method instead |
 
 ProxyChains is a per-command wrapper, not a system-wide VPN. Each command needs the `proxychains4` prefix, it provides no encryption beyond the proxy protocol, and it does not hide local metadata such as traffic volume. Review [ProxyJam plans](https://proxyjam.com/pricing/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=proxychains-linux-chain-configuration) when you need multiple static endpoints for different chains.

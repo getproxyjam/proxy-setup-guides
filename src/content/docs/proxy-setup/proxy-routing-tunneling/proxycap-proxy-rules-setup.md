@@ -16,6 +16,8 @@ related:
   - "sockscap64-legacy-app-proxy-setup"
 ---
 
+In ProxyCap, add your SOCKS5 or HTTP endpoint to the Proxy Servers list, then create a rule that selects an application or destination and uses that server as its action. Rules are read top to bottom, so place direct exceptions first. New installs should look at NetDetour, which replaces ProxyCap.
+
 ProxyCap is a Windows and macOS application that redirects traffic from programs that do not support proxy settings. You define proxy servers, then create rules that decide which traffic uses which proxy, goes direct, or is blocked. It supports SOCKS4, SOCKS5, HTTP, HTTPS, and SSH tunnels, plus proxy chains and DNS options.
 
 One status note before the steps: the ProxyCap website now says ProxyCap has been superseded by **NetDetour** and redirects to `netdetour.com`. The concepts and dialog structure remain similar, but menu names and supported features can differ between the final ProxyCap builds and the current NetDetour releases. Use this guide to understand the model and, for a new install, follow the NetDetour documentation; for an existing ProxyCap installation, the steps below describe the usual interface.
@@ -38,7 +40,7 @@ Open the Proxy Servers list and add a new entry. You will need:
 | Username / password | Endpoint credentials if the server requires authentication |
 | Key file | Only for SSH proxy types that use key authentication |
 
-For a static residential (ISP) proxy from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=proxycap-proxy-rules-setup), choose SOCKS5 or HTTPS according to the port and protocol from the dashboard, then enter the host, port, username, and password. Give the entry a clear name such as `ISP-SOCKS5` so rules are readable later.
+For a static residential (ISP) proxy from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=proxycap-proxy-rules-setup), choose SOCKS5 for the SOCKS5 port, or the HTTP-based type that your build's documentation gives for a `CONNECT` proxy for the HTTP port, then enter the host, port, username, and password. Give the entry a clear name such as `ISP-SOCKS5` so rules are readable later.
 
 Use the built-in test function on the proxy entry to check reachability. If the test fails, confirm that the protocol type matches the port, that the endpoint is not restricted by IP allowlisting, and that no local firewall blocks outbound access to the proxy port. If the test succeeds, the client can complete a handshake with the proxy; testing a real destination through a rule is still required.
 
@@ -71,7 +73,15 @@ With rules applied:
 4. Test a local network resource to make sure direct rules for private ranges still work.
 5. For a chained setup, test each hop separately before testing the chain.
 
-Common issues include no matching rule, an application that ignores injected connections because it runs as a service or protected process, and authentication errors caused by special characters in a password. If an application works in a browser but not in the target app, open the connection log and check whether ProxyCap saw the connection at all. A missing connection in the log usually means the traffic bypassed interception, while a logged failure identifies a proxy or destination problem.
+## Common errors
+
+| Symptom or error | Cause | Fix |
+|---|---|---|
+| Connections show as direct | No rule matched, often because a launcher's child process opens the socket | Add the child executable or match by name |
+| A specific rule never applies | A broader rule sits above it in the list | Move direct exceptions and narrow rules to the top |
+| Server test fails | Proxy type does not match the port, or an outbound firewall blocks it | Pair SOCKS5 with the SOCKS5 port; for the HTTP port, try the other HTTP-based type |
+| A chain fails although single servers work | One hop cannot reach or authenticate to the next | Test each server, then add hops one at a time |
+| Menus do not match an older tutorial | The build in front of you is NetDetour, not ProxyCap | Follow the NetDetour documentation |
 
 ## Current status and alternatives
 

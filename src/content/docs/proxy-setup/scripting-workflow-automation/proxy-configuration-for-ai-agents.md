@@ -5,7 +5,7 @@ section: "scripting-workflow-automation"
 slug: "proxy-setup/scripting-workflow-automation/proxy-configuration-for-ai-agents"
 primary_keyword: "proxy for ai agents"
 search_intent: "informational"
-last_reviewed: "2026-12-16"
+last_reviewed: "2026-12-23"
 sources:
   - "https://modelcontextprotocol.io/docs/learn/architecture"
   - "https://www.python-httpx.org/advanced/proxies/"
@@ -16,6 +16,10 @@ related:
   - "playwright-mcp-claude-code-proxy"
   - "embedding-proxy-in-application-code"
 ---
+
+Set the proxy where each process starts: pass it to the HTTP client in your own code, and put `HTTPS_PROXY` and `NO_PROXY` in the `env` block of every MCP server that should use it. Then verify each path separately.
+
+Tested on 2026-12-23: HTTPX 0.29.0 and mcp-server-fetch 2026.12.18 on Python 3.14.11 (python:3.14.11-slim), against a local authenticated test proxy.
 
 AI agents rarely make a single network request. They call model APIs, run tools, fetch pages, query databases through MCP servers, and occasionally write and execute code. Each of those paths can use a different HTTP client, so a proxy setting applied in one place does not automatically cover the rest. The practical goal is to decide which agent traffic should leave through which network path, apply the setting where processes actually start, and verify the result.
 
@@ -84,6 +88,14 @@ Use placeholders in documentation and inject real values from your secret store 
 Agents that execute generated code need stronger boundaries than a proxy variable. A sandbox should not be able to reach the host network arbitrarily, should not read the proxy credentials directly if it does not need them, and should have resource and time limits. Where the sandbox reuses the host proxy, ensure its tool calls are logged by destination host and status code, not by full request body, so tokens and personal data are not persisted.
 
 A static residential endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=proxy-configuration-for-ai-agents) can be useful for an agent that inspects a public site and needs a stable address across a multi-step session. It does not make the agent anonymous or exempt from rate limits. Keep per-domain concurrency low, honor `robots.txt` and terms of service, and add human approval for actions that change state on external services.
+
+## Common errors
+
+| Error | Cause | Fix |
+|---|---|---|
+| `httpx.ProxyError: 407 Proxy Authentication Required` | Rejected credentials in the HTTPX client. | Check the proxy URL and stop retrying. |
+| `httpx.ConnectError: [Errno 111] Connection refused` | Wrong proxy port. | Check host and port. |
+| A tool connects directly while the SDK uses the proxy | The child process did not get the variables. | Set them in that server's `env` block. |
 
 ## Verify the route and handle failures
 

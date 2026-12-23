@@ -18,6 +18,8 @@ related:
   - "add-proxy-to-isolated-browser-profile"
 ---
 
+Use a CSV with separate `protocol`, `host`, `port`, `username`, and `password` columns whenever the importer allows it. If it takes one line per proxy, follow its documented order and percent-encode credentials in URL-style strings.
+
 Proxy providers and multi-profile browsers rarely agree on a single line format. One dashboard exports `host:port:user:pass`, another gives `user:pass@host:port`, and a browser importer may want a CSV with named columns. When the format is wrong, the import either fails loudly or, worse, succeeds with shifted fields. This guide explains the formats you are likely to see, how to convert between them, and how to validate the result before assigning endpoints to profiles.
 
 ## Formats you will encounter
@@ -112,6 +114,16 @@ with open("browser-import.csv", "w", newline="", encoding="utf-8") as f:
 ```
 
 Note the `split(":", 3)` which limits the split to three delimiters so that a password containing colons survives intact. Also note that `protocol` is hardcoded to `http` above; change it to match what the provider issued for that export. Never assume a port implies a protocol, because gateways often expose HTTP and SOCKS5 on different ports and sometimes remap them.
+
+## Common errors
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| The password is cut short | It contains a colon and the parser split on every colon | Limit the split to the first three colons or use quoted CSV |
+| The last field fails although it looks correct | A Windows carriage return stayed attached to it | Convert line endings to LF and trim each value |
+| Only the first row or header is not recognized | A byte order mark precedes the first character | Save as UTF-8 without BOM |
+| A password containing `%40` or `%3A` is rejected | A percent-encoded value was put into a plain password field | Decode it before writing the column |
+| An IPv6 host breaks the line into wrong parts | The address has no brackets in a URL-style string | Wrap it in square brackets, or use a separate host column |
 
 ## After import
 

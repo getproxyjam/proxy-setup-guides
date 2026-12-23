@@ -7,6 +7,7 @@ primary_keyword: "curl proxy"
 search_intent: "informational"
 last_reviewed: "2026-12-16"
 sources:
+  - "https://github.com/curl/curl/blob/master/lib/cf-h1-proxy.c"
   - "https://curl.se/docs/manpage.html"
   - "https://curl.se/docs/manpage.html#--proxy"
   - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=curl-proxy-configuration"
@@ -87,14 +88,16 @@ curl -sS -x http://user:pass@host:8080 https://api.ipify.org
 
 Compare the result with the IP shown in the ProxyJam dashboard and with your own address from a direct request. If the direct and proxied results match, the proxy is not being used, usually because an environment variable or another config file overrides the flag, or because the target host matched a bypass rule.
 
-## Common failures and what they mean
+## Common errors
 
-- **Exit code 5, could not resolve proxy.** The proxy hostname is wrong, or a DNS or network policy blocks resolution. Check the hostname and port separately from the target URL.
-- **Exit code 7, failed to connect.** DNS worked, but TCP to the proxy host and port failed. Check the port, firewall, and whether the provider requires IP allowlisting.
-- **HTTP 407 in the output.** The proxy received the request but rejected authentication. Confirm the username, password, and authentication method. URL-encode special characters or use `--proxy-user`.
-- **TLS error after `CONNECT`.** The tunnel to the target is up, but the target certificate could not be verified. Check the system clock, CA bundle, and target hostname. Do not add `-k` as a permanent fix.
-- **Exit code 28, timeout.** The proxy accepted the connection but did not answer, or the target did not answer through it. Test the proxy with a short `--max-time 10` request before debugging the target.
-- **Redirect to a login page or 403 from the target.** The proxy is working, but the target rejected the request for another reason. Inspect headers with `curl -i` and compare a request from a different address.
+| Symptom or error | Cause | Fix |
+|---|---|---|
+| Exit code 5 | The proxy hostname cannot be resolved | Check the hostname in `-x` |
+| Exit code 7 | TCP connection to the proxy failed | Check port, firewall and allowlist |
+| `CONNECT tunnel failed, response 407` | The proxy rejected the login | Use `--proxy-user`, or percent-encode special characters in the URL |
+| Certificate error after `CONNECT` | Target certificate check failed | Check the clock and CA bundle; do not rely on `-k` |
+| Exit code 28 | Timeout at the proxy or behind it | Retry with `-v` and `--max-time` |
+| 403 or a login redirect | The target refused the request; the proxy works | Inspect with `-i` |
 
 A proxy that works in a browser can still fail in curl. Browsers may use their own extension or PAC configuration, while curl uses flags and environment variables only. Reproduce the exact endpoint, port, credentials, and protocol in the command before changing the target request.
 

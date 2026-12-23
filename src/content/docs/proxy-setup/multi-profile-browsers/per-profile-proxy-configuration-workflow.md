@@ -16,6 +16,8 @@ related:
   - "import-proxy-list-into-browser-profiles"
 ---
 
+Prepare an endpoint inventory, create each profile with a predictable name, enter its own proxy settings, verify the network path before any login, and record the result. For larger projects, repeat this in batches of five to ten.
+
 Setting up one profile with a proxy is simple. Setting up forty profiles consistently, with the right endpoint in each and a record of what was done, is a process problem. A short standard workflow turns it into a predictable task and makes it obvious when something is missing.
 
 ## Step 1: Prepare the endpoint inventory
@@ -98,13 +100,18 @@ Profiles do not stay static forever. When an endpoint expires, a client leaves, 
 
 Do not reuse a retired endpoint for a different client without clearing the old profile and documenting the reassignment.
 
-## Common mistakes to avoid
+## Common errors
 
-- **Leaving a profile on the default proxy.** It will silently follow global changes.
-- **Copying credentials with hidden characters.** Passwords with symbols may need exact entry; paste carefully.
-- **Skipping verification to save time.** A single leaky profile can undermine the isolation of the whole batch.
-- **Sharing one endpoint across supposedly separate profiles.** Check the inventory for duplicate assignments.
-- **Ignoring browser updates.** Updates can reset global proxy behavior or extension permissions; spot-check after major upgrades.
+| Symptom | Cause | Fix |
+|---|---|---|
+| Login fails although the password looks right | Hidden characters or spaces came with the pasted value | Paste into a plain text field to check it, then enter it again |
+| Two profiles show one exit address | One endpoint was assigned twice | Search the inventory for duplicates and give one profile another endpoint |
+| A profile changes address when someone edits a global setting | It was never switched off the default proxy | Select the custom proxy option in every profile |
+| A profile made from a template uses another profile's endpoint | The template carried proxy fields | Set the proxy explicitly after creating from a template |
+| The inventory and the browser disagree | Settings were changed without updating the sheet, or saved edits were never confirmed | Update both in one step and reopen the profile to check |
+| An account is already linked to a wrong address | Verification ran after login | Make the four checks a condition for marking a profile ready |
+| A whole batch has the same mistake | All profiles were created before any was tested | Verify each small batch before starting the next |
+| Behavior changes after a browser upgrade | The update reset proxy settings or extension permissions | Spot-check profiles after major upgrades |
 
 ## Planning endpoints for the workflow
 

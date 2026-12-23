@@ -5,9 +5,14 @@ section: "proxy-routing-tunneling"
 slug: "proxy-setup/proxy-routing-tunneling/socksdroid-android-socks5-setup"
 primary_keyword: "socksdroid"
 search_intent: "transactional"
-last_reviewed: "2026-12-18"
+last_reviewed: "2026-12-23"
 sources:
   - "https://github.com/bndeff/socksdroid"
+  - "https://github.com/bndeff/socksdroid/releases"
+  - "https://github.com/bndeff/socksdroid/blob/master/app/src/main/res/xml/settings.xml"
+  - "https://github.com/bndeff/socksdroid/blob/master/app/src/main/res/values/strings.xml"
+  - "https://github.com/bndeff/socksdroid/blob/master/app/src/main/java/net/typeblog/socks/SocksVpnService.java"
+  - "https://github.com/bndeff/socksdroid/blob/master/app/src/main/java/net/typeblog/socks/util/Profile.java"
   - "https://developer.android.com/reference/android/net/VpnService"
   - "https://proxyjam.com/socks5-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=socksdroid-android-socks5-setup"
   - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=socksdroid-android-socks5-setup"
@@ -18,62 +23,88 @@ related:
   - "samsung-galaxy-wifi-proxy-setup"
 ---
 
-Android's built-in Wi-Fi proxy menu has three gaps that block mobile testing: it works only on Wi-Fi (never on cellular data), it offers no username or password fields, and it speaks HTTP/PAC only. **SocksDroid** closes those gaps for SOCKS5 endpoints by creating a local virtual network interface through Android's `VpnService` API, forwarding app traffic to your SOCKS5 server without root access.
+To set up SocksDroid, enter your SOCKS5 server, port and (if required) username and password, flip the switch in the top bar and accept Android's VPN prompt. It routes apps through the proxy without root on Android 5.0 or newer. It speaks SOCKS5 only, so an HTTP proxy port will not work.
 
-Two facts save time before you install it:
+## Download SocksDroid
 
-1. **SOCKS5 only.** SocksDroid does not speak HTTP `CONNECT`. Confirm that you are using the SOCKS5 port of your [ProxyJam](https://proxyjam.com/socks5-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=socksdroid-android-socks5-setup) static residential (ISP) endpoint. If you need HTTP proxy tunneling on Android, use [Super Proxy](../super-proxy-android-app-setup/) instead.
-2. **Use the maintained fork.** The original `PeterCxy/SocksDroid` repository targets older Android releases. Install the maintained GPLv3 build from `bndeff/socksdroid` (package ID `net.typeblog.socks`, published on Google Play and GitHub Releases for Android 5.0 and newer) rather than unverified third-party APK mirrors.
+Get it from the [releases page of `bndeff/socksdroid`](https://github.com/bndeff/socksdroid/releases), an updated open-source fork of the original PeterCxy app (package `net.typeblog.socks`). When we checked on 2026-12-23, the latest release was 1.0.4, with `socksdroid-1.0.4.apk` attached. The project describes itself as in maintenance mode: fixes and compatibility updates, no new features.
 
-## Configure a SOCKS5 profile
+To install it, download the APK under **Assets** on the phone, open the file and allow your browser to install apps if Android asks.
 
-Gather your SOCKS5 server hostname or IPv4 address, SOCKS5 port, and credentials from your [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=socksdroid-android-socks5-setup) dashboard. Test the endpoint once from a desktop terminal (`curl -x socks5h://user:pass@host:port https://api.ipify.org`) so you know the server is reachable before configuring the phone.
+The project README also links a Google Play listing, but that address returned "not found" when we checked on 2026-12-23. Avoid third-party APK mirrors. SocksDroid is an Android app; on iPhone or iPad see [Potatso](../potatso-ios-proxy-client-setup/) or [Super Proxy](../super-proxy-android-app-setup/).
 
-1. Open **SocksDroid**. Make sure the top-right connection switch is **Off** while editing fields; changes made while the tunnel is live do not apply until a reconnect.
-2. Tap **Profile** at the top if you want to create and name separate profiles (for example `US-ISP-MobileQA`) instead of overwriting `Default`.
-3. Tap **Server IP** and enter the SOCKS5 server IP or hostname (omit `socks5://` and any port suffix).
-4. Tap **Server Port** and enter the numeric SOCKS5 port (such as `1080` or your assigned provider port).
-5. Scroll to authentication:
-   - For credentialed endpoints, enable **Username & Password Authentication**, then fill in **Username** and **Password** (RFC 1929).
-   - For IP-allowlisted endpoints, leave authentication unchecked and make sure your phone's current Wi-Fi or cellular public IP is allowlisted first.
-6. Flip the top-right switch **On** and tap **OK** on Android's system VPN connection prompt. A key or VPN badge appears in the Android status bar once the local `tun2socks` interface is up.
+## Set up a SOCKS5 profile
 
-## Route only specific apps (Per-App Proxy)
+You need the server address, SOCKS5 port and credentials, for example from a [ProxyJam SOCKS5](https://proxyjam.com/socks5-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=socksdroid-android-socks5-setup) [static residential (ISP) proxy](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=socksdroid-android-socks5-setup). Test them first from a computer:
 
-Routing the entire phone through a proxy sends OS background sync, push notifications, and unrelated apps over your test endpoint. SocksDroid filters traffic by Android **package identifier** (for example `com.android.chrome`), not by display label.
+```bash
+curl -x socks5h://user:pass@host:port https://api.ipify.org
+```
 
-1. Turn the SocksDroid switch **Off**.
-2. Scroll to **Advanced** and enable **Per-app Proxy**.
-3. Choose the filtering direction carefully:
-   - **Include list (Bypass Mode unchecked):** *only* the package names you enter in **App List** use the SOCKS5 proxy; every other app connects directly. This is the safest choice for single-app QA.
-   - **Exclude list (Bypass Mode checked):** every app uses the proxy *except* the package names in **App List**.
-4. Tap **App List** and enter one package name per line, for example:
-   ```text
-   com.android.chrome
-   org.mozilla.firefox
-   ```
-   If you have `adb` connected, list exact package IDs on your device with:
-   ```bash
-   adb shell pm list packages -3 | sort
-   ```
-5. Tap **OK** and toggle SocksDroid **On** again.
+Then, with the SocksDroid switch off:
 
-## DNS, IPv6, and UDP forwarding settings
+1. Optionally add a profile from the menu (**Add Profile**) and choose it under **Profile**.
+2. In **Server IP**, enter the address without `socks5://` or a port.
+3. In **Server Port**, enter the SOCKS5 port. The field starts at `1080` and the server field at `127.0.0.1`, so replace both as needed.
+4. Under **Authentication**, tick **Username & Password Authentication** and fill in **Username** and **Password**. Leave it unticked only if your proxy accepts your IP without credentials.
+5. Turn on the switch in the top bar and accept Android's VPN request.
 
-Under **Advanced**, three protocol controls affect leaks and real-time media:
+Changes made while connected do not apply until you switch off and on again.
 
-- **DNS Server and DNS Port:** SocksDroid defaults to `8.8.8.8` and forwards DNS queries so local carrier resolvers do not answer for proxied apps. Keep **IPV6** disabled unless your SOCKS5 server explicitly routes IPv6; enabling IPv6 against an IPv4-only SOCKS5 server can stall dual-stack connections or force fallback delays.
-- **UDP Forwarding:** SOCKS5 supports UDP via the `UDP ASSOCIATE` command, and SocksDroid exposes a **UDP Forwarding** checkbox alongside a UDP gateway field where applicable. Enable it only if your SOCKS5 provider supports UDP relay. When your proxy supports TCP only, leave UDP Forwarding off (or note that WebRTC calls, QUIC/HTTP3, and UDP games will fail or fall back to TCP).
-- **Android Private DNS interaction:** Android 9+ includes a system-wide **Private DNS** (DNS over TLS) setting under **Settings > Network & internet > Private DNS**. Set Private DNS to **Off** or **Automatic** while testing regional geo-DNS through SocksDroid so Android does not send encrypted queries to an unrelated global resolver.
+The VPN key icon only shows that the local tunnel started. It does not prove that the server accepted your credentials, so always run the check below.
 
-## Verify the tunnel on Wi-Fi and cellular
+## Per-app proxy
 
-1. Open an app included in your routing scope (such as Chrome) and load `https://api.ipify.org`. Confirm the address matches your ProxyJam SOCKS5 endpoint.
-2. Switch Wi-Fi off so the phone moves to cellular data, wait five seconds, and reload `https://api.ipify.org`. Because SocksDroid runs as an Android `VpnService`, it stays active across Wi-Fi and mobile data (remember to update IP allowlists if you do not use username/password auth).
-3. If you configured **Per-app Proxy**, open an excluded browser and load `https://api.ipify.org` to verify that non-listed apps still show your carrier IP.
+1. Under **Advanced**, tick **Per-app Proxy**.
+2. Leave **Bypass Mode** unticked to proxy only the listed apps, or tick it to proxy everything except them.
+3. In **App List**, enter one package name per line, such as `com.android.chrome`.
+4. Reconnect.
 
-## Common issues and fixes
+With `adb` you can list installed third-party packages:
 
-- **Toggle turns on, status bar shows VPN key, zero pages load.** Either you entered an HTTP proxy port into SocksDroid, credentials have a typo, or **Username & Password Authentication** was left unchecked on an authenticated port. SocksDroid establishes the local Android TUN interface immediately, so the VPN icon only proves local capture, not a successful upstream SOCKS5 handshake.
-- **Another VPN disconnects when SocksDroid starts.** Android permits only one active `VpnService` per Android user profile. You cannot stack SocksDroid on top of WireGuard or an enterprise VPN inside the same Android profile (though Android's **Work Profile** maintains a separate VPN slot).
-- **Tunnel drops in the background after 15 minutes.** Aggressive OEM battery savers on Samsung, Xiaomi, or Oppo devices can kill background `VpnService` processes. Set SocksDroid's battery usage to **Unrestricted** and enable **Always-on VPN** under Android **Settings > Network & internet > VPN > SocksDroid** when running long QA sessions.
+```bash
+adb shell pm list packages -3 | sort
+```
+
+Check the spelling: SocksDroid skips a name Android does not recognize without telling you, so that app is not treated the way you intended.
+
+## Other settings
+
+| Setting | What it does |
+|---|---|
+| **Route** | **All (Default)** sends all IPv4 traffic into the tunnel; **Non-Chinese IPs** leaves some address ranges direct |
+| **DNS Server**, **DNS Port (TCP)** | Upstream DNS server, `8.8.8.8` port `53` by default, queried over TCP |
+| **IPv6** | Also captures IPv6; enable only if your SOCKS5 server can reach IPv6 |
+| **UDP Forwarding** | Needs a `badvpn-udpgw` service running on the server side, default `127.0.0.1:7300`. It is not standard SOCKS5 UDP relay, so leave it off unless you run that service |
+| **Connect on Boot** | Starts the default profile after a reboot, once VPN permission has been granted |
+
+**About DNS:** in the source code, the DNS helper runs as part of SocksDroid, and SocksDroid excludes itself from the VPN. Expect your lookups to reach the configured DNS server from your own connection, not through the proxy. Do not rely on SocksDroid to hide DNS queries; if the DNS path matters, run a DNS leak test or choose a client that resolves names at the proxy.
+
+## Verify the connection
+
+1. In a routed app, open `https://api.ipify.org`. It should show the proxy's address.
+2. Switch from Wi-Fi to mobile data and reload. If your proxy uses IP allowlisting, your new mobile address must be allowed too.
+3. With per-app rules, load the same page in an excluded app. It should show your normal address.
+
+## Common errors
+
+| Symptom or error | Cause | Fix |
+|---|---|---|
+| Key icon shows but no pages load | HTTP port used, wrong credentials, or authentication left unticked | Use the SOCKS5 port, retype credentials, test with `curl -x socks5h://` |
+| Correct password still rejected and it contains spaces | SocksDroid passes credentials to its helper as space-separated command arguments | Use a password without spaces |
+| Edited server but traffic behaves as before | The running tunnel keeps the old settings | Switch off, then on |
+| A listed app is not routed (or not excluded) | The package name is misspelled and was skipped | Copy the name from `adb shell pm list packages` |
+| Calls, games or QUIC sites fail | UDP is not forwarded without `badvpn-udpgw` | Keep those apps out of the tunnel with the per-app list |
+| "Failed to add profile" | A profile with that name already exists | Choose another name |
+| Another VPN disconnects | Android runs one VPN per user profile | Disconnect one before starting the other |
+| Tunnel stops after the phone has been idle | Battery management ended the app | Set SocksDroid's battery use to unrestricted |
+
+## Frequently asked questions
+
+**Is SocksDroid free?** The source is published on GitHub under GPL-3.0. It does not include a proxy server, so you need your own SOCKS5 endpoint.
+
+**Does SocksDroid need root?** No. It uses Android's `VpnService` API.
+
+**Does SocksDroid support HTTP proxies?** No, SOCKS5 only. For HTTP, use [Super Proxy](../super-proxy-android-app-setup/) or the [Android Wi-Fi proxy settings](../../desktop-mobile-setup/android-wifi-proxy-setup/).
+
+**Does it work on mobile data?** Yes. It runs as a VPN, so it covers both Wi-Fi and cellular.

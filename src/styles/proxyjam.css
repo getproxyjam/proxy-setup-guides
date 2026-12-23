@@ -109,3 +109,20 @@ starlight-toc a[aria-current='true'] { color: var(--pj-indigo); }
   main { padding: 0.5rem 0.5rem 2rem !important; }
   main .content-panel { border-radius: 1rem; padding: 1.1rem; }
 }
+
+.guide-cta { margin-top: 2rem; padding: 1rem 1.25rem; border: 1px solid var(--pj-border); border-radius: 0.75rem; background: var(--pj-surface-muted); }
+.guide-cta ul { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin: 0.5rem 0 0; padding: 0; list-style: none; }
+.guide-cta li { margin: 0; }
+
+.consent__card[hidden], .consent__settings[hidden] { display: none; }
+.consent__card {
+  position: fixed; inset: auto 1rem 1rem auto; z-index: 100; max-width: 24rem; padding: 1rem 1.25rem;
+  background: var(--pj-surface); border: 1px solid var(--pj-border); border-radius: 0.75rem;
+  box-shadow: 0 8px 30px rgb(24 24 27 / 18%); font-size: 0.9rem;
+}
+.consent__actions { display: flex; justify-content: flex-end; gap: 0.5rem; margin-top: 0.75rem; }
+.consent__card button, .consent__settings { cursor: pointer; font: inherit; border: 1px solid var(--pj-indigo); border-radius: 0.5rem; background: var(--pj-surface); color: var(--pj-indigo); }
+.consent__actions button { padding: 0.4rem 0.9rem; font-weight: 600; }
+.consent__actions button:hover { background: var(--pj-indigo); color: #fff; }
+.consent__card button:focus-visible, .consent__settings:focus-visible { outline: 2px solid var(--pj-indigo); outline-offset: 2px; }
+.consent__settings { margin-top: 1rem; padding: 0.2rem 0.6rem; font-size: 0.8rem !important; }

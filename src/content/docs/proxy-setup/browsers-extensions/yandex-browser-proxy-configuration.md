@@ -64,9 +64,9 @@ One caveat: if an administrator policy sets `ProxySettings` on the computer, doc
 
 ## Option 3: manage routes with an extension
 
-Yandex Browser supports Chrome-compatible extensions, including proxy managers such as SwitchyOmega and ZeroOmega. Install one from the Yandex add-ons directory or a compatible extension store, open its options, and create a proxy profile with the protocol, server, port, and authentication.
+Yandex Browser supports Chrome-compatible extensions, including proxy managers such as SwitchyOmega and ZeroOmega. Install one from the Yandex add-ons directory or a compatible extension store, open its options, and create a proxy profile with the protocol, server and port, adding credentials through the lock button.
 
-Then create a Switch Profile that lists the proxy alongside Direct. Select it from the toolbar. This gives a browser-only route that does not depend on operating system settings, and it lets you keep separate profiles for different endpoints. It is the usual choice when you need to test a single site through a regional address or keep accounts on distinct routes.
+Click **Apply changes**, then select the profile from the toolbar menu. This gives a browser-only route that does not depend on operating system settings, and it lets you keep separate profiles for different endpoints. It is the usual choice when you need to test a single site through a regional address or keep accounts on distinct routes.
 
 The extension acts on requests inside the browser profile. It does not configure other apps, and it cannot change Yandex Browser's system dialog. As with any extension that can manipulate requests, install only trusted software and review the permissions request.
 
@@ -74,18 +74,19 @@ The extension acts on requests inside the browser profile. It does not configure
 
 Open a new tab and visit `https://api.ipify.org` or `https://ipinfo.io/json`. Compare the address with the host details from your provider. If the result is your direct address, the proxy is not active.
 
-Work through these checks:
+## Common errors
 
-- **Command-line flag ignored:** an existing browser process was running, or an enterprise `ProxySettings` policy overrides it. Open `yandex://policy` to inspect active policies.
-- **Windows system dialog confusion:** if requests still go direct, look in Internet Options for two separate entries, one under LAN settings and one under the connection's own settings, and ensure no auto-configuration script overrides manual values.
-- **Authentication prompt loops:** confirm the username, password, and port. Try the same endpoint in `curl -x http://user:pass@host:port https://api.ipify.org` to verify the credentials outside the browser.
-- **SOCKS5 failure:** check the scheme and port. Chromium resolves names through SOCKS5 proxies, so remote DNS should work when the proxy accepts it.
-- **Page loads with wrong region:** the proxy may be connected but assigned to another geo, or an extension switch profile may be sending the host direct.
+| Symptom or error | Cause | Fix |
+|---|---|---|
+| Command-line flag does nothing on a work computer | A `ProxySettings` policy overrides the command line | Check `yandex://policy` |
+| Windows dialog is saved but requests go direct | The entry is under the wrong connection, or an auto-configuration script overrides it | Check **LAN settings** and turn off the script |
+
+If none of these applies, test the same endpoint with `curl -x http://user:pass@host:port https://api.ipify.org`. A failure there points to the endpoint rather than the browser.
 
 ## Points specific to Yandex Browser
 
 Yandex Browser includes its own services, such as sync, suggestions, and security features. Not every internal service is guaranteed to follow a browser-extension proxy or launch flag like a regular page load. Treat browser tabs as the primary scope and test anything beyond that separately.
 
-Profiles and private windows share the browser process and current proxy configuration. Opening a private window does not create an isolated route. For distinct simultaneous routes, use separate switch profiles or browser processes with their own flags, and confirm the active route before starting work.
+Profiles and private windows share the browser process and current proxy configuration. Opening a private window does not create an isolated route. For distinct simultaneous routes, use separate extension rules or browser processes with their own flags, and confirm the active route before starting work.
 
 Proxies do not grant access rights or guarantee anonymity. Use them for legitimate regional testing and account separation, subject to the target site's terms and local law.

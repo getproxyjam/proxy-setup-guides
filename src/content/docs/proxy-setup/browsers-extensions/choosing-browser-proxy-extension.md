@@ -18,6 +18,8 @@ related:
   - "microsoft-edge-proxy-configuration"
 ---
 
+Pick a proxy extension that supports your protocol and login method, asks only for the permissions proxy switching needs, and is actively maintained. Then create a profile with scheme, host, port and credentials, select it from the toolbar, and confirm the exit address on an IP echo page.
+
 A browser proxy extension changes your browser's proxy settings, usually with a toolbar menu and named profiles. It is useful when you want one browser to use a specific endpoint while the rest of the computer stays direct, or when different sites and accounts need different routes. The extension does not provide proxy servers itself. It connects the browser to an endpoint you already have, such as a static residential proxy from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=choosing-browser-proxy-extension).
 
 Because a proxy extension can access browser traffic and often stores proxy credentials, choosing one deserves care. This guide covers the capabilities to compare, permissions to inspect, and setup steps that apply to any extension.
@@ -55,22 +57,25 @@ The exact labels vary, but the workflow is similar across good extensions. Open 
 
 Enter the server hostname or IP address and the port in separate fields. Avoid pasting a full `user:pass@host:port` string into the server field unless the extension explicitly documents that format. If authentication is required, enter the username and password in the credentials section. If your plan uses IP allowlisting, select the no-authentication option and make sure your public address is registered with the provider.
 
+![ProxyJam Connector New profile form in Firefox with HTTP scheme, host 203.0.113.10, port 8080, user proxy_user, a masked password and Remote DNS on](../../../../assets/screenshots/proxyjam-connector-new-profile.png)
+
 For SOCKS5, enable remote DNS if the extension offers it. Then names are resolved through the proxy rather than by your local resolver. That matters for regional content and for avoiding DNS leaks, and it is usually what a user expects from SOCKS5 routing.
 
-Next, create or edit a switch profile if the extension separates these concepts. Add the proxy profile, a Direct entry, and optionally a System Proxy entry. Select the switch profile from the toolbar. If the browser already has a system proxy, check whether you need to set Direct explicitly for local sites.
+Then select the profile from the toolbar. Some extensions also offer rule-based switch profiles that pick a route per site. If the browser already has a system proxy, check whether you need to set Direct explicitly for local sites.
 
 ## Test the route and edge cases
 
 Open a fresh tab and visit `https://api.ipify.org` or `https://ipinfo.io/json`. The IP should match the endpoint shown in your provider dashboard. Test with the Direct entry as well; the two results must differ. Reload after switching, since some open connections persist briefly.
 
-Then check the cases that commonly go wrong:
+## Common errors
 
-- **HTTPS versus HTTP targets:** some tools split HTTP and HTTPS routing. Make sure both website types use the proxy, or intentionally configure only one.
-- **Local resources:** if internal sites fail, add a bypass rule for `localhost`, `127.0.0.1`, and your internal domains.
-- **Authentication prompts:** a repeated 407 means the proxy received the request but rejected credentials. Retype them in the credential fields and verify the endpoint with `curl -x http://user:pass@host:port https://api.ipify.org`.
-- **SOCKS5 scheme and port:** a SOCKS5 port called with HTTP fails without a clear message. Match scheme, port, and protocol.
-- **Managed browsers:** enterprise policy can prevent extensions from changing the proxy. Check the policy page if the extension reports an error.
-- **Per-site rules:** order matters. Put specific hostnames above broad wildcards and test each group in a fresh tab.
+| Symptom or error | Cause | Fix |
+|---|---|---|
+| Repeated 407 prompts | The proxy rejects the credentials | Retype them in the credential fields and test with curl |
+| SOCKS5 profile with a login fails in Chrome or Edge | Chromium has no SOCKS5 username and password support | Use an HTTP profile; Firefox extensions can authenticate SOCKS5 |
+| Only HTTP or only HTTPS sites change address | The extension routes the two schemes separately | Set both, or one default server for all schemes |
+| Internal sites stop loading | No bypass rule for local hosts | Add `localhost`, `127.0.0.1` and internal domains to the bypass list |
+| The extension reports it cannot control the proxy | A browser policy or another extension owns the setting | Check the policy page and disable competing extensions |
 
 ## Security and privacy boundaries
 

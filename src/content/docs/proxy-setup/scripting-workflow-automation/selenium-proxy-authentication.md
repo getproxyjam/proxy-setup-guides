@@ -5,7 +5,7 @@ section: "scripting-workflow-automation"
 slug: "proxy-setup/scripting-workflow-automation/selenium-proxy-authentication"
 primary_keyword: "selenium proxy"
 search_intent: "informational"
-last_reviewed: "2026-12-16"
+last_reviewed: "2026-12-23"
 sources:
   - "https://www.selenium.dev/documentation/webdriver/drivers/options/"
   - "https://www.selenium.dev/documentation/webdriver/browsers/chrome/"
@@ -18,6 +18,8 @@ related:
 ---
 
 Selenium drives a real browser through WebDriver, and the browser makes the network requests. That means proxy settings belong to the browser launch options, not to the Python process. The Python script itself can run behind a different proxy or none at all. Getting the browser to use an authenticated HTTP or SOCKS5 endpoint requires the right launch arguments and, for Chrome, a plan for credentials, because Chrome does not accept a username and password inside the proxy server argument.
+
+Tested on 2026-12-23: Selenium 4.55.0 (Python 3.13) with Chromium 156.0.8078.159 and Firefox ESR 153.9.0 with geckodriver 0.36.0 (node:26.15.1-trixie-slim), against a local authenticated test proxy. The Chrome and Firefox examples loaded pages only through a proxy port that needs no login; the authenticated port produced only the failures listed below.
 
 ## Browser and driver prerequisites
 
@@ -57,10 +59,10 @@ options.add_argument("--proxy-bypass-list=localhost;127.0.0.1;*.internal.example
 
 Chrome separates bypass entries with semicolons. Keep loopback and internal domains in the list so driver health checks and local apps do not leave through the proxy. Also consider adding `--proxy-bypass-list` alongside `--proxy-server` when testing locally served pages.
 
-Do not embed credentials in `--proxy-server=http://user:pass@host:8080` and expect them to work. Chrome ignores the user information there and will show an authentication prompt or fail with `ERR_PROXY_AUTH_REQUESTED`. There are two practical ways to authenticate:
+Do not embed credentials in `--proxy-server=http://user:pass@host:8080`: in the test Chromium showed an error page saying the site cannot be reached. There are two practical ways to authenticate:
 
 1. **A browser extension that answers the proxy auth challenge.** Load an unpacked extension with `options.add_extension(path_to_zip)` that supplies credentials for the proxy host. This works in headed and headless runs, but extension packaging and Manifest V3 background behavior need to be tested against your Chrome version.
-2. **A WebDriver library that handles proxy authentication for you.** `selenium-wire` exposes `seleniumwire_options={"proxy": {"http": "...", "https": "..."}}` and injects an auth handler. It is a separate project, so pin versions and confirm compatibility with your Selenium release.
+2. **A WebDriver library that handles proxy authentication for you.** `selenium-wire` exposes `seleniumwire_options={"proxy": {"http": "...", "https": "..."}}` and injects an auth handler. It is a separate project, so pin versions and confirm compatibility with your Selenium release: in a fresh Python 3.13 environment its import failed with `ModuleNotFoundError: No module named 'pkg_resources'`.
 
 Alternatively, some providers offer endpoint authentication by allowlisting your public IP. That avoids browser auth prompts but is usually unsuitable for rotating residential pools and ties the endpoint to the machine's address. Use the mode supported by your provider.
 
@@ -93,6 +95,15 @@ Always set explicit page load timeouts and close the driver in a `finally` block
 
 ## Verify and debug
 
-The sequence for debugging is short: print the exit IP, check the proxy host and port, then inspect the failure status. A proxy authentication failure in Chrome surfaces as `ERR_PROXY_AUTH_REQUESTED` or `ERR_TUNNEL_CONNECTION_FAILED` in some setups. A certificate error from the target can be caused by TLS interception on the proxy path; fix the CA trust rather than disabling certificate checks permanently. If the page loads but the content looks regional, verify the endpoint region and check whether DNS is resolved locally or remotely.
+The sequence for debugging is short: print the exit IP, check the proxy host and port, then inspect the failure status. A missing proxy login in headless Chromium can produce no exception at all, only an empty page. A certificate error from the target can be caused by TLS interception on the proxy path; fix the CA trust rather than disabling certificate checks permanently. If the page loads but the content looks regional, verify the endpoint region and check whether DNS is resolved locally or remotely.
 
 Respect the target site's terms and rate limits. A proxy gives an automation job a predictable network path, not permission to exceed access rules or hide abusive behavior.
+
+## Common errors
+
+| Error | Cause | Fix |
+|---|---|---|
+| Chrome: the script exits normally but prints an empty line | The proxy wants a login and `--proxy-server` cannot send one. | Use IP allowlisting or one of the two methods above. |
+| Chrome: the body is an error page saying the site can't be reached | Credentials were written into `--proxy-server`. | Remove them from the argument. |
+| `selenium.common.exceptions.WebDriverException: Message: unknown error: net::ERR_PROXY_CONNECTION_FAILED` | Wrong proxy host or port. | Check the argument. |
+| Firefox: the page never loads and Selenium raises a `TimeoutException` | The proxy wants a login that headless Firefox cannot answer. | Use an allowlisted endpoint or an extension. |

@@ -18,6 +18,8 @@ related:
   - "windows-system-proxy-setup"
 ---
 
+Open **System Settings > Network**, select your active service, click **Details > Proxies**, then enable the web, secure web or SOCKS proxy and enter its server and port. Terminal tools such as curl need environment variables or flags instead.
+
 macOS stores proxy settings per network service, such as Wi-Fi and Ethernet, and supports HTTP, HTTPS, SOCKS5, FTP, and automatic PAC configuration. Apps built on Apple's system networking stack pick these settings up, while many command line tools and some third-party apps use environment variables or their own flags instead. That split is the main reason a proxy works in Safari but appears to be ignored in Terminal.
 
 For a static residential (ISP) endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=macos-network-proxy-setup), have the host, port, and credentials from your dashboard. The steps below work on current macOS releases; older versions use **System Preferences > Network > Advanced > Proxies** with the same fields.
@@ -55,14 +57,16 @@ networksetup -setsecurewebproxy "Wi-Fi" proxy.example.net 8080
 networksetup -setsocksfirewallproxy "Wi-Fi" proxy.example.net 1080
 ```
 
-Add authenticated proxy credentials separately:
+For an authenticated proxy, pass `on`, the username and the password to the same set command. A `-` in place of the password makes `networksetup` read it from standard input, which keeps it out of the command line:
 
 ```bash
-networksetup -setwebproxystate "Wi-Fi" on
-networksetup -setproxyauthentication "Wi-Fi" on
+networksetup -setwebproxy "Wi-Fi" proxy.example.net 8080 on proxy_user -
+networksetup -setsecurewebproxy "Wi-Fi" proxy.example.net 8080 on proxy_user -
 ```
 
-The `-setproxyauthentication` command and credential storage vary by macOS version, and some commands expect the password interactively. Check `man networksetup` on your machine before scripting. Set a bypass domain list with:
+Check `man networksetup` on your macOS version before scripting.
+
+Set a bypass domain list with:
 
 ```bash
 networksetup -setproxybypassdomains "Wi-Fi" "*.local" "169.254/16" "localhost" "127.0.0.1"
@@ -109,15 +113,16 @@ Most native macOS apps use `URLSession`, which honors system proxies, including 
 
 Do not set both a system proxy and a shell proxy to different endpoints, or verification becomes confusing.
 
-## Troubleshooting
+## Common errors
 
-**Safari works but curl shows the local IP.** Expected behavior. Add flags or environment variables for curl.
+| Symptom or error | Cause | Fix |
+|---|---|---|
+| Safari is proxied but `curl` is not | curl does not read macOS system proxy settings | Use `-x` or export `HTTPS_PROXY` |
+| Authentication prompt keeps returning | An old password is saved in the keychain | Delete the proxy entry in **Keychain Access** and re-enter it |
+| Proxy disappears after switching to Ethernet | Settings belong to each network service | Configure the second service too |
+| `scutil --proxy` disagrees with what you set | A different service, VPN or profile is active | Check the active service order and installed profiles |
+| `networksetup` changes are refused | It needs administrator rights | Run it from an admin account, with `sudo` if required |
 
-**Repeated authentication prompts.** Clear the saved proxy credential in **Keychain Access** (search for the proxy hostname), then re-enter it. Confirm the username does not include a domain prefix unless the provider requires one.
-
-**Some sites fail after enabling HTTPS proxy.** The endpoint may not allow those ports or destinations. Try the SOCKS5 proxy if your provider offers one, and compare the error with a direct request.
-
-**Proxy drops after switching networks.** Settings are attached to a service, not the machine. If you move from Wi-Fi to Ethernet or a different Wi-Fi network, check the service's Proxies tab or reapply the script to the new service.
 
 ## FAQ
 

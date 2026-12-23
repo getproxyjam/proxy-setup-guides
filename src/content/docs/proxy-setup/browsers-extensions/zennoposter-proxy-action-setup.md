@@ -17,6 +17,8 @@ related:
   - "choosing-browser-proxy-extension"
 ---
 
+In ZennoPoster, add **Browser > Settings > Set proxy** before the first page load and pass the endpoint as `protocol://login:password@host:port`. HTTP request actions have their own proxy field, so set that too.
+
 ZennoPoster is a Windows automation tool for building browser and HTTP workflows. You design templates visually in ProjectMaker and run them in ZennoPoster, often across several threads. Proxies are a core part of many templates, and the program has two related mechanisms: the Set proxy action for choosing the active proxy during a run, and the ProxyChecker subsystem for storing, checking, and handing out lists of proxies.
 
 This guide focuses on the practical path: getting one working proxy into a template, formatting it correctly, and giving each thread its own endpoint without leaking traffic from your real address.
@@ -85,13 +87,14 @@ curl -x "http://user:pass@host:8080" https://ipinfo.io/json
 
 If curl fails, the host, port, scheme, or credentials are wrong, or the endpoint is offline. If curl succeeds but ZennoPoster does not, check the string format, confirm Set proxy runs before navigation, and inspect logs for a failed exit IP detection step.
 
-Common mistakes:
+## Common errors
 
-- **Bare `host:port:user:pass`:** ZennoPoster may not parse this layout. Use `protocol://user:pass@host:port`.
-- **Missing scheme on SOCKS5:** the proxy is treated as HTTP and the connection fails.
-- **Proxy on the wrong port or protocol:** HTTP ports and SOCKS ports are not interchangeable.
-- **Per-thread lists without shared saving:** threads reuse the same first line.
-- **Only the browser is proxied:** HTTP request actions still need their proxy field set.
+| Symptom or error | Cause | Fix |
+|---|---|---|
+| A `host:port:user:pass` line does not work | That layout is not the documented format | Use `protocol://user:pass@host:port` |
+| SOCKS5 endpoint fails | The scheme is missing, so HTTP is assumed | Start the string with `socks5://` |
+| Browser steps use the proxy but GET or POST requests show your IP | Request actions have their own proxy field | Pass the same variable or the project proxy to each request action |
+| All threads take the same line | List changes are not shared between threads | Enable saving list changes to the file |
 
 ## Keep automation reasonable
 

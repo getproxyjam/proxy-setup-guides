@@ -120,7 +120,7 @@ Then verify each suggestion in tests. A useful test suite includes:
 
 When a crawl stalls, collect the evidence before asking for help: HTTP status codes, exception types, proxy host names with credentials removed, and a timestamp. Ask Claude to match symptoms to layers:
 
-| Symptom | Layer to inspect |
+| Symptom or error | Layer to inspect |
 |---|---|
 | `ProxyError` on every request | Proxy host, port, or outbound firewall |
 | HTTP 407 everywhere | Credential encoding or expired endpoint |

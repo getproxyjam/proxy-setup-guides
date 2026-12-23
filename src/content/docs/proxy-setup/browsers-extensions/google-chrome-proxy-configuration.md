@@ -7,6 +7,7 @@ primary_keyword: "chrome proxy settings"
 search_intent: "informational"
 last_reviewed: "2026-12-18"
 sources:
+  - "https://chromium.googlesource.com/chromium/src/+/HEAD/net/base/net_error_list.h"
   - "https://chromium.googlesource.com/chromium/src/+/HEAD/net/docs/proxy.md"
   - "https://chromeenterprise.google/policies/#ProxySettings"
   - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=google-chrome-proxy-configuration"
@@ -47,6 +48,8 @@ Use this path only when you intend other system-aware software (such as Safari, 
    - **macOS:** open the active Wi-Fi or Ethernet service, click **Details > Proxies**, enable **Web Proxy (HTTP)** and **Secure Web Proxy (HTTPS)** with the same host and port, and click **OK**.
    - **GNOME on Linux:** open **Settings > Network > Proxy**, switch to **Manual**, and populate the HTTP, HTTPS, or SOCKS host and port fields.
 4. Open a fresh tab in Chrome and load an external HTTPS site. For an HTTP proxy protected by Basic authentication, Chrome displays a sign-in dialog once for the session.
+
+![Chromium Settings, System page on Linux with the Open your computer's proxy settings row](../../../../assets/screenshots/chromium-settings-system-proxy.png)
 
 ## Path 2: Per-instance CLI flags without touching the OS
 
@@ -99,12 +102,17 @@ When a proxy fails a TCP connection or proxy DNS lookup, Chrome marks that proxy
 3. Visit `https://api.ipify.org` and verify that the returned IPv4 or IPv6 address matches the endpoint assigned in your ProxyJam dashboard.
 4. For deep connection failures, open `chrome://net-export/`, start logging to disk, reproduce the failed tab load, stop capture, and inspect the JSON file in the Chromium NetLog Viewer under the **Proxy** and **Events** tabs.
 
-## Common Chrome error codes
+![Chromium net-internals Proxy page with the Re-apply settings and Clear bad proxies buttons](../../../../assets/screenshots/chromium-net-internals-proxy.png)
 
-- **`ERR_PROXY_CONNECTION_FAILED`**: Chrome could not complete a TCP connection to the proxy host and port. Check firewall rules, port numbers, and whether you accidentally typed `https://` for a plain HTTP proxy port.
-- **`ERR_TUNNEL_CONNECTION_FAILED`**: Chrome reached the HTTP proxy, sent `CONNECT target:443`, and received a non-200 response or an immediate socket close. Often caused by an IP allowlist mismatch or restricted destination port on the proxy.
-- **`ERR_SOCKS_CONNECTION_FAILED`**: Protocol mismatch (for example pointing `socks5://` at an HTTP port) or a SOCKS5 server demanding username/password authentication that Chrome cannot send.
-- **`ERR_MANDATORY_PROXY_CONFIGURATION_FAILED`**: A policy or extension marked a PAC script as mandatory, and fetching or executing that PAC script failed. PAC fetches must finish within 30 seconds with HTTP 200 and an uncompressed body under 1 MB.
+## Common errors
+
+| Symptom or error | Cause | Fix |
+|---|---|---|
+| `ERR_PROXY_CONNECTION_FAILED` | Chrome could not resolve or open a connection to the proxy | Check host, port and firewall; do not use `https://` for a plain HTTP proxy port |
+| `ERR_TUNNEL_CONNECTION_FAILED` | The HTTP proxy did not open the `CONNECT` tunnel | Check account status, allowlist and destination port restrictions with curl `-v` |
+| `ERR_SOCKS_CONNECTION_FAILED` | Wrong protocol for the port, or the SOCKS5 server demands a login | Match the scheme to the port; use HTTP for authenticated endpoints |
+| `ERR_PROXY_AUTH_UNSUPPORTED` | The proxy asks for an authentication method Chrome does not support | Use a Basic authentication endpoint |
+| `ERR_MANDATORY_PROXY_CONFIGURATION_FAILED` | A mandatory PAC script could not be fetched, parsed or run | Fix the PAC URL or script, then use **Re-apply settings** |
 
 ## Operational boundaries
 

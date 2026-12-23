@@ -1,0 +1,96 @@
+---
+/**
+ * Cookie consent, and the analytics it gates. A small port of the proxyjam.com behaviour.
+ * Nothing is requested from Google and no cookie is set until the visitor clicks a button;
+ * without JavaScript the banner never appears and analytics never loads.
+ */
+import { GA4_ID } from '../consts';
+---
+{GA4_ID && (
+  <div class="consent not-content" data-ga4={GA4_ID}>
+    <button type="button" class="consent__settings" data-consent-open hidden>Cookie settings</button>
+    <div class="consent__card not-content" role="region" aria-label="Cookie consent" tabindex="-1" hidden>
+      <p><strong>Cookies</strong>: with your permission we use Google Analytics to count visits and clicks to proxyjam.com. Nothing is loaded unless you accept.</p>
+      <div class="consent__actions">
+        <button type="button" data-consent="declined">Decline</button>
+        <button type="button" data-consent="accepted">Accept</button>
+      </div>
+    </div>
+  </div>
+)}
+<script is:inline>
+  (() => {
+    const root = document.querySelector('[data-ga4]');
+    if (!root) return;
+    const id = root.getAttribute('data-ga4');
+    const card = root.querySelector('.consent__card');
+    const settings = root.querySelector('[data-consent-open]');
+    const KEY = 'cookie-consent';
+    const host = location.hostname;
+    // Share the decision with proxyjam.com only when served under it. Elsewhere (github.io is
+    // a public suffix) a parent-domain cookie would be rejected and the decision lost.
+    const domain = host === 'proxyjam.com' || host.endsWith('.proxyjam.com') ? '; Domain=.proxyjam.com' : '';
+    let started = false;
+
+    const read = () => {
+      const hit = document.cookie.split('; ').find((c) => c.startsWith(KEY + '='));
+      return hit ? hit.slice(KEY.length + 1) : '';
+    };
+
+    function start() {
+      window['ga-disable-' + id] = false;
+      if (started) return;
+      started = true;
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag('js', new Date());
+      window.gtag('config', id);
+      const tag = document.createElement('script');
+      tag.async = true;
+      tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id);
+      document.head.appendChild(tag);
+    }
+
+    function decide(value) {
+      document.cookie = KEY + '=' + value + '; Path=/; Max-Age=31536000; SameSite=Lax' +
+        (location.protocol === 'https:' ? '; Secure' : '') + domain;
+      card.hidden = true;
+      settings.hidden = false;
+      if (value === 'accepted') start();
+      else window['ga-disable-' + id] = true;
+    }
+
+    // Starlight's main column is a stacking context below the sidebars, so the card moves to <body>.
+    document.body.appendChild(card);
+    const onButton = (event) => {
+      const button = event.target.closest('button');
+      if (!button) return;
+      if (button.dataset.consent) decide(button.dataset.consent);
+      else { card.hidden = false; settings.hidden = true; card.focus(); }
+    };
+    root.addEventListener('click', onButton);
+    card.addEventListener('click', onButton);
+
+    // Clicks on proxyjam.com links (not this site's own, once it lives on a subdomain).
+    function track(event) {
+      if (!started || read() !== 'accepted' || event.button > 1) return;
+      const anchor = event.target.closest && event.target.closest('a[href]');
+      if (!anchor) return;
+      const url = new URL(anchor.href, location.href);
+      if (url.hostname === host || !/(^|\.)proxyjam\.com$/.test(url.hostname)) return;
+      window.gtag('event', 'proxyjam_click', {
+        link_url: url.href,
+        link_path: url.pathname,
+        link_campaign: url.searchParams.get('utm_campaign') || '',
+        transport_type: 'beacon',
+      });
+    }
+    document.addEventListener('click', track);
+    document.addEventListener('auxclick', track);
+
+    const prior = read();
+    if (prior === 'accepted') start();
+    if (prior === 'accepted' || prior === 'declined') settings.hidden = false;
+    else card.hidden = false;
+  })();
+</script>

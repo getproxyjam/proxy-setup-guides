@@ -86,17 +86,15 @@ Do not assume that a successful request means the region is correct. Verify in l
 
 A common failure is a proxy that is in the right country but geolocated to a neighboring region. If the site has a city selector, see whether it preselects a city by IP. If not, the site may not support city-level targeting, and a Magadan proxy will not change its output.
 
-## Common problems
+## Common errors
 
-**High latency and timeouts.** This is expected for long-distance routes. Raise connect and read timeouts, reduce concurrency, and retry idempotent requests. Test the endpoint with curl to separate proxy latency from target latency.
-
-**Wrong region shown.** Check whether the site uses IP geolocation or an account setting. Clear cookies and local storage between tests. Compare results through an endpoint in another Russian city to see how granular the site's targeting is.
-
-**Timezone mismatch in rendered pages.** If a site shows store hours or delivery dates based on client time, set the browser timezone to `Asia/Magadan` and confirm the rendered text changes.
-
-**HTTP 403 or challenge page.** Some Russian sites challenge foreign hosting ranges. A residential endpoint is less likely to be blocked than a datacenter range, but pacing still matters.
-
-**DNS leaks.** If a client resolves hostnames locally, DNS queries may reveal your location even when HTTP traffic goes through the proxy. For SOCKS5 use `socks5h://` to resolve through the proxy, and check browser DNS settings when using a proxy auto-configuration.
+| Symptom or error | Cause | Fix |
+|---|---|---|
+| High latency and timeouts | Long route to a remote region | Raise timeouts and lower concurrency |
+| The site shows another region | The site uses an account or cookie setting, or places the address elsewhere | Clear cookies and check the site's region picker |
+| Store hours or dates look wrong | The page uses the browser time zone | Set `Asia/Magadan` |
+| 403 or a challenge page | The site limits this address range or request rate | Slow down and check the site's terms |
+| Hostnames resolve locally | The client does not send DNS through the proxy | Use `socks5h://` with SOCKS5 |
 
 ## Legal and ethical notes
 

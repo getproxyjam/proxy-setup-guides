@@ -5,7 +5,7 @@ section: "scripting-workflow-automation"
 slug: "proxy-setup/scripting-workflow-automation/n8n-proxy-configuration"
 primary_keyword: "n8n proxy"
 search_intent: "navigational"
-last_reviewed: "2026-12-16"
+last_reviewed: "2026-12-23"
 sources:
   - "https://docs.n8n.io/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/deployment/"
   - "https://www.npmjs.com/package/proxy-from-env"
@@ -15,6 +15,10 @@ related:
   - "proxy-configuration-for-ai-agents"
   - "http-402-payment-required-x402-l402"
 ---
+
+To send n8n's outgoing requests through a proxy, set `HTTP_PROXY`, `HTTPS_PROXY` and `NO_PROXY` on the n8n process (and on workers in queue mode). Settings such as `N8N_PROXY_HOPS` are for the opposite direction, a reverse proxy in front of n8n.
+
+Tested on 2026-12-23: n8n 3.7.4 (docker.n8n.io/n8nio/n8n:3.7.4), an HTTP Request node run with `n8n execute` using the variables below, against a local authenticated test proxy. Queue mode and the reverse proxy settings were not run.
 
 The phrase "proxy in n8n" can mean two different things. It may mean sending HTTP requests that workflow nodes make out to external services through a proxy, or it may mean running the n8n editor and webhooks behind a reverse proxy such as Nginx or Traefik. Both are configured, but with different settings, and mixing them up produces confusing results. This guide separates the two and shows how to verify each.
 
@@ -61,9 +65,17 @@ A workflow that calls a partner API on a schedule and depends on a stable source
 
 Build a small workflow with an HTTP Request node that calls an IP echo endpoint such as `https://api.ipify.org?format=json`. Execute it manually and compare the returned address with your direct address and with the address shown for your proxy endpoint. If it matches your direct address, the environment variable is not reaching the process, the variable precedence is picking a different value, or the host matches `NO_PROXY`.
 
-To isolate proxy authentication from target errors, read the response status carefully. A `407` in n8n's node error usually appears as an authentication failure from the proxy. A `403` or `429` comes from the destination. Enable node logging or include the HTTP status and error message in an error workflow so failures are visible without reading container logs.
+To isolate proxy authentication from target errors, read the response status carefully. With wrong proxy credentials, the node error can read only "Your request is invalid or could not be processed by the service"; look for status `407` in the error details or the log. A `403` or `429` comes from the destination. Enable node logging or include the HTTP status and error message in an error workflow so failures are visible without reading container logs.
 
 Restart or recreate the container after changing environment variables. Editing a `.env` file on disk does not affect a running container until it is recreated. Confirm with `docker compose config` and inspect the running process environment if needed.
+
+## Common errors
+
+| Error | Cause | Fix |
+|---|---|---|
+| `AxiosError: Request failed with status code 407` | The proxy rejected the credentials. | Fix the login in the proxy variables and recreate the container. |
+| `Error: connect ECONNREFUSED ...:8081` (node message: `The service refused the connection - perhaps it is offline`) | Wrong proxy port, or the proxy is down. | Check the URL. |
+| `Error: getaddrinfo EAI_AGAIN api.ipify.org` | The request went direct (here because `NO_PROXY` listed the host) and the name did not resolve. | Check `NO_PROXY` and variable precedence. |
 
 ## n8n behind a reverse proxy
 

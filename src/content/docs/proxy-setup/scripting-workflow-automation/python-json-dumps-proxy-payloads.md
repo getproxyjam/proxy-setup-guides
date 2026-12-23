@@ -5,7 +5,7 @@ section: "scripting-workflow-automation"
 slug: "proxy-setup/scripting-workflow-automation/python-json-dumps-proxy-payloads"
 primary_keyword: "python json dumps"
 search_intent: "informational"
-last_reviewed: "2026-12-16"
+last_reviewed: "2026-12-23"
 sources:
   - "https://docs.python.org/3/library/json.html"
   - "https://requests.readthedocs.io/en/latest/user/quickstart/#more-complicated-post-requests"
@@ -18,6 +18,8 @@ related:
 ---
 
 Python's `json` module converts between Python objects and JSON text. `json.dumps()` serializes a Python object to a string, while `json.dump()` writes it directly to a file-like object. The functions look simple, but they have enough options and edge cases to matter in production, especially when the JSON contains request payloads, configuration, or proxy credentials that must not leak into logs.
+
+Tested on 2026-12-23: the examples on Python 3.14.11 with requests 2.34.2 (python:3.14.11-slim), the POST sent to a local test server, against a local authenticated test proxy.
 
 ## Basic behavior and useful options
 
@@ -78,6 +80,7 @@ This is usually safer than calling `json.dumps` yourself, passing the string as 
 Proxy settings are commonly stored in JSON files or environment variables. Credentials in a proxy URL are a redaction problem waiting to happen. When logging a configuration object or returning it from an API, replace the password before calling `json.dumps`:
 
 ```python
+import json
 from urllib.parse import urlsplit, urlunsplit
 
 def redact_proxy(url: str) -> str:
@@ -105,6 +108,12 @@ JSON logs deserve the same care. A structured logging formatter that dumps reque
 `json.JSONDecodeError` on reading config files usually points to a trailing comma, single quotes, or comments, none of which strict JSON allows. When loading untrusted JSON, validate the result with a schema or explicit type checks; a successful parse only proves the text was well formed.
 
 Round-trip tests are cheap and catch surprises with dates, decimals, and Unicode. Serialize, deserialize, and compare the result with the expected structure. For templates or signed payloads, use `sort_keys=True` and stable separators so the byte output is reproducible.
+
+## Common errors
+
+| Error | Cause | Fix |
+|---|---|---|
+| `TypeError: Object of type set is not JSON serializable` | The encoder does not know the type (here a `set`). | Pass a `default` function that converts known types. |
 
 ## A note on proxies and JSON APIs
 

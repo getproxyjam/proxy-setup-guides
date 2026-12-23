@@ -15,6 +15,8 @@ related:
   - "browser-profile-bypass-lists-direct-routing"
 ---
 
+An HTTP proxy carries no general UDP traffic, and a SOCKS5 proxy does so only when both the provider and the browser support UDP relay. Check whether your workflow needs calls, live media, or HTTP/3 before assuming a browser profile proxy will carry it.
+
 Most page loads are TCP, which is why a basic proxy setup seems to work everywhere. Real-time and media features are different. Video calls, live streaming, voice chat, and WebRTC often use UDP because it tolerates packet loss better than TCP. If a browser profile's proxy only carries TCP, those features may fail, fall back to another path, or bypass the proxy entirely.
 
 ## Which traffic uses UDP in a browser
@@ -45,6 +47,16 @@ For streaming sites, watch the browser's developer tools network panel. A video 
 A web proxy is not a VPN at the network layer. If a browser feature insists on UDP and the proxy cannot relay it, the safe options are to turn the feature off for that workflow, use an application setting that forces TCP or relay mode, or move that workflow to a network tunnel that carries IP traffic end to end. Running a VPN underneath a proxy or chaining the two introduces its own routing and DNS complexity; do not assume the browser profile controls it.
 
 Also respect the service's rules. Using a proxy to evade regional restrictions on a streaming service or to impersonate another device can violate terms even when the network path is technically valid.
+
+## Common errors
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| A meeting joins but has no audio or video | Media needs UDP or a relay that the profile's proxy or WebRTC policy does not allow | Check the WebRTC policy and whether the service can relay over TCP |
+| Calls work, but the candidate list shows your real address | Media is going around the proxy | Restrict non-proxied UDP, or stop using that profile for calls |
+| A live stream starts and then stalls | Playback moved to a UDP or QUIC path that fails behind the proxy | Disable QUIC and check the request protocols in developer tools |
+| Calls fail on a SOCKS5 endpoint | The server or browser does not implement UDP relay | Ask the provider in writing and test a real call before relying on it |
+| Calls stopped working after disabling non-proxied UDP | The policy did what it says and no proxied path exists | Move that workflow to a network tunnel or a connection that carries UDP |
 
 ## Practical checklist
 

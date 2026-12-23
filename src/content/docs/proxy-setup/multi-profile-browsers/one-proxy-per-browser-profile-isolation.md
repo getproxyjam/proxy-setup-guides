@@ -18,6 +18,8 @@ related:
   - "bulk-assign-proxies-multiple-browser-profiles"
 ---
 
+Give every profile that must stay separate its own endpoint, record the pairing in an inventory, and verify the exit IP from inside each launched profile. Shared-purpose profiles such as regional QA can share an endpoint when linkage does not matter.
+
 The point of a multi-profile browser is separation. Each profile has its own cookie jar, storage, cache, and usually its own fingerprint settings. The proxy mapping is the network half of that separation. If two profiles that are supposed to be independent leave through the same exit address, the separation is only skin deep, and the sites they visit can link them by IP.
 
 This guide explains how to design a one-to-one profile-to-proxy mapping, apply it without mistakes, and audit it over time.
@@ -87,6 +89,16 @@ Endpoints do not live forever. Billing periods end, addresses change, and provid
 5. If another profile needs a fresh endpoint, pick a new row rather than reusing the old credentials.
 
 When a profile is deleted, mark its endpoint free or retired according to provider rules and your policy. Do not reassign an address tied to a closed account without considering the site's terms and the address's reputation. Check [plans and pricing](https://proxyjam.com/pricing/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=one-proxy-per-browser-profile-isolation) when expanding capacity.
+
+## Common errors
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| Several new profiles share your own address | They have no proxy and use the direct connection | Assign an endpoint before first launch or remove the unused profiles |
+| A cloned profile shows the source profile's address | The clone copied the proxy settings | Replace the endpoint as part of every clone |
+| Many profiles switch to one address at once | A group default or template overwrote individual settings | Restore from the inventory and limit what group changes apply to |
+| Different host and port pairs return the same exit IP | The gateway entries route through one address | Compare verified exit IPs, not connection strings, and ask the provider for separate ones |
+| A new profile inherits the history of a closed account's address | A retired endpoint went back into the free pool | Mark endpoints as retired and record who used them |
 
 ## Quick audit
 

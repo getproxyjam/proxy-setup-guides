@@ -5,7 +5,7 @@ section: "scripting-workflow-automation"
 slug: "proxy-setup/scripting-workflow-automation/python-etl-pipeline-proxy"
 primary_keyword: "etl pipeline python"
 search_intent: "informational"
-last_reviewed: "2026-12-16"
+last_reviewed: "2026-12-23"
 sources:
   - "https://docs.python.org/3/library/sqlite3.html"
   - "https://requests.readthedocs.io/en/latest/user/advanced/"
@@ -16,6 +16,10 @@ related:
   - "python-json-dumps-proxy-payloads"
   - "run-python-script-from-terminal"
 ---
+
+Set the proxy on the `requests.Session` used by the extract step, give every call a timeout, and keep transform and load independent of it. A `407` from the proxy should stop the run, because retrying will not fix the credentials.
+
+Tested on 2026-12-23: the session and load examples with requests 2.34.2 on Python 3.14.11 and SQLite 3.46.1 (python:3.14.11-slim), against a local authenticated test proxy.
 
 An ETL pipeline moves data from sources into a destination in three phases: extract, transform, and load. In Python, the glue is usually a scheduler, an HTTP client for APIs, a dataframe library or plain functions for cleaning, and a database driver for writing results. Proxies are not part of every pipeline. They matter when an extract call must leave from a controlled network location, when a source applies regional routing, or when an organization requires outbound HTTP to pass through an egress gateway.
 
@@ -90,6 +94,14 @@ Configuration should come from environment variables or a secrets manager. Valid
 Logging should be structured. One line per event with `run_id`, `stage`, `source`, `duration_ms`, and `status` makes a failed batch easy to trace. Use the `logging` module instead of print statements so levels and handlers can be configured per environment. Never log full request headers containing proxy `Proxy-Authorization` or target tokens.
 
 Schedule with a tool you already operate, for example cron, a systemd timer, or a workflow runner. Make sure only one run per partition executes at a time, or use advisory locks. Add a health probe that checks connectivity through the proxy before a large batch starts, using a lightweight endpoint and a short timeout.
+
+## Common errors
+
+| Error | Cause | Fix |
+|---|---|---|
+| `requests.exceptions.ProxyError: ... Tunnel connection failed: 407 Proxy Authentication Required` | Rejected proxy credentials. | Stop the run and fix the configuration. |
+| `requests.exceptions.ProxyError: ... [Errno 111] Connection refused` | Wrong port, or the proxy is down. | Check `ETL_PROXY_URL`. |
+| `KeyError: 'ETL_PROXY_URL'` | The variable is not set. | Validate required variables at startup. |
 
 ## Testing and verification
 

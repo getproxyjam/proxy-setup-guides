@@ -5,7 +5,7 @@ section: "scripting-workflow-automation"
 slug: "proxy-setup/scripting-workflow-automation/check-python-syntax-before-running"
 primary_keyword: "python syntax checker"
 search_intent: "informational"
-last_reviewed: "2026-12-16"
+last_reviewed: "2026-12-23"
 sources:
   - "https://docs.python.org/3/library/py_compile.html"
   - "https://docs.python.org/3/library/compileall.html"
@@ -16,6 +16,10 @@ related:
   - "embedding-proxy-in-application-code"
   - "python-etl-pipeline-proxy"
 ---
+
+Run `python3 -m py_compile script.py` for one file, or `python3 -m compileall -q src/` for a tree. Both compile without running your code.
+
+Tested on 2026-12-23: Python 3.14.11 and Ruff 0.17.8 (python:3.14.11-slim).
 
 Python reports syntax errors when it compiles a module, which normally happens on import or when you run a script. You do not have to wait until execution to find a missing colon, an unclosed bracket, or an invalid indentation level. The standard library includes tools that parse and compile code without running it, and linters add style and logic checks on top. Understanding the difference prevents false confidence: passing a syntax check means the file parses, not that imports resolve or the program is correct.
 
@@ -70,7 +74,7 @@ Syntax checking is only one slice of static analysis. Ruff is a fast linter that
 ruff check src/
 ```
 
-`ruff check --select E999` restricts the run to syntax errors when you want a fast pre-check, though running the full default rule set is usually more useful. A formatter such as `ruff format` or `black` normalizes whitespace, but formatting alone does not prove code parses, so keep the explicit compile step in automation.
+Ruff reports files that do not parse in an ordinary run; the old `E999` rule was removed and can no longer be selected. A formatter such as `ruff format` or `black` normalizes whitespace, but formatting alone does not prove code parses, so keep the explicit compile step in automation.
 
 Type checkers such as mypy or pyright perform a different analysis. They can flag calls with the wrong argument types or attributes that do not exist, but they generally require imports to be resolvable. They are not syntax checkers and should not replace one.
 
@@ -85,6 +89,14 @@ A file can parse cleanly and still fail immediately:
 - **Compatibility problems**: syntax valid in one Python version may be unsupported in another, and dependencies can have their own version constraints.
 
 For scripts that fetch data through an HTTP proxy, no syntax checker will detect a malformed proxy URL. Add a startup validation step that parses the URL with `urllib.parse`, checks the scheme and port, and refuses to continue when required configuration is missing.
+
+## Common errors
+
+| Error | Cause | Fix |
+|---|---|---|
+| `SyntaxError: invalid syntax` | The file does not parse. | Fix the line shown under the file name. |
+| `invalid-syntax: Expected a parameter or the end of the parameter list` | Ruff's report of the same kind of problem. | Fix the reported location. |
+| ``Rule `syntax-error` (`E999`) was removed and cannot be selected.`` | `--select E999` on a current Ruff. | Drop the option. |
 
 ## Fit checks into your workflow
 

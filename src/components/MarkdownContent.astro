@@ -1,6 +1,8 @@
 ---
 import { getCollection } from 'astro:content';
 import DefaultMarkdownContent from '@astrojs/starlight/components/MarkdownContent.astro';
+import GuideCta from './GuideCta.astro';
+import { isComparison, markdownUrl, pageUrl } from '../lib/site';
 const guides = await getCollection('docs');
 const data = Astro.locals.starlightRoute.entry.data;
 const sources = data.sources ?? [];
@@ -9,16 +11,12 @@ const related = (data.related ?? [])
   .filter((item) => item !== undefined);
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const entry = Astro.locals.starlightRoute.entry;
-const isGuide = Boolean(data.section);
-const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
-const rawUrl = entry.filePath
-  ? `https://raw.githubusercontent.com/getproxyjam/proxy-setup-guides/main/${entry.filePath}`
-  : '';
+const isGuide = Boolean(data.section) && !isComparison(entry.id);
 const agentPrompt = [
   `Configure the proxy setup described in this guide: "${data.title}".`,
   '',
-  `Guide (rendered): ${pageUrl}`,
-  rawUrl ? `Guide (raw Markdown, easier to parse): ${rawUrl}` : '',
+  `Guide (raw Markdown, easier to parse): ${markdownUrl(entry.id)}`,
+  `Guide (rendered): ${pageUrl(entry.id)}`,
   '',
   'Instructions:',
   '1. Fetch and read the whole guide first. Follow its steps and commands in order; do not substitute steps from memory.',
@@ -39,6 +37,7 @@ const agentPrompt = [
     </div>
   )}
   <slot />
+  {isGuide && <GuideCta section={data.section!} slug={entry.id.split('/').pop()!} />}
   {(sources.length > 0 || related.length > 0 || data.last_reviewed) && (
     <aside class="guide-meta" aria-label="Guide references">
       {data.last_reviewed && <p><strong>Last reviewed:</strong> <time datetime={data.last_reviewed}>{data.last_reviewed}</time></p>}

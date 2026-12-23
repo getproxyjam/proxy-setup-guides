@@ -5,7 +5,7 @@ section: "scripting-workflow-automation"
 slug: "proxy-setup/scripting-workflow-automation/pip-proxy-configuration"
 primary_keyword: "pip proxy"
 search_intent: "informational"
-last_reviewed: "2026-12-21"
+last_reviewed: "2026-12-23"
 sources:
   - "https://pip.pypa.io/en/stable/user_guide/"
   - "https://pip.pypa.io/en/stable/cli/pip/"
@@ -24,7 +24,9 @@ Pass the proxy with `--proxy`, in the form `scheme://[user:passwd@]proxy.server:
 python -m pip install requests --proxy "$PIP_PROXY_URL"
 ```
 
-Set `PIP_PROXY_URL` to something like `http://proxy.example.com:8080` first. Use the `python -m pip` form so you know which interpreter's pip you are configuring. This guide was checked against pip 26.3.1 (the current stable docs) and a local test proxy. If you buy a static residential proxy such as a [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=pip-proxy-configuration) ISP plan (HTTP and SOCKS5), use its HTTP port for pip, for reasons covered below.
+Set `PIP_PROXY_URL` to something like `http://proxy.example.com:8080` first. Use the `python -m pip` form so you know which interpreter's pip you are configuring. If you buy a static residential proxy such as a [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=pip-proxy-configuration) ISP plan (HTTP and SOCKS5), use its HTTP port for pip, for reasons covered below.
+
+Tested on 2026-12-23: pip 26.3.1 on Python 3.14.11 (python:3.14.11-slim), against a local authenticated test proxy.
 
 ## Four ways to set it
 
@@ -78,20 +80,26 @@ Other Python or pip combinations may behave differently, but treat SOCKS as unre
 
 ## Verify
 
-Run with `-v` and watch what pip says about the connection:
+Run with `-vv` and watch what pip says about the connection:
 
 ```bash
-python -m pip download six --no-deps -d /tmp/dl -v --proxy "$PIP_PROXY_URL"
+python -m pip download six --no-deps -d /tmp/dl -vv --proxy "$PIP_PROXY_URL"
 ```
 
 For a real check, make the proxy fail on purpose: point `--proxy` at a closed port and confirm the same command now fails, which shows pip was not quietly going direct. Provider-side logs, or a local test proxy that prints incoming `CONNECT pypi.org:443` lines, give direct evidence.
 
 ## Common errors
 
-- **`ERROR: Could not find a version that satisfies the requirement X (from versions: none)`.** This often hides a network problem. Re-run with `-v`; with a rejected login it showed `Could not fetch URL https://pypi.org/simple/six/: proxy connection error: ('Unable to connect to proxy', OSError('Tunnel connection failed: 407 Proxy Authentication Required')) - skipping`. A 407 means bad or missing credentials.
-- **`Missing dependencies for SOCKS support.`** You used a `socks5://` or `socks5h://` URL; see the SOCKS section.
-- **SSL certificate verify failed.** A re-signing proxy. Use `--cert`, not `--trusted-host`.
-- **Proxy ignored.** `--isolated` ignores environment variables and user configuration, and a stray `PIP_CONFIG_FILE` can override your file. Check `pip config debug`.
+| Error | Cause | Fix |
+|---|---|---|
+| `ERROR: Could not find a version that satisfies the requirement six (from versions: none)` | Often a network problem: a wrong port, a rejected login and no route at all ended this way. | Re-run with `-vv` and read the `Could not fetch URL` line. |
+| `Tunnel connection failed: 407 Proxy Authentication Required` | Bad or missing credentials. | Fix the login and percent-encode special characters. |
+| `Failed to establish a new connection: [Errno 111] Connection refused` | Nothing is listening on the proxy port. | Check host and port. |
+| `Your proxy appears to only use HTTP and not HTTPS, try changing your proxy URL to be HTTP.` | `https://` proxy URL on a plain HTTP port. | Use `http://`. |
+| `pip._vendor.requests.exceptions.InvalidSchema: Missing dependencies for SOCKS support.` | A SOCKS URL without PySocks installed. | Use the HTTP port; see the SOCKS section. |
+| `TypeError: PoolKey.__new__() got an unexpected keyword argument 'key_proxy_ssl_context'` | A SOCKS URL with PySocks installed, on the tested versions. | Use the HTTP port. |
+| The proxy from your config is ignored | `--isolated` skips `PIP_*` variables and the user config file (it still read `https_proxy` in the test). A stray `PIP_CONFIG_FILE` can also override your file. | Check `pip config debug`. |
+| A certificate verification failure | Something on the path re-signs TLS. | Use `--cert`, not `--trusted-host`. |
 
 ## Undo
 

@@ -16,6 +16,8 @@ related:
   - "choose-proxy-type-browser-profiles"
 ---
 
+Keep one static address for any profile that holds a login or history, and rotate only for short, stateless checks. If your provider offers sticky sessions, give each profile its own session identifier and a duration that covers the whole working session.
+
 Rotation is often described as a way to distribute requests across many addresses. In a multi-profile browser, rotation has a second dimension: each profile represents an identity with cookies, logins, and history. Changing the address behind a live profile changes the network context of that identity. The rules below help you choose when rotation makes sense and how to apply it without undermining the isolation you built.
 
 ## The default rule: one profile, one address
@@ -76,6 +78,16 @@ Store the policy in the same inventory sheet that maps profiles to endpoints. Wh
 Static endpoints can change address unexpectedly if the provider performs maintenance or if the endpoint expires and is reassigned. Check profiles periodically with an IP echo page and compare with the inventory. If an address changes without an intentional migration, treat it as an incident: note the date, check provider notices, and verify the profile's session still behaves normally.
 
 For rotating endpoints, capture the observed address during each test so you can distinguish a working sticky session from one that rotated early.
+
+## Common errors
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| A logged-in profile changes address partway through work | The sticky window ended before the session did | Lengthen the window if the provider allows it, or use a static endpoint |
+| Two rotating profiles show the same exit IP at the same time | They share a session identifier | Give each profile its own identifier in the syntax the provider documents |
+| The address changes on almost every request | The session parameter is missing or wrongly formatted | Check the provider's username syntax and test two requests in a row |
+| A site still recognizes the profile after rotation | Cookies and storage stay when the address changes | Treat the profile as the same visitor and do not rely on rotation to separate identities |
+| A supposedly static profile has a new address | The endpoint was replaced or expired, or the profile was edited | Check the dashboard and the inventory, then plan a deliberate migration |
 
 ## Play it safe on site rules
 

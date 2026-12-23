@@ -63,9 +63,11 @@ Because an IP-check site inside Tor Browser always prints the Tor exit IP, verif
 1. Visit `https://check.torproject.org/` inside Tor Browser. Confirm the page states that the browser is configured to use Tor.
 2. Open **Settings > Connection > Advanced > View the Tor logs**. Look for bootstrap lines mentioning proxy connection handshakes (for example connecting to the guard through your configured proxy host and port) with zero fallback errors. If your proxy dashboard or self-hosted proxy logs active sessions, verify a live TCP session to port `443` or `9001` while loading a new circuit.
 
-## Troubleshooting
+## Common errors
 
-- **"The proxy server is refusing connections" inside a tab.** In Tor Browser, this message usually refers to Tor Browser's *own* local `tor` process failing to start or crashing on `127.0.0.1:9150`, often because the upstream proxy rejected the bootstrap handshake. Open **Settings > Connection > View the Tor logs** to read the daemon error.
-- **Bootstrap stalls at 5% or 10% (`conn_done` / `handshake`).** Your HTTP proxy may restrict `CONNECT` tunnels exclusively to port `443`, whereas Tor picked a guard relay listening on port `9001`. Test with a SOCKS5 endpoint or an HTTP proxy that permits `CONNECT` on standard relay ports, or combine with a Tor bridge listening on `443` if your local firewall restricts non-443 ports.
-- **Authentication rejected in logs.** Re-enter the username and password in **Configure how Tor Browser connects to the Internet**, checking for stray spaces. For SOCKS5, RFC 1929 limits both username and password to 255 bytes each.
-- **Need websites to see your residential proxy IP instead of a Tor exit.** Tor Browser is not designed to place a single static proxy *after* the Tor exit node from its UI. Use a dedicated profile in Firefox or Chrome for direct proxy tasks, and keep Tor Browser unmodified for onion routing. Ensure any network usage complies with local law and applicable service policies.
+| Symptom or error | Cause | Fix |
+|---|---|---|
+| A tab says the proxy server is refusing connections | Usually the local Tor process failed to start, often because the upstream proxy rejected it | Read the daemon error under **Settings > Connection > View the Tor logs** |
+| Bootstrap stalls early | The HTTP proxy allows `CONNECT` only to port 443 | Use a SOCKS5 endpoint, or a proxy that permits relay ports, or a bridge on 443 |
+| Authentication rejected in the Tor log | Wrong username or password | Re-enter both fields and check for spaces |
+| Websites show a Tor exit address, not the proxy's | Expected: the proxy sits before the entry guard | Use a Firefox or Chrome profile when the site must see the proxy address |

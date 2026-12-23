@@ -19,19 +19,21 @@ related:
   - "add-proxy-to-isolated-browser-profile"
 ---
 
+Start by testing the same endpoint with `curl` on the machine that runs the browser. If `curl` also fails, the problem is the endpoint, the credentials, or the network; if `curl` works, compare the profile's protocol, host, port, and credentials with your command and look for extensions or system settings that override them.
+
 A profile that worked yesterday shows a proxy failure. The message may be a generic "connection failed", an HTTP code from the gateway, or a blank page. The same symptom can come from the profile form, the network, the provider side, or a VPN or system proxy conflict. Test one layer at a time.
 
-## Capture the exact symptom first
+## Common errors
 
-Before changing settings, note what the profile actually reports. Different failure points produce different evidence:
+| Symptom | Cause | Fix |
+|---|---|---|
+| The profile's proxy check fails at once | Malformed field, wrong host, or mismatched protocol | Re-enter the values one field at a time from the dashboard |
+| The check runs until it times out | The port is blocked on this network or the gateway is not answering | Test the port with `nc`, then try another network and check provider status |
+| A 407 response or a repeated password prompt | Credentials are wrong or missing, or this machine's address is not allowed | Copy the credentials again or review the authorization method in the provider dashboard |
+| The profile opens but pages fail on names or certificates | Resolution or TLS is failing inside a working tunnel | Check the system clock and the profile's DNS mode |
+| Pages load from the wrong address | A bypass rule, extension, VPN, or different profile takes precedence | Disable the overriding layer and check the IP again |
 
-- **The profile checker fails immediately.** Usually a malformed field, a mismatched protocol, or a wrong proxy host.
-- **The checker times out.** TCP did not complete, the gateway is slow or down, or a firewall is dropping the port.
-- **A 407 or authentication prompt appears.** Credentials are wrong, missing, or not allowed.
-- **The profile launches but pages fail with DNS or TLS errors.** The tunnel may be up, but resolution or certificate validation inside it is failing.
-- **Pages load but the outlet IP is wrong.** The proxy is bypassed, the endpoint rotates, or another route takes precedence.
-
-Note the error text and whether it happens in the checker, in normal browsing, or only on certain sites. That separates proxy faults from target-site faults.
+Note also whether the failure happens in the profile checker, in normal browsing, or only on certain sites. That separates proxy faults from target-site faults.
 
 ## Test the proxy outside the browser
 

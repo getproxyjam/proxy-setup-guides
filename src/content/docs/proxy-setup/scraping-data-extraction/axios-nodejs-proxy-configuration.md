@@ -7,6 +7,7 @@ primary_keyword: "axios proxy"
 search_intent: "informational"
 last_reviewed: "2026-12-18"
 sources:
+  - "https://github.com/axios/axios/blob/v1.x/lib/core/settle.js"
   - "https://axios-http.com/docs/req_config"
   - "https://github.com/TooTallNate/proxy-agents"
   - "https://nodejs.org/api/http.html"
@@ -109,9 +110,11 @@ Two `NO_PROXY` subtleties documented by Axios:
 
 Warning on error logging: `redact: ['auth', 'proxy']` masks object keys, not credentials embedded inside a raw string value such as an environment variable or agent URL. Never log `error.config` raw in production error handlers; log `error.message`, `error.code`, and `error.response?.status`.
 
-## Common errors and fixes
+## Common errors
 
-- **HTTP `407` (`Request failed with status code 407`).** The proxy rejected your Basic credentials, or you accidentally put proxy credentials into Axios's top-level `auth` field (`config.auth` sends `Authorization` to the *target website*, whereas `config.proxy.auth` sends `Proxy-Authorization` to the *proxy*).
-- **`EPROTO` / `ERR_SSL_WRONG_VERSION_NUMBER` during handshake.** You set `proxy.protocol: 'https'` (or `https://` in `HTTPS_PROXY`) against a plain HTTP proxy port. Switch the proxy transport scheme to `http`.
-- **Requests bypass `SocksProxyAgent` on `http://` -> `https://` redirects.** You passed `httpsAgent: socksAgent` while forgetting `httpAgent: socksAgent`, or forgot `proxy: false` while `HTTPS_PROXY` was set in the shell.
-- **Target returns `429` or `403` even though `api.ipify.org` shows the proxy IP.** The tunnel works; throttle concurrency, respect `Retry-After` headers and target site terms, and keep in mind that a static ISP endpoint holds one stable IP rather than rotating per request.
+| Symptom or error | Cause | Fix |
+|---|---|---|
+| `Request failed with status code 407` | Wrong proxy credentials, or they are in `config.auth`, which goes to the target site | Put them in `config.proxy.auth` |
+| TLS handshake error before any response | `protocol: 'https'` used against a plain HTTP proxy port | Set the proxy protocol to `http` |
+| Some requests skip the SOCKS agent | Only `httpsAgent` is set, or `HTTPS_PROXY` is also applied | Set both agents and `proxy: false` |
+| 429 or 403 while the IP check works | The target limits or refuses the request; the tunnel is fine | Slow down, honor `Retry-After` and check the site's terms |

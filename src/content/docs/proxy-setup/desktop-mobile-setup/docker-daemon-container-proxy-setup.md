@@ -17,6 +17,8 @@ related:
   - "embedding-proxy-in-application-code"
 ---
 
+For `docker pull`, set the proxy on the daemon (`/etc/docker/daemon.json` on Linux, or the Proxies screen in Docker Desktop). For containers and builds, set it in `~/.docker/config.json` or pass `--env` and `--build-arg`, because they do not use the daemon's proxy setting.
+
 Exporting `HTTP_PROXY` in your terminal does nothing when you run `docker pull alpine`. The `docker` CLI merely sends an API call over a local socket to the background `dockerd` service, which runs in its own service environment. Meanwhile, a running container has its own isolated environment variables, and `docker build` has build-stage rules of its own.
 
 Treat Docker proxy configuration as three separate scopes so you only route what you intend through an enterprise gateway or a static residential (ISP) endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=docker-daemon-container-proxy-setup):
@@ -118,8 +120,13 @@ Keep two behaviors in mind with `~/.docker/config.json`:
 1. It applies only to **newly created** containers and builds; already-running containers keep their startup environment.
 2. Variables injected from `config.json` are stored in cleartext inside each container's inspection metadata and survive `docker commit`, so prefer per-run `--env` or secret-mounted app configuration when handling production credentials.
 
-## Common failures
+## Common errors
 
-- **Container cannot reach `127.0.0.1:8080` proxy running on the Docker host.** Inside a bridge-networked container, `127.0.0.1` refers to the container itself, not your host workstation. Bind the host proxy to the Docker bridge IP or use `host.docker.internal` (adding `--add-host=host.docker.internal:host-gateway` on Linux Engine).
-- **Microservices inside one Compose stack fail with HTTP `502` or `503` from the proxy.** One container tried to call `http://backend:8000` through the external proxy because `backend` was missing from `NO_PROXY` / `no_proxy`. Add Compose service hostnames and internal bridge CIDR blocks to `NO_PROXY`.
-- **`https_proxy` prefixed with `https://` causes TLS handshake errors.** Unless your proxy server itself terminates TLS on its listening port, both `HTTP_PROXY` and `HTTPS_PROXY` should start with `http://`; clients still use `CONNECT` to tunnel end-to-end TLS to `https://` targets.
+| Symptom or error | Cause | Fix |
+|---|---|---|
+| `docker pull` ignores the proxy exported in your shell | The daemon, not your shell, fetches images | Configure `daemon.json` or a systemd drop-in and restart Docker |
+| `daemon.json` proxy has no effect on macOS or Windows | Docker Desktop ignores it | Set it under **Settings > Resources > Proxies** |
+| systemd drop-in variables are not applied | `daemon.json` proxy settings take precedence, or systemd was not reloaded | Keep one method; run `systemctl daemon-reload` and restart |
+| Password with `#` or other special characters breaks in a drop-in | systemd treats `%` specially | URL-encode the character and double the percent sign, for example `%%23` |
+| Container cannot reach a proxy on `127.0.0.1` | That address is the container itself | Use `host.docker.internal`, with `--add-host=host.docker.internal:host-gateway` on Linux |
+| Calls between Compose services return 502 or 503 | Service names are being sent to the proxy | Add them to `NO_PROXY` and `no_proxy` |

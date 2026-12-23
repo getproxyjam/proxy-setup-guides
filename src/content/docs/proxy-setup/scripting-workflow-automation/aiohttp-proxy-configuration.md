@@ -5,7 +5,7 @@ section: "scripting-workflow-automation"
 slug: "proxy-setup/scripting-workflow-automation/aiohttp-proxy-configuration"
 primary_keyword: "aiohttp proxy"
 search_intent: "informational"
-last_reviewed: "2026-12-21"
+last_reviewed: "2026-12-23"
 sources:
   - "https://docs.aiohttp.org/en/stable/client_advanced.html"
   - "https://docs.aiohttp.org/en/stable/client_reference.html"
@@ -47,7 +47,9 @@ async def main():
 asyncio.run(main())
 ```
 
-This guide targets aiohttp 3.14.5 and aiohttp-socks 0.12.0, the latest releases on PyPI when it was reviewed. Everything runs on asyncio, so use it inside `async def` functions.
+Everything runs on asyncio, so use it inside `async def` functions.
+
+Tested on 2026-12-23: aiohttp 3.14.5 and aiohttp-socks 0.12.0 on Python 3.14.11 (python:3.14.11-slim), against a local authenticated test proxy.
 
 ## Which authentication style to use
 
@@ -102,6 +104,7 @@ pip install aiohttp-socks
 ```
 
 ```python
+import asyncio
 import os
 import aiohttp
 from aiohttp_socks import ProxyConnector
@@ -109,17 +112,19 @@ from aiohttp_socks import ProxyConnector
 user = os.environ["PROXY_USER"]
 password = os.environ["PROXY_PASS"]
 
-connector = ProxyConnector.from_url(
-    f"socks5://{user}:{password}@proxy.example.com:1080"
-)
 
 async def main():
+    connector = ProxyConnector.from_url(
+        f"socks5://{user}:{password}@proxy.example.com:1080"
+    )
     async with aiohttp.ClientSession(connector=connector) as session:
         async with session.get("https://api.ipify.org") as resp:
             print(await resp.text())
+
+asyncio.run(main())
 ```
 
-Its README says the connector supports SOCKS4(a), SOCKS5(h) and HTTP (CONNECT), and that `rdns` (remote DNS) defaults to true for SOCKS5. Do not also pass `proxy=` to the same session: the connector already decides the route.
+Its README says the connector supports SOCKS4(a), SOCKS5(h) and HTTP (CONNECT), and that `rdns` (remote DNS) defaults to true for SOCKS5. Create the connector inside a coroutine; at module level it raises `RuntimeError: no running event loop`. Do not also pass `proxy=` to the same session: the connector already decides the route.
 
 ## Reuse the session and set timeouts
 
@@ -149,8 +154,14 @@ Call it once with `proxy=PROXY, proxy_headers=headers` and once without. Identic
 
 ## Common errors
 
-- `aiohttp.ClientHttpProxyError: 407, message='Proxy Authentication Required'`: wrong credentials, or the header was not sent. Confirm `proxy_headers` is on the same call or session as `proxy`.
-- `aiohttp.ClientProxyConnectionError: Cannot connect to host proxy.example.com:8080 ssl:default [...]`: the proxy host or port is unreachable from your machine. Test the port with another tool first.
-- `python_socks._errors.ProxyConnectionError: Couldn't connect to proxy ...`: the same problem on the SOCKS5 route (`aiohttp-socks`).
-- `DeprecationWarning: The 'proxy_auth' parameter is deprecated and will be removed in v4`: switch to `proxy_headers` with `encode_basic_auth`.
-- `TimeoutError` after a long wait: lower the `ClientTimeout` values and check the proxy endpoint before blaming the target.
+| Error | Cause | Fix |
+|---|---|---|
+| `aiohttp.client_exceptions.ClientHttpProxyError: 407, message='Proxy Authentication Required'` | Wrong credentials, or the header was not sent. A plain `http://` target returns status 407 instead. | Pass `proxy_headers` on the same call as `proxy`. |
+| `ClientProxyConnectionError: Cannot connect to host proxy.example.com:8081 ssl:default [...]` | The proxy host or port is unreachable. | Check the port. |
+| `ClientConnectorSSLError: ... [SSL: WRONG_VERSION_NUMBER]` | `https://` proxy URL on a plain HTTP port. | Use `http://`. |
+| `aiohttp.client_exceptions.ServerDisconnectedError: Server disconnected` | A SOCKS5 port given to `proxy=`. | Use the `aiohttp-socks` connector or the HTTP port. |
+| `aiohttp_socks._errors.ProxyError: Username and password authentication failure` | Wrong SOCKS5 login. | Check the credentials. |
+| `aiohttp_socks._errors.ProxyConnectionError: [Errno 111] Couldn't connect to proxy proxy.example.com:8081 [...]` | Closed SOCKS5 port. | Check the port. |
+| `TimeoutError` | Among other causes, `socks5://` pointed at an HTTP port. | Check scheme and port before blaming the target. |
+| `ClientConnectorDNSError: Cannot connect to host api.ipify.org:443 ...` | The proxy was not applied: environment variables are ignored without `trust_env=True`. | Pass `proxy=` or `trust_env=True`. |
+| `DeprecationWarning: The 'proxy_auth' parameter is deprecated and will be removed in v4` | Old authentication style. | Use `proxy_headers` with `encode_basic_auth`. |

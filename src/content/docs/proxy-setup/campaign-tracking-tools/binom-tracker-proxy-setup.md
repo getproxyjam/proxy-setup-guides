@@ -64,13 +64,17 @@ Binom Protect, available in v2, includes VPN and proxy detection and datacenter 
 
 When validating a campaign, read the clicklog entry to see which tags were applied. If your own test clicks are flagged, inspect the rule configuration rather than disabling protection blindly, and keep detection enabled for real visitor traffic.
 
-## Verification and troubleshooting
+## Common errors
 
-- **Proxy check fails in Binom v1.** Test the same host, port, protocol, and credentials with curl or another client from the tracker server itself. The server must be able to reach the proxy, and the provider must permit that server IP.
-- **Account sync returns authorization errors.** The proxy may be rejecting requests or the ad platform may be challenging the login. Verify the proxy independently and review the platform's developer documentation.
-- **Wrong protocol selected.** An HTTP proxy should not be entered as SOCKS5 or the reverse. Match the provider's documentation exactly.
-- **Mobile proxy stalls.** Mobile endpoints that change IP on a schedule can create gaps in integration calls because of the timing limits Binom documents. Use a stable static endpoint.
-- **v2 has no proxy menu.** That is expected. Configure the proxy in your browser or test client instead.
+| Symptom | Cause | Fix |
+|---|---|---|
+| The proxy check fails in Binom v1 | The tracker server cannot reach the endpoint, the details are wrong, or the provider does not permit that server's IP | Test the same values with `curl` from the tracker server itself |
+| The check reports inactive on a demo install although the proxy works | Demo installs may report it that way | Verify independently before changing the entry |
+| Account sync returns authorization errors | The proxy rejects the requests or the ad platform is challenging the login | Test the proxy on its own, then review the platform's developer documentation |
+| The saved entry does not connect | HTTP was entered as SOCKS5 or the reverse | Match the protocol issued for that port |
+| Integration calls have gaps on a mobile proxy | The timing limits on IP changes that Binom documents for mobile plans | Use a static endpoint for this path |
+| There is no proxy menu | The installation runs Binom v2, which does not have that outgoing form | Check the version and set the proxy in your browser or test client |
+| Your own test clicks go to the bot path | Binom Protect tags the test connection as VPN, proxy, or datacenter and a rule acts on it | Read the tags in the clicklog and review the rule, keeping detection on for real traffic |
 
 ## FAQ
 

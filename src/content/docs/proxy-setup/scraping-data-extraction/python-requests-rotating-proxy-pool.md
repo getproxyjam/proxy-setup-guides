@@ -86,6 +86,8 @@ class ProxyPool:
         }
 ```
 
+When every proxy is cooling down, `acquire()` waits for the earliest release, so a list of dead proxies can stall a run for several cooldown periods. Set a shorter `cooldown_seconds`, or raise an error there instead of sleeping if your job must fail fast.
+
 The recursive acquire pattern is fine for small pools, but add a maximum wait or raise an exception in production so a worker does not sleep indefinitely during an outage.
 
 ## Fetch with rotation and retries
@@ -131,9 +133,11 @@ Creating a new `Session` per attempt costs a TLS handshake but avoids inheriting
 
 ## Distinguish proxy failures from target failures
 
-A 407 response means the proxy rejected authentication. A 403 or 429 usually comes from the target, but a bad proxy IP reputation can also produce 403. Keep these signals separate in logs:
+A 407 response means the proxy rejected authentication. A 403 or 429 usually comes from the target, but a bad proxy IP reputation can also produce 403. Keep these signals separate in logs.
 
-| Signal | Likely cause | Action |
+## Common errors
+
+| Symptom or error | Cause | Fix |
 |---|---|---|
 | `ProxyError` | Cannot reach proxy or tunnel | Cool down proxy, check endpoint status |
 | HTTP 407 | Wrong proxy credentials or expired plan | Stop rotating; fix credentials first |

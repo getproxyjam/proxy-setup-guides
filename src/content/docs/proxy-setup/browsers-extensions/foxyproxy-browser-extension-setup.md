@@ -7,6 +7,9 @@ primary_keyword: "foxyproxy chrome"
 search_intent: "informational"
 last_reviewed: "2026-12-18"
 sources:
+  - "https://github.com/foxyproxy/browser-extension/blob/master/src/content/help.html"
+  - "https://github.com/foxyproxy/browser-extension/blob/master/src/_locales/en/messages.json"
+  - "https://chromium.googlesource.com/chromium/src/+/HEAD/net/base/net_error_list.h"
   - "https://github.com/foxyproxy/browser-extension"
   - "https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/proxy"
   - "https://chromium.googlesource.com/chromium/src/+/HEAD/net/docs/proxy.md"
@@ -17,6 +20,8 @@ related:
   - "switchyomega-zeroomega-browser-profiles"
   - "choosing-browser-proxy-extension"
 ---
+
+To set up FoxyProxy, install the extension, open **Options > Proxies**, click **Add**, enter the proxy type, hostname, port and credentials, save, then select the proxy from the toolbar icon. In Firefox you must also allow the extension to run in private windows, and in Chrome a username and password work with HTTP and HTTPS proxies, not SOCKS5.
 
 FoxyProxy lets you route Chrome, Edge, Brave, or Firefox through one or more proxy servers without changing your operating system's network settings. Version 8 and version 9 share a rewritten Manifest V3 codebase across Chromium browsers and Firefox, so the interface looks nearly identical in both, even though the underlying browser APIs behave differently under the hood.
 
@@ -42,6 +47,11 @@ In Google Chrome, if your endpoint uses username and password authentication, se
 
 ## Add a proxy endpoint in FoxyProxy v8/v9
 
+Install FoxyProxy from [Mozilla Add-ons](https://addons.mozilla.org/en-US/firefox/addon/foxyproxy-standard/) or the Chrome Web Store, and check the publisher before you accept the permissions. Then allow private windows:
+
+- **Firefox:** open `about:addons`, select FoxyProxy and allow **Run in Private Windows**. Firefox requires this for any extension that changes proxy settings, and FoxyProxy shows an alert until it is granted.
+- **Chrome:** enable **Allow in Incognito** on the extension's details page only if incognito windows must use the proxy.
+
 1. Click the FoxyProxy toolbar icon and open **Options**.
 2. Go to the **Proxies** tab and click **Add**.
 3. Fill in the server metadata and connection details:
@@ -50,7 +60,9 @@ In Google Chrome, if your endpoint uses username and password authentication, se
    - **Hostname / IP Address and Port:** enter the host and port from your provider dashboard without `http://` prefixes or trailing slashes.
    - **Username and Password:** fill in your proxy credentials, or leave both blank when using IP allowlisting.
    - **Proxy DNS (Firefox SOCKS5):** keep remote DNS enabled so Firefox sends hostnames through the SOCKS5 tunnel instead of querying your local ISP resolver.
-4. Click **Save**.
+4. Click **Save**. Edits are not applied until you save.
+
+![FoxyProxy Proxies tab in Firefox with an HTTP proxy titled US-ISP-QA, host 203.0.113.10, port 8080, user proxy_user and a masked password](../../../../assets/screenshots/foxyproxy-add-proxy.png)
 
 Avoid installing two proxy extensions in the same browser profile at the same time. Whichever extension claims `chrome.proxy.settings` last silently overrides the other and makes troubleshooting confusing.
 
@@ -65,7 +77,11 @@ To route only selected sites through an endpoint:
    - **Host-only wildcard:** paying attention to the pattern type selector (`Wildcard` vs `RegEx`) prevents accidental mismatches where dots or asterisks are read literally.
 2. Add **Exclude** (blacklist) patterns for hosts inside that domain that should never use this proxy, or for local subnets if you write broad wildcard rules.
 3. Open the **Pattern Tester** tab in Options, paste three or four real target URLs (including subdomain and query-string variations), and confirm which proxy rule wins before browsing.
-4. Click the FoxyProxy icon in the browser toolbar and select **Proxy by Patterns**. Unmatched URLs fall back to a direct connection unless you place a catch-all pattern at the bottom of your proxy order.
+4. Click the FoxyProxy icon in the browser toolbar and select **Proxy by Patterns**. Proxies are checked in list order: a matching Exclude pattern skips that proxy, a matching Include pattern uses it, and a URL that matches nothing connects directly. The **Proxy by Patterns** entry appears only when at least one Include pattern exists.
+
+![FoxyProxy proxy entry with an Include wildcard pattern for subdomains of example.com under Proxy by Patterns](../../../../assets/screenshots/foxyproxy-proxy-by-patterns.png)
+
+![FoxyProxy toolbar popup in Firefox listing Disable, Proxy by Patterns and the US-ISP-QA proxy](../../../../assets/screenshots/foxyproxy-toolbar-popup.png)
 
 ## Bulk import and JSON backup safety
 
@@ -83,9 +99,13 @@ Treat exported FoxyProxy JSON files as secrets. They contain your proxy username
 3. When testing **Proxy by Patterns**, open both a matched URL and an unmatched IP-echo URL side by side to verify that unmatched traffic still uses your direct network.
 4. Optional permissions: FoxyProxy v8+ keeps browsing-data deletion and WebRTC IP handling behind optional browser permissions. If you click **Limit WebRTC** or **Delete Browsing Data** inside FoxyProxy, the browser prompts once to grant that specific permission.
 
-## Troubleshooting
+## Common errors
 
-- **Repeated browser sign-in popups on Chrome.** Verify the username and password in **Options > Proxies** for trailing whitespace, and confirm that the extension has host permissions enabled (`Allow on all sites`) in `chrome://extensions` so its authentication listener can answer `407` challenges.
-- **`ERR_SOCKS_CONNECTION_FAILED` in Chrome while the same proxy works in Firefox.** You configured an authenticated SOCKS5 proxy in Chrome. Switch the entry in FoxyProxy to the provider's HTTP port or enable IP allowlisting for the SOCKS5 port.
-- **Extension set to Disable, yet Chrome still uses a proxy.** Selecting **Disable** in FoxyProxy hands control back to browser/system defaults; it does not erase an OS-level proxy configured in Windows or macOS settings.
-- **Patterns never trigger.** Check the toolbar popup mode. Clicking a proxy's name puts FoxyProxy into global single-proxy mode; switch the popup radio button to **Proxy by Patterns** and test the exact URL (including `https://`) in the **Pattern Tester** tab.
+| Symptom or error | Cause | Fix |
+|---|---|---|
+| Firefox alerts that private browsing permission is required for proxy settings | FoxyProxy is not allowed to run in private windows | `about:addons` > FoxyProxy > allow **Run in Private Windows**, then select the proxy again |
+| `ERR_SOCKS_CONNECTION_FAILED` in Chrome while the same proxy works in Firefox | The entry is SOCKS5 with a username and password, which Chrome cannot send | Switch the entry to the provider's HTTP port, or use IP allowlisting if your provider offers it |
+| Chrome keeps asking for the proxy username and password | Stored credentials are wrong, or the extension lacks site access to answer the challenge | Retype both fields without spaces and set the extension's site access to all sites in `chrome://extensions` |
+| Toolbar icon is grey | Another extension controls the proxy setting | Disable the other proxy or VPN extension |
+| Patterns never apply, or there is no **Proxy by Patterns** menu entry | A single proxy is selected, or no Include pattern is saved | Add an Include pattern, save, select **Proxy by Patterns** and check the URL in **Pattern Tester** |
+| **Disable** is selected but traffic still uses a proxy | Disable hands control back to the browser, which may follow a system proxy | Check the proxy settings of Firefox, Windows or macOS |

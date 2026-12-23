@@ -5,7 +5,7 @@ section: "scripting-workflow-automation"
 slug: "proxy-setup/scripting-workflow-automation/go-net-http-proxy-configuration"
 primary_keyword: "golang proxy"
 search_intent: "informational"
-last_reviewed: "2026-12-21"
+last_reviewed: "2026-12-23"
 sources:
   - "https://pkg.go.dev/net/http"
   - "https://pkg.go.dev/golang.org/x/net/proxy"
@@ -55,6 +55,8 @@ func main() {
 ```
 
 Run it with `PROXY_USER=... PROXY_PASS=... go run .`. The printed address should be the proxy's exit IP, for example the one shown for a [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=go-net-http-proxy-configuration) static residential proxy. ProxyJam static residential proxies support HTTP and SOCKS5, so either URL scheme below applies.
+
+Tested on 2026-12-23: Go 1.27.5 (golang:1.27.5), against a local authenticated test proxy.
 
 ## How Transport.Proxy works
 
@@ -110,9 +112,14 @@ Compare two requests: one with the proxy transport and one with `&http.Client{}`
 
 ## Common errors
 
-- **`proxyconnect tcp: dial tcp ...: connect: connection refused`**: nothing is listening on the proxy host and port, or a firewall blocks it. Check the port and the protocol (HTTP and SOCKS5 usually use different ports).
-- **`Proxy Authentication Required`**: the proxy answered the `CONNECT` with HTTP 407. Verify the username and password, and build the URL with `url.UserPassword` so characters such as `@` and `:` are escaped correctly.
-- **A TLS handshake error while talking to the proxy**: you may have used `https://` for a proxy port that speaks plain HTTP. Try the `http` scheme.
-- **The request ignores the proxy**: the host is `localhost`, it matches `NO_PROXY`, or the transport has its own `Proxy` setting.
+| Error | Cause | Fix |
+|---|---|---|
+| `proxyconnect tcp: dial tcp ...: connect: connection refused` | Nothing is listening on that proxy host and port. With a `socks5://` URL, a closed port gives the same text. | Check the port; HTTP and SOCKS5 usually use different ones. |
+| `Get "https://api.ipify.org": Proxy Authentication Required` | The proxy rejected the `CONNECT` login. A plain `http://` target returns status `407 Proxy Authentication Required` with no error instead. | Check the credentials and build the URL with `url.UserPassword`. |
+| `socks connect tcp ...->api.ipify.org:443: username/password authentication failed` | Wrong SOCKS5 login. | Check the SOCKS5 username and password. |
+| `proxyconnect tcp: tls: first record does not look like a TLS handshake` | `https://` scheme on a port that speaks plain HTTP. | Use `http://`. |
+| `Get "https://api.ipify.org": unexpected EOF` | `http://` scheme pointed at a SOCKS5 port. | Use `socks5://` or the HTTP port. |
+| `context deadline exceeded (Client.Timeout exceeded while awaiting headers)` | Seen with `socks5://` pointed at an HTTP port. | Match the scheme to the port. |
+| The request ignores the proxy | The host is `localhost`, it matches `NO_PROXY`, or the transport has its own `Proxy` setting. | Check those three in order. |
 
 Keep request rates reasonable and follow each target site's terms. A proxy is a routing tool; it does not guarantee access, anonymity, or any particular outcome.

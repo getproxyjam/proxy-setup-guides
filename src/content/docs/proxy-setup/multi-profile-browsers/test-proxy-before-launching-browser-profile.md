@@ -16,6 +16,8 @@ related:
   - "prevent-webrtc-dns-leaks-browser-profiles"
 ---
 
+Before launching, send a request through the exact endpoint with `curl` and confirm it connects, authenticates, and returns the expected IP. Then open the profile and check exit IP, DNS resolver, WebRTC, and IPv6 before visiting any working site.
+
 Launching a profile is a commitment. The browser starts, extensions may run background requests, and the first page load can set cookies or trigger a login challenge. If the proxy is misconfigured, those requests can leave from the wrong address or fail in ways that are harder to undo inside a saved profile. A short preflight routine catches most problems while the profile is still fresh.
 
 ## What a preflight needs to prove
@@ -74,16 +76,16 @@ WebRTC can gather network candidates through STUN servers independently of the p
 
 IPv6 deserves its own check. A machine with IPv6 connectivity can sometimes reach a dual-stack site over IPv6 without using an IPv4 proxy. If the profile does not tunnel IPv6, either disable IPv6 on the relevant interface at the operating system level or use a proxy path that handles IPv6. Confirm with an IPv6-capable echo page.
 
-## Interpret the results in one table
+## Common errors
 
-| Observation | Likely meaning | Next step |
+| Symptom | Cause | Fix |
 |---|---|---|
-| `curl` works, profile fails | Field differs from command, or profile saved stale value | Re-enter protocol, host, port, credentials |
-| `407` from proxy | Bad credentials or not allowlisted | Recheck dashboard credentials and machine IP |
-| Connection timeout | Gateway unreachable, port blocked, or endpoint down | Test with `nc`, check provider status and firewall |
-| Echo shows local IP | Proxy bypassed or profile launched without it | Confirm profile selection and bypass rules |
-| Echo country differs | Wrong endpoint or rotating exit | Verify mapping in dashboard |
-| WebRTC shows local IP | UDP path bypasses proxy | Disable WebRTC or fix UDP routing |
+| `curl` works but the profile fails | A field differs from the command, or a stale value is saved | Enter protocol, host, port, and credentials again |
+| The proxy answers 407 | Bad credentials, or the machine is not allowlisted | Check the dashboard values and the machine's public IP |
+| The connection times out | Gateway unreachable, port blocked, or endpoint down | Test with `nc`, then check provider status and the firewall |
+| The echo page shows your own address | The proxy is bypassed or the profile launched without it | Confirm the selected profile and its bypass rules |
+| The country differs from the dashboard | Wrong endpoint, rotating exit, or a location database that disagrees | Compare the IP itself first, then the assignment |
+| A WebRTC test shows your local or direct address | A UDP path goes around the proxy | Restrict or disable WebRTC and test again |
 
 ## Make it a habit
 

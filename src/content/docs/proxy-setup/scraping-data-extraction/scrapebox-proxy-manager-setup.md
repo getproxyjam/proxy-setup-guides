@@ -16,6 +16,8 @@ related:
   - "screaming-frog-seo-spider-proxy-setup"
 ---
 
+To add proxies to Scrapebox, paste one `host:port` or `host:port:username:password` line per proxy, open **Manage**, mark any SOCKS entries, run **Test Proxies**, save the working list and tick **Use Proxies**.
+
 Scrapebox is a Windows desktop tool for search engine harvesting, URL collection, and related SEO tasks. Its proxy handling is built around a plain-text proxy list and a dedicated Proxy Manager window. Once you understand how the list is parsed, where SOCKS flags live, and what each test column means, most "proxies not working" reports resolve to a formatting or toggle mistake.
 
 This guide walks through preparing endpoints from a provider such as ProxyJam, loading them into Scrapebox, testing them, and choosing connection settings that avoid throttling.
@@ -76,23 +78,16 @@ Connection settings live under **Settings > Connections, Timeout and Other Setti
 
 If you use a rotating gateway that presents one line but changes exit IP behind it, untick automatic removal of failed proxies. A single slow response would otherwise remove your only line for the rest of the session. The tester shows one row per loaded line, so its result is a snapshot of one exit, not the whole pool.
 
-## Common errors and fixes
+## Common errors
 
-**No Proxies enabled in harvester status.** The Use Proxies box is unticked or the main proxy list is empty. Load the list, tick the box, and restart the harvest.
-
-**Every line times out.** Check protocol and port against provider documentation. A SOCKS endpoint tested as HTTP fails consistently. Verify the same line with curl from the host machine:
-
-```bash
-curl -x http://proxy.example.com:10000 -U "user123:pass456" --max-time 20 https://api.ipify.org
-```
-
-**HTTP 407 or authentication failure.** The username or password is wrong, the provider's billing period ended, or the list is using the two-field format when credentials are required. Confirm the account is active in the dashboard.
-
-**Google test fails while the custom test passes.** Google is showing a consent or CAPTCHA page to that exit IP. This is a rate or reputation issue at the search engine, not a broken proxy. Lower connections, increase pauses, or use a larger static endpoint pool.
-
-**Half of a mixed list fails.** SOCKS entries were not flagged, or HTTP entries were flagged as SOCKS. Check the S column and re-run the test.
-
-**Harvest stalls after several minutes.** Too many connections share too few endpoints, or timeouts are too short. Reduce connections per proxy and keep the pool sized to the thread count.
+| Symptom or error | Cause | Fix |
+|---|---|---|
+| Harvester status shows no proxies enabled | **Use Proxies** is unticked or the list is empty | Load the list and tick the box |
+| Every line times out | Wrong protocol or port | Test one line with curl: `curl -x http://host:port -U user:pass https://api.ipify.org` |
+| HTTP 407 or authentication failure | Wrong login, expired plan, or a two-field line where a login is needed | Use the four-field layout and check the account |
+| Google test fails but the custom test passes | Google shows a consent or CAPTCHA page to that address | Lower connections and add pauses |
+| Half of a mixed list fails | SOCKS and HTTP entries are flagged wrongly | Correct the SOCKS flags and retest |
+| Harvest stalls after a few minutes | Too many connections for too few proxies, or short timeouts | Reduce connections and raise the timeout |
 
 ## FAQ
 

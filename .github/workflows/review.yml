@@ -1,0 +1,19 @@
+name: Quarterly guide review
+
+on:
+  schedule:
+    - cron: '0 9 1 1,4,7,10 *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/review.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}

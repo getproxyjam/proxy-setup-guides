@@ -44,12 +44,16 @@ Most sites key a session to a cookie, not to the IP address, so a proxy change d
 
 When a site rejects the new address, return to the old endpoint and confirm the session still works. If you must move the account to the new address, sign out cleanly from the old session, sign in through the new endpoint, and complete any verification the site requests. Record the new address next to the profile so the next change is easier.
 
-## Common mistakes
+## Common errors
 
-- Editing the proxy while the profile is open, then testing without relaunching.
-- Leaving the old protocol selected after changing from an HTTP proxy to SOCKS5.
-- Forgetting a custom bypass list that still sends a partner domain direct.
-- Copying a profile folder while the browser is running and restoring a corrupted copy later.
+| Symptom | Cause | Fix |
+|---|---|---|
+| The old address still appears after saving | The profile process never stopped and kept the previous route | Close it fully, confirm the stopped status, and relaunch |
+| The old proxy settings come back on the next start | Cloud sync pushed the earlier configuration over your edit | Let sync finish, edit again, and confirm the synced copy changed |
+| A restored copy of the profile is corrupted | The folder was copied while the browser was running | Stop the profile fully before copying it |
+| The connection fails right after the swap | The protocol selector still shows the old endpoint's type | Set protocol and port together from the new endpoint's details |
+| One partner or portal domain still sees the old or local address | A bypass rule written for the previous setup is still in place | Review the bypass list as part of the change |
+| The site asks for a code or ends the session | It ties the login to the network address | Roll back if the work cannot wait, or sign in once through the new endpoint and complete the check |
 
 ## Verification checklist
 

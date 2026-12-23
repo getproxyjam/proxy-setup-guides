@@ -19,6 +19,8 @@ related:
   - "test-proxy-before-launching-browser-profile"
 ---
 
+Use username and password authentication when the machine's public IP can change, as on a laptop or across a team. IP allowlisting, where a provider offers it, suits a server with a fixed egress address and keeps the secret out of the profile.
+
 A proxy gateway can decide whether to serve a request in more than one way. The two you will meet most often with browser profiles are username and password authentication, and IP allowlisting. Both can secure the same endpoint, but they behave differently when you run many profiles, change networks, or share access with a team. Choosing the right method avoids errors that look like proxy downtime but are really authorization failures.
 
 ## How each method works
@@ -86,11 +88,14 @@ Moving from credentials to allowlisting, or the reverse, touches only the authen
 
 Do not remove the old method before the new one is verified. A short overlap window is safer than locking every profile out at once.
 
-## Diagnosing authentication failures
+## Common errors
 
-- **HTTP 407 in a terminal or a proxy test.** The gateway rejected the credentials. Check encoding, hidden whitespace, and whether the endpoint expects allowlisting instead.
-- **Connection refused immediately.** With allowlisting, a non-allowed source may be dropped rather than challenged. Verify the machine's current public IP.
-- **One profile fails, others work.** Compare that profile's username and password with the dashboard. A typo in one stored field is common after cloning.
-- **All profiles fail after moving networks.** The source IP changed or the local firewall blocks outbound proxy ports. Test with a basic TCP connection to the host and port.
+| Symptom | Cause | Fix |
+|---|---|---|
+| A 407 response from the proxy | Wrong or badly encoded credentials, hidden whitespace, or a gateway that expects an allowlisted IP | Re-enter the values in separate fields and check which method is active |
+| The connection is refused with no password challenge | The machine's address is not on the allowlist | Look up the current public IP and compare it with the dashboard |
+| Every profile fails after moving to another network | The source IP changed, or a firewall blocks the proxy port | Update the allowlist or switch to credentials, and test the port |
+| One profile fails while others work | A typo or stale value in that profile's stored credentials | Compare it with the dashboard and save again |
+| A correct password fails only in a connection string | Reserved characters such as `@` or `:` were not percent-encoded | Encode them, or use separate username and password fields |
 
-ProxyJam endpoint credentials and configuration are shown in the dashboard; use the values exactly as issued for [static residential endpoints](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=proxy-authentication-types-browser-profiles) and confirm which authentication method is enabled before changing profile fields in bulk.
+ProxyJam endpoint credentials and configuration are shown in the dashboard; use the values exactly as issued for [static residential endpoints](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=proxy-authentication-types-browser-profiles) before changing profile fields in bulk.

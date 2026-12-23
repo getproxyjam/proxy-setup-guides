@@ -7,6 +7,7 @@ primary_keyword: "phantombuster proxy"
 search_intent: "navigational"
 last_reviewed: "2026-12-16"
 sources:
+  - "https://support.phantombuster.com/hc/en-us/articles/360015109079-How-to-Fix-the-Can-t-Connect-Through-This-Proxy-Error"
   - "https://support.phantombuster.com/hc/en-us/articles/360010769599-How-to-Use-a-Proxy-with-PhantomBuster"
   - "https://support.phantombuster.com/hc/en-us/articles/360015109079-Managing-Issues-With-Your-Proxy-Setup"
   - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=phantombuster-proxy-pool-configuration"
@@ -15,6 +16,8 @@ related:
   - "scrapebox-proxy-manager-setup"
   - "a-parser-proxy-checker-task-setup"
 ---
+
+In PhantomBuster, open a Phantom's **Setup > Advanced settings > Proxies** and choose the built-in proxy, a saved external pool, or a single HTTP address with username and password. External endpoints must use login authentication, because Phantoms run on PhantomBuster's servers.
 
 PhantomBuster runs automations, called Phantoms, on its own cloud servers, so target sites see a PhantomBuster datacenter address unless you attach a proxy. Because proxies are configured per Phantom rather than per subscription plan, you can keep a sales prospecting Phantom on a stable address while giving a local-leads Phantom an endpoint in another country.
 
@@ -100,6 +103,15 @@ PhantomBuster's troubleshooting guide notes that a VPN on the same network can c
 ### 7. Disable the proxy to isolate the fault
 
 If a run still fails without a proxy, the issue is the workflow, the target site, or the session cookie rather than the network path. Compare the run log with a proxy-free run before contacting support.
+
+## Common errors
+
+| Symptom or error | Cause | Fix |
+|---|---|---|
+| `Can't connect through this proxy` | Wrong address, port or login, or the endpoint is inactive | Test with curl, then work through the checks above |
+| The connection error appears at once in single HTTP mode | The port is missing from **Address** | Enter `host:port` |
+| Login fails with a password containing `@` or `#` | PhantomBuster warns these characters can break a Phantom | Use credentials without them |
+| Instagram reports an invalid session cookie | PhantomBuster advises against proxies for Instagram Phantoms | Remove the proxy and reconnect the cookie |
 
 ## Running multiple Phantoms without mixing sessions
 

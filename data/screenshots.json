@@ -1,0 +1,98 @@
+[
+  {
+    "guide": "src/content/docs/proxy-setup/browsers-extensions/firefox-browser-proxy-configuration.md",
+    "file": "src/assets/screenshots/firefox-proxy-settings-location.png",
+    "alt": "Firefox 153 ESR settings under Privacy and security, showing the Proxy settings card with the Configure proxy button",
+    "after_heading": "Configure the Connection Settings dialog"
+  },
+  {
+    "guide": "src/content/docs/proxy-setup/browsers-extensions/firefox-browser-proxy-configuration.md",
+    "file": "src/assets/screenshots/firefox-connection-settings-manual-proxy.png",
+    "alt": "Firefox Connection Settings dialog with manual proxy configuration, HTTP proxy 203.0.113.10 port 8080 and Also use this proxy for HTTPS ticked",
+    "after_heading": "Configure the Connection Settings dialog"
+  },
+  {
+    "guide": "src/content/docs/proxy-setup/browsers-extensions/firefox-browser-proxy-configuration.md",
+    "file": "src/assets/screenshots/firefox-connection-settings-socks5.png",
+    "alt": "Firefox Connection Settings dialog with SOCKS host 203.0.113.10 port 8080, SOCKS v5 selected and Proxy DNS when using SOCKS v5 ticked",
+    "after_heading": "Configure the Connection Settings dialog"
+  },
+  {
+    "guide": "src/content/docs/proxy-setup/browsers-extensions/firefox-browser-proxy-configuration.md",
+    "file": "src/assets/screenshots/firefox-about-config-network-proxy.png",
+    "alt": "Firefox about:config filtered to modified network.proxy preferences for a manual HTTP and HTTPS proxy at 203.0.113.10 port 8080",
+    "after_heading": "Inspect or script preferences with about:config"
+  },
+  {
+    "guide": "src/content/docs/proxy-setup/browsers-extensions/foxyproxy-browser-extension-setup.md",
+    "file": "src/assets/screenshots/foxyproxy-add-proxy.png",
+    "alt": "FoxyProxy Proxies tab in Firefox with an HTTP proxy titled US-ISP-QA, host 203.0.113.10, port 8080, user proxy_user and a masked password",
+    "after_heading": "Add a proxy endpoint in FoxyProxy v8/v9"
+  },
+  {
+    "guide": "src/content/docs/proxy-setup/browsers-extensions/foxyproxy-browser-extension-setup.md",
+    "file": "src/assets/screenshots/foxyproxy-proxy-by-patterns.png",
+    "alt": "FoxyProxy proxy entry with an Include wildcard pattern for subdomains of example.com under Proxy by Patterns",
+    "after_heading": "Route specific domains with Proxy by Patterns"
+  },
+  {
+    "guide": "src/content/docs/proxy-setup/browsers-extensions/foxyproxy-browser-extension-setup.md",
+    "file": "src/assets/screenshots/foxyproxy-toolbar-popup.png",
+    "alt": "FoxyProxy toolbar popup in Firefox listing Disable, Proxy by Patterns and the US-ISP-QA proxy",
+    "after_heading": "Route specific domains with Proxy by Patterns"
+  },
+  {
+    "guide": "src/content/docs/proxy-setup/browsers-extensions/switchyomega-zeroomega-browser-profiles.md",
+    "file": "src/assets/screenshots/zeroomega-new-profile.png",
+    "alt": "ZeroOmega New Profile dialog in Chromium with the name Office ISP US and the Proxy Profile type selected",
+    "after_heading": "Create your first proxy profile"
+  },
+  {
+    "guide": "src/content/docs/proxy-setup/browsers-extensions/switchyomega-zeroomega-browser-profiles.md",
+    "file": "src/assets/screenshots/zeroomega-proxy-profile.png",
+    "alt": "ZeroOmega proxy profile Office ISP US using HTTP, server 203.0.113.10 and port 8080, with a bypass list for localhost",
+    "after_heading": "Create your first proxy profile"
+  },
+  {
+    "guide": "src/content/docs/proxy-setup/browsers-extensions/switchyomega-zeroomega-browser-profiles.md",
+    "file": "src/assets/screenshots/zeroomega-proxy-authentication.png",
+    "alt": "ZeroOmega Proxy Authentication dialog with user name proxy_user and a masked password",
+    "after_heading": "Create your first proxy profile"
+  },
+  {
+    "guide": "src/content/docs/proxy-setup/browsers-extensions/switchyomega-zeroomega-browser-profiles.md",
+    "file": "src/assets/screenshots/zeroomega-auto-switch-rules.png",
+    "alt": "ZeroOmega auto switch rules sending internal.example.com direct, subdomains of example.com to Office ISP US and everything else direct",
+    "after_heading": "Add automatic rules only when they are predictable"
+  },
+  {
+    "guide": "src/content/docs/proxy-setup/browsers-extensions/google-chrome-proxy-configuration.md",
+    "file": "src/assets/screenshots/chromium-settings-system-proxy.png",
+    "alt": "Chromium Settings, System page on Linux with the Open your computer's proxy settings row",
+    "after_heading": "Path 1: System proxy settings from Chrome"
+  },
+  {
+    "guide": "src/content/docs/proxy-setup/browsers-extensions/google-chrome-proxy-configuration.md",
+    "file": "src/assets/screenshots/chromium-net-internals-proxy.png",
+    "alt": "Chromium net-internals Proxy page with the Re-apply settings and Clear bad proxies buttons",
+    "after_heading": "Inspect active state and clear cached bad proxies"
+  },
+  {
+    "guide": "src/content/docs/proxy-setup/browsers-extensions/choosing-browser-proxy-extension.md",
+    "file": "src/assets/screenshots/proxyjam-connector-new-profile.png",
+    "alt": "ProxyJam Connector New profile form in Firefox with HTTP scheme, host 203.0.113.10, port 8080, user proxy_user, a masked password and Remote DNS on",
+    "after_heading": "Configure a proxy profile"
+  },
+  {
+    "guide": "src/content/docs/proxy-setup/traffic-inspection-debugging/mitmproxy-upstream-proxy-setup.md",
+    "file": "src/assets/screenshots/mitmproxy-mitm-it-certificates.png",
+    "alt": "The mitm.it page opened through mitmproxy, offering certificate downloads for Windows, Linux, macOS, iOS and Android",
+    "after_heading": "Step 2: Trust the mitmproxy CA certificate safely"
+  },
+  {
+    "guide": "src/content/docs/proxy-setup/traffic-inspection-debugging/mitmproxy-upstream-proxy-setup.md",
+    "file": "src/assets/screenshots/mitmweb-upstream-flow-list.png",
+    "alt": "mitmweb flow list with HTTP and HTTPS test requests to example domains and the status bar showing upstream mode to 203.0.113.10 port 8080",
+    "after_heading": "Step 3: Verify both halves of the chain"
+  }
+]

@@ -17,6 +17,8 @@ related:
   - "windows-system-proxy-setup"
 ---
 
+On a Galaxy phone, open **Settings > Connections > Wi-Fi**, tap the gear next to your network, open **Advanced options**, set **Proxy** to **Manual**, enter the host and port, and save. It is an HTTP proxy for that network only.
+
 Samsung phones and tablets run One UI on top of Android, so their proxy controls are the same per-network Wi-Fi settings you find on other Android devices, with slightly different labels. There is no global proxy switch for the whole phone: you attach an HTTP proxy to one saved Wi-Fi network, and only apps that respect Android's network proxy setting will use it. This guide walks through the current One UI screens, explains what the setting can and cannot do, and shows how to confirm traffic really leaves through your proxy.
 
 If you are configuring a static residential (ISP) endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=samsung-galaxy-wifi-proxy-setup), keep the proxy host, port, and any credentials from your dashboard nearby before you start.
@@ -58,15 +60,16 @@ Open Chrome or Samsung Internet and visit an IP echo page such as `https://api.i
 
 For a second check, open a site that reports request headers, or watch the provider dashboard if it shows live connection logs. If the address did not change, return to the Wi-Fi detail screen and confirm the proxy is still set to Manual. Some saved networks lose the setting when you tap **Forget network**, when the router changes security mode, or after an Android upgrade resets the profile.
 
-## Troubleshooting common failures
+## Common errors
 
-**Pages fail to load immediately after saving.** The device cannot reach the proxy host or port. Confirm the phone is on Wi-Fi, test the same host and port from a computer on the same network, and check that the provider has not restricted access by IP.
+| Symptom or error | Cause | Fix |
+|---|---|---|
+| Carrier or company phone hides the proxy entry on one network | A device management policy controls that Wi-Fi profile | Ask the administrator for a configuration profile |
+| Pages stop loading right after **Save** | Wrong host or port, or your network's public IP is not accepted by the provider | Test the same values from a computer on that Wi-Fi |
+| 407 or repeated sign-in popup | One UI's Wi-Fi form has no credential fields | Use IP allowlisting if available, or an app that stores credentials |
+| Samsung Internet is proxied but one app is not | The app ignores the Android system proxy | Check its own network settings or use a VPN-based client |
+| Proxy gone after an update or **Forget network** | It was stored with that saved network | Re-enter it on the rejoined network |
 
-**Authentication errors or repeated 407 responses.** The endpoint is asking for credentials that the native Android field cannot send. Switch to an authentication method your provider supports for this device, or use an app that manages the proxy connection and its credentials.
-
-**Wi-Fi works, but one app shows the local IP.** That app is bypassing the system proxy. Check its in-app network settings or use a device-wide VPN client that routes all traffic.
-
-**Captive portal pages stop loading.** A public Wi-Fi login page may be unreachable through the proxy. Add the portal hostname to the bypass list, or set the proxy to None while signing in and re-enable it afterward.
 
 ## ProxyJam example
 

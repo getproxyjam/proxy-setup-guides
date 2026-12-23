@@ -16,6 +16,8 @@ related:
   - "android-wifi-proxy-setup"
 ---
 
+To use a proxy in Viber, open **More > Settings > General > Use proxy server** on a phone, or **Settings > Privacy & Security** on desktop, choose **SOCKS5**, enter host, port, username and password, then restart Viber. The menu has no plain HTTP proxy type.
+
 Viber (Rakuten Viber) has a dedicated proxy screen inside the app on both mobile and desktop. Unlike configuring a proxy at the operating system level, this setting applies only to Viber's own connection and can stay active even when the phone moves between Wi-Fi and cellular data. The supported proxy types are broader than a typical HTTP form: Viber lists SOCKS5 along with several tunneling options such as ShadowSocks, GoQuiet, Cloak, SSH, and SSH with ShadowSocks.
 
 For most users, SOCKS5 is the practical choice because it is a standard protocol and many proxy providers offer it. The rest of this guide focuses on where the settings live, what to enter, and how to tell whether Viber is actually connected through the proxy.
@@ -75,17 +77,14 @@ Viber does not display your public IP inside the app, so verification is a proce
 
 If Viber reconnects with no errors and messages sync, the proxy is likely active. To be certain, try a deliberately incorrect port: Viber should fail to connect. Restore the correct value afterward.
 
-## Troubleshooting
+## Common errors
 
-**Viber stays offline after enabling the proxy.** Confirm the host and port, check that the proxy is reachable from the current network, and verify the username and password. Restart the app fully rather than just returning to the chat list.
-
-**Messages work but calls fail.** Some networks block the UDP ports Viber uses for calls regardless of the proxy, or the proxy is too slow. Check with a different network and a closer endpoint.
-
-**Authentication failures in the proxy log.** The SOCKS5 server rejected the credentials. Re-enter them carefully, watch for leading or trailing spaces pasted from a password manager, and confirm the endpoint is not locked to a different IP allowlist.
-
-**Proxy worked yesterday and stopped today.** The endpoint address may have changed, or a rotating session may have been reassigned. Compare the current dashboard values with the app fields. A static endpoint avoids this class of failure.
-
-**The proxy toggle is greyed out.** The device may be managed by an organization profile that restricts network configuration. Check with the administrator or test on a personal device.
+| Symptom or error | Cause | Fix |
+|---|---|---|
+| Viber stays offline after you turn the proxy on | Wrong host, port or login, or the network blocks the port | Recheck the four fields and restart Viber fully |
+| No HTTP option in the type list | Viber offers SOCKS5 and tunnel types only | Use the SOCKS5 port of your endpoint |
+| Messages arrive but calls fail | The route does not carry call traffic well, or the network blocks it | Try a closer endpoint and another network |
+| The proxy toggle is greyed out | An organization profile manages the device | Ask the administrator or use a personal device |
 
 ## FAQ
 

@@ -16,6 +16,8 @@ related:
   - "a-parser-proxy-checker-task-setup"
 ---
 
+In Screaming Frog SEO Spider, open the proxy panel, enable **Use Proxy Server**, enter the host and port of an HTTP proxy, add credentials if required, and restart the crawl. Test the same endpoint with curl first.
+
 Screaming Frog SEO Spider crawls websites from the machine where it runs. That is fine for a small site owned by your team, but becomes a problem when the target applies geo-restrictions, blocks your office IP, or you need to see pages as a search engine would from another country.
 
 The SEO Spider can send crawl traffic through an HTTP proxy. This guide covers where to configure it, how to validate the connection, and what to check before blaming the proxy for a failed crawl.
@@ -68,16 +70,17 @@ Check redirect behavior too. A chain of redirects costs multiple proxied request
 
 The crawl overview and response code filters help identify what went wrong.
 
-| What you see | Likely cause | Fix |
-|---|---|---|
-| Connection refused or could not connect on every URL | Wrong host or port, firewall, or endpoint offline | Test with curl outside the SEO Spider |
-| HTTP 407 on every URL | Credentials missing, wrong, or not enabled | Re-enter credentials, tick the box, test again |
-| Many 429 or 503 responses | Target rate limiting or proxy pool exhausted | Lower speed and threads, check endpoint traffic |
-| Timeouts on some URLs only | Slow proxy exit or slow target | Raise timeout, reduce concurrency |
-| CAPTCHA or block page for all URLs | Exit IP reputation blocked by target | Switch to a different static endpoint or region |
-| Crawl works with proxy disabled but fails enabled | Proxy path issue | Verify the endpoint with curl and confirm protocol is HTTP |
-
 Screaming Frog's troubleshooting guidance recommends disabling the proxy temporarily when a site will not crawl, which isolates whether the network path is involved. Do that on a one-page test crawl, not on production monitoring.
+
+## Common errors
+
+| Symptom or error | Cause | Fix |
+|---|---|---|
+| Every URL fails to connect | Wrong host or port, firewall, or endpoint offline | Test with curl outside the SEO Spider |
+| HTTP 407 on every URL | Credentials missing, wrong or not enabled | Tick **Use Proxy Credentials** and retype them |
+| Many 429 or 503 responses | The target is rate limiting | Lower speed and threads |
+| Timeouts on some URLs only | Slow exit or slow site | Raise the timeout and reduce concurrency |
+| Every URL returns a block or CAPTCHA page | The site refuses requests from this address | Slow down, check the site's terms and ask the owner to allow your crawl |
 
 ## Rendering JavaScript pages through a proxy
 

@@ -20,6 +20,8 @@ related:
   - "fix-proxy-connection-errors-browser-profiles"
 ---
 
+To reduce leaks, restrict or disable WebRTC in the profile, send hostnames to the proxy for resolution, and block or route IPv6. A setting alone is not proof, so test the page IP, WebRTC candidates, DNS resolver, and IPv6 inside the launched profile.
+
 A profile can look correctly proxied while still revealing something about the local machine. The page travels through the proxy, but background browser features may open their own network paths. WebRTC can gather network candidates independently, DNS lookups can go to a local resolver in some configurations, and IPv6 can bypass an IPv4-only tunnel. These are normal browser behaviors that become a problem when the profile is supposed to present one consistent network identity.
 
 This guide covers each leak path, the profile settings that affect it, and how to test the result. Profile managers differ in their controls, so treat menu names as examples and verify behavior with the tests below rather than trusting a checkbox label.
@@ -28,7 +30,7 @@ This guide covers each leak path, the profile settings that affect it, and how t
 
 WebRTC is a browser API for real-time audio and video. To establish a peer-to-peer connection, it uses STUN servers to discover which public address the client is reachable on, and it can also report local network candidates. Those discovery requests do not always follow the same proxy rules as normal HTTP requests. Depending on the browser, the proxy configuration, and the type of proxy, STUN traffic over UDP may go directly to the internet or may reveal the local host address in a candidate list.
 
-An IP echo page can show the proxy address while a WebRTC test shows the machine's ISP address or a local `192.168.x.x` address. In a multi-profile browser, WebRTC handling is often a per-profile setting such as disabling WebRTC, setting a spoofed public IP, or blocking. Disable or block WebRTC for profiles that do not need real-time calls. Where it is needed, verify the public candidate matches the proxy exit and local candidates do not expose the real LAN.
+An IP echo page can show the proxy address while a WebRTC test shows the machine's ISP address or a local `192.168.x.x` address. In a multi-profile browser, WebRTC handling is often a per-profile setting such as disabling WebRTC, substituting the reported public IP, or blocking. Disable or block WebRTC for profiles that do not need real-time calls. Where it is needed, verify the public candidate matches the proxy exit and local candidates do not expose the real LAN.
 
 ## How DNS can bypass the proxy
 
@@ -60,7 +62,17 @@ SOCKS5 relayed UDP requires provider support for `UDP ASSOCIATE`. Where it is un
 
 ## Verify the proxy exit with an independent source
 
-After closing leaks, verify that the public address matches your provider dashboard and stays consistent over several minutes. With static residential endpoints from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=prevent-webrtc-dns-leaks-browser-profiles), the expected address is fixed, so anything else in a leak test (other than a private candidate address) is a finding. Review [pricing](https://proxyjam.com/pricing/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=prevent-webrtc-dns-leaks-browser-profiles) if your profiles require IPv6 or specific regional exits.
+After closing leaks, verify that the public address matches your provider dashboard and stays consistent over several minutes. With static residential endpoints from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=prevent-webrtc-dns-leaks-browser-profiles), the expected address is fixed, so anything else in a leak test (other than a private candidate address) is a finding. Review [pricing](https://proxyjam.com/pricing/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=prevent-webrtc-dns-leaks-browser-profiles) if your profiles require specific regional exits.
+
+## Common errors
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| The IP page shows the proxy but the WebRTC test shows your ISP address | STUN traffic over UDP goes outside the proxy | Disable WebRTC or restrict it to proxied traffic, then relaunch |
+| A private LAN address is listed as a candidate | Local host candidates are being exposed | Change the profile's WebRTC policy and run the test again |
+| The resolver test names your local ISP | SOCKS5 resolves locally, or prefetching or a PAC file looks up names outside the tunnel | Use remote resolution where offered and turn off DNS prefetch |
+| An IPv6 test shows your own address | The browser reaches IPv6 sites directly around an IPv4-only proxy path | Disable or block IPv6, or use a proxy path that documents IPv6 support |
+| Results were clean once and leak later | A browser update, extension, or edit changed the policy | Repeat all four tests after every change and relaunch |
 
 ## Quick audit
 

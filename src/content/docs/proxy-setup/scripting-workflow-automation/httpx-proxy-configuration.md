@@ -5,7 +5,7 @@ section: "scripting-workflow-automation"
 slug: "proxy-setup/scripting-workflow-automation/httpx-proxy-configuration"
 primary_keyword: "httpx proxy"
 search_intent: "informational"
-last_reviewed: "2026-12-21"
+last_reviewed: "2026-12-23"
 sources:
   - "https://www.python-httpx.org/advanced/proxies/"
   - "https://www.python-httpx.org/environment_variables/"
@@ -36,7 +36,9 @@ with httpx.Client(proxy=proxy_url) as client:
     print(client.get("https://api.ipify.org?format=json").json())
 ```
 
-The examples below were written against HTTPX 0.29.0, the latest release on PyPI at the time of review. HTTPX is still a pre-1.0 library, so pin the version in your project and re-read the release notes before upgrading.
+HTTPX is still a pre-1.0 library, so pin the version in your project and re-read the release notes before upgrading.
+
+Tested on 2026-12-23: HTTPX 0.29.0 with socksio 1.0.0 on Python 3.14.11 (python:3.14.11-slim), against a local authenticated test proxy.
 
 ## The proxy argument replaces proxies
 
@@ -46,7 +48,7 @@ The same `proxy=` keyword works on the top-level helpers, so `httpx.get(url, pro
 
 ## Keep credentials out of the source file
 
-Proxy credentials go in the `userinfo` part of the proxy URL. Read them from environment variables, as above, and percent-encode them with `urllib.parse.quote(..., safe="")`. Without that, a password containing `@`, `:` or `/` silently breaks the URL parsing.
+Proxy credentials go in the `userinfo` part of the proxy URL. Read them from environment variables, as above, and percent-encode them with `urllib.parse.quote(..., safe="")`. Without that, a password containing `/` or `#` fails with `httpx.InvalidURL`; encode every value so you do not depend on which characters the parser tolerates.
 
 If you use a [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=httpx-proxy-configuration) static residential (ISP) endpoint, the host, port, username and password come from your dashboard. The code does not change: only the four values do. Never print the proxy URL in logs, because it contains the password.
 
@@ -82,7 +84,7 @@ By default HTTPX reads `HTTP_PROXY`, `HTTPS_PROXY`, `ALL_PROXY` and `NO_PROXY`. 
 client = httpx.Client(proxy=proxy_url, trust_env=False)
 ```
 
-This matters on machines with a corporate proxy exported in the shell: an explicit `proxy=` is the clearer contract, and `trust_env=False` guarantees a stray variable cannot change the route. I confirmed on 0.29.0 that `HTTPS_PROXY` produces a proxy transport by default and a direct pool when `trust_env=False`.
+This matters on machines with a corporate proxy exported in the shell: an explicit `proxy=` is the clearer contract, and `trust_env=False` guarantees a stray variable cannot change the route. On 0.29.0, `HTTPS_PROXY` was used by default and ignored with `trust_env=False`. That flag also ignores `SSL_CERT_FILE`, which matters if your network needs a custom CA.
 
 ## SOCKS5 needs an extra install
 
@@ -98,7 +100,7 @@ Then use a `socks5://` URL in the same argument:
 client = httpx.Client(proxy="socks5://user:pass@proxy.example.com:1080")
 ```
 
-Without the extra, HTTPX raises `ImportError: Using SOCKS proxy, but the 'socksio' package is not installed`. The HTTPX docs describe the `socks5://` form only; check the hostname-resolution behaviour of your setup yourself if you rely on the proxy side doing DNS.
+Without the extra, HTTPX raises `ImportError: Using SOCKS proxy, but the 'socksio' package is not installed`. On 0.29.0 both `socks5://` and `socks5h://` let the proxy resolve the target name.
 
 ## Async clients, reuse and timeouts
 
@@ -136,8 +138,13 @@ If both values match, the proxy was not applied (check `mounts` patterns and `tr
 
 ## Common errors
 
-- `httpx.ProxyError: 407 Proxy Authentication Required`: the proxy rejected the credentials. Re-check username, password and the percent-encoding.
-- `httpx.ConnectError: [Errno 61] Connection refused` (the code differs by OS): nothing listens on that host and port, or a firewall blocks it.
-- `httpx.ProxyError: _ssl.c:1091: The handshake operation timed out` on HTTPS requests: the proxy URL was written as `https://` but the proxy only speaks plain HTTP. Change the scheme to `http://`.
-- `httpx.ProxyError: [SSL: PRE_MAC_LENGTH_TOO_LONG] invalid alert`: the HTTPX troubleshooting page states that HTTPS proxies are not properly supported at this time. Use a plain HTTP or SOCKS5 endpoint.
-- `TypeError: ... unexpected keyword argument 'proxies'`: replace `proxies=` with `proxy=` or `mounts=`.
+| Error | Cause | Fix |
+|---|---|---|
+| `httpx.ProxyError: 407 Proxy Authentication Required` | Rejected credentials on an HTTPS target. A plain `http://` target returns status 407 instead. | Check the login and the percent-encoding. |
+| `httpx.ProxyError: Invalid username/password` | Wrong SOCKS5 login. | Check the credentials. |
+| `httpx.ConnectError: [Errno 111] Connection refused` (Linux; the number differs by OS) | Nothing listens on that host and port. | Check the port and firewall. |
+| `httpx.ConnectError: [SSL: WRONG_VERSION_NUMBER] wrong version number` | `https://` proxy URL on a plain HTTP port. | Use `http://`. |
+| `httpx.RemoteProtocolError: Server disconnected without sending a response.` | `http://` URL pointed at a SOCKS5 port. | Use `socks5://` or the HTTP port. |
+| The request hangs, longer than the client timeout | `socks5://` pointed at an HTTP port. | Match the scheme to the port. |
+| `ImportError: Using SOCKS proxy, but the 'socksio' package is not installed.` | SOCKS extra missing. | `pip install "httpx[socks]"`. |
+| `TypeError: Client.__init__() got an unexpected keyword argument 'proxies'` | Old keyword. | Use `proxy=` or `mounts=`. |

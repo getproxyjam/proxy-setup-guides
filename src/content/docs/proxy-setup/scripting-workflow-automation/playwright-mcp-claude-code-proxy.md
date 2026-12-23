@@ -5,7 +5,7 @@ section: "scripting-workflow-automation"
 slug: "proxy-setup/scripting-workflow-automation/playwright-mcp-claude-code-proxy"
 primary_keyword: "playwright mcp claude code"
 search_intent: "navigational"
-last_reviewed: "2026-12-16"
+last_reviewed: "2026-12-23"
 sources:
   - "https://github.com/microsoft/playwright-mcp"
   - "https://docs.anthropic.com/en/docs/claude-code/mcp"
@@ -16,6 +16,10 @@ related:
   - "model-context-protocol-server-basics"
   - "proxy-configuration-for-ai-agents"
 ---
+
+Add `--proxy-server` (and optionally `--proxy-bypass`) to the Playwright MCP server's arguments in your MCP configuration. The setting applies to the browser the server launches, not to Claude Code.
+
+Tested on 2026-12-23: @playwright/mcp 0.0.88 (node:26.15.1-trixie-slim), with the JSON arguments below driven over stdio, against a local authenticated test proxy. Claude Code itself and the `claude mcp` commands were not run.
 
 Playwright MCP is Microsoft's Model Context Protocol server for browser automation. It exposes browser actions as MCP tools and feeds the agent an accessibility snapshot of the page instead of raw HTML or screenshots. In Claude Code, that lets the assistant open a page, inspect content, fill fields, and take screenshots without a custom script. Because Playwright launches a real browser, sending its traffic through a proxy requires configuring the server's browser launch, not Claude Code's own network settings.
 
@@ -77,9 +81,16 @@ Bypass patterns are matched against hostnames. Include loopback addresses and in
 
 Verification should happen inside the browser session, not just at the network layer. Ask Claude Code to navigate to an IP echo page such as `https://api.ipify.org` and read the result. Compare it with your direct address and with the address recorded for the proxy endpoint. If they match, the flag did not take effect or the destination matched a bypass rule.
 
-Check the resolved configuration from the server itself if the client exposes a way to inspect startup logs. Playwright MCP also has a configuration tool behind the `config` capability that reports the final merged configuration after CLI options, environment variables, and config files are combined. If you see an authentication dialog or a `407` page, the proxy credentials are wrong or the password was not URL-encoded.
+Check the resolved configuration from the server itself if the client exposes a way to inspect startup logs. Playwright MCP also has a configuration tool behind the `config` capability that reports the final merged configuration after CLI options, environment variables, and config files are combined. Authentication problems surface as navigation errors, listed below.
 
 A target returning `403` or `429` means the proxy route is working but the site rejected the request for another reason. Slow page loads often come from a distant proxy or a proxy that does not handle `CONNECT` well; increase navigation timeouts with `--timeout-navigation` if needed, but investigate the endpoint first.
+
+## Common errors
+
+| Error | Cause | Fix |
+|---|---|---|
+| `net::ERR_INVALID_AUTH_CREDENTIALS at https://api.ipify.org/` | The proxy wants a login and the URL has none. | Add the credentials to the proxy URL. |
+| `net::ERR_HTTP_RESPONSE_CODE_FAILURE at https://api.ipify.org/` | Wrong password in the proxy URL. | Check and percent-encode it. |
 
 ## Practical operating notes
 

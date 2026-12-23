@@ -16,6 +16,8 @@ related:
   - "udp-streaming-browser-profiles-proxy"
 ---
 
+A browser profile cannot use a VLESS link directly, because browser proxy fields speak HTTP or SOCKS. Run a local client that holds the VLESS configuration and point the profile at its SOCKS5 or HTTP port on `127.0.0.1`.
+
 VLESS is a lightweight proxy protocol designed for the Xray ecosystem. Unlike an HTTP or SOCKS5 endpoint, a VLESS connection is usually described by a share link that bundles an address, a port, a user ID, transport settings, and TLS options into one string. Multi-profile browsers rarely accept that link as-is. They expect a host, port, username, and password in a SOCKS5 or HTTP field, so the first question is what the link contains and whether a local client must sit between the profile and the remote server.
 
 ## What a VLESS link contains
@@ -73,11 +75,14 @@ After wiring a profile to a VLESS-backed local port, confirm behavior instead of
 
 For workflows that need long-lived identities, pair each profile with a static endpoint rather than a rotating VLESS server. A stable address keeps sessions valid and avoids re-authentication prompts. Review available endpoint options on the [ProxyJam pricing page](https://proxyjam.com/pricing/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=vless-proxy-routing-browser-profiles) if you are planning how many distinct addresses you need.
 
-## Common failure patterns
+## Common errors
 
-- **Profile shows a blank page or `ERR_PROXY_CONNECTION_FAILED`:** the local client is not running, the port is wrong, or the client is bound to a different interface.
-- **Handshake fails only on some transports:** the transport path or service name in the link is wrong; compare the exact share link.
-- **Certificate errors:** TLS or REALITY settings do not match the server name or fingerprint.
-- **Exit IP is wrong:** the profile bypasses the local proxy, often because an extension overrides the profile setting.
+| Symptom | Cause | Fix |
+|---|---|---|
+| The browser reports that it cannot reach the proxy | The local client is stopped, the port is wrong, or it listens on another interface | Start the client and match its listening address and port in the profile |
+| The local port accepts connections but no page loads | The handshake to the remote server fails because of a wrong UUID, path, service name, or flow | Compare the client configuration with the original share link and read the client log |
+| The client logs certificate or handshake errors | Server name, fingerprint, or security type differs from the server's | Import the link again instead of retyping it |
+| Two profiles show one exit address | They point to the same local listener | Run a separate port and configuration for each identity |
+| The profile shows your own address | The client's routing rules or a browser extension send traffic direct | Review both rule sets and test the address again |
 
 Use these settings for legitimate multi-profile work, follow site terms, and respect local law.

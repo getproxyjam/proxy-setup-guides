@@ -18,6 +18,8 @@ related:
   - "browser-profile-bypass-lists-direct-routing"
 ---
 
+Create the new credentials while the old ones still work, if your provider allows it, update a small pilot batch, then roll through the rest and mark each profile as verified. Retire the old credentials only after every profile and script has moved.
+
 Proxy credentials expire for ordinary reasons: a password reset, a team member leaving, a provider migration, or a scheduled rotation policy. Doing that update by hand across dozens of browser profiles invites a few forgotten profiles that keep failing with HTTP 407. A planned rotation is mostly bookkeeping plus a staged rollout.
 
 ## Inventory the credentials first
@@ -38,11 +40,15 @@ Rotate a small pilot batch first, ideally one profile per browser version and op
 
 After the pilot works, update the remaining profiles in batches of five to ten. Keep a status column in the assignment map: planned, updated, verified. Do not delete the old credentials from the vault until every active profile and script is marked verified, and keep a rollback note for at least one billing cycle.
 
-## Diagnose 407 and authentication failures
+## Common errors
 
-An HTTP 407 response means the proxy rejected the request before reaching the target. The cause is usually one of four things: a mistyped password, a username sent without the required domain or suffix, a protocol mismatch, or the provider requiring IP allowlisting instead of credentials. Special characters in passwords are common: enter them as the provider shows them, and if using a URL in a script, percent-encode reserved characters.
-
-If only some profiles fail, compare their protocol and browser version. A profile that worked with an HTTP proxy may fail after switching to SOCKS5 if the browser handles authentication differently. If all profiles fail immediately after rotation, confirm the new credentials work from the command line before changing more browser settings.
+| Symptom | Cause | Fix |
+|---|---|---|
+| A few profiles start failing days after the rotation | They were missing from the inventory and still hold the old password | Search the profile list by credential set, update them, and add them to the map |
+| Everything fails the moment the new password is issued | The provider replaced the old one with no overlap | Confirm the new value with `curl`, then update all consumers in one planned window |
+| The browser still sends the old password | It is cached in the running process or an OS keychain entry | Restart the profile fully and remove the saved entry |
+| Profiles work but a script or CI job fails | A hardcoded or deployment variable was not updated | Change it in the secret store and restart the job |
+| A 407 persists with a password you just verified | The username format, protocol, or authorization method changed too | Compare all of them with the provider's current details |
 
 ## Handle automation and scripts separately
 

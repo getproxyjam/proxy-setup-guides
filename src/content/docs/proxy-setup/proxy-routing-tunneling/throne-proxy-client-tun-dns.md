@@ -17,6 +17,8 @@ related:
   - "win2socks-transparent-proxy-windows"
 ---
 
+In Throne, create a SOCKS or HTTP(S) profile with your endpoint details, make it active, then use system proxy mode for browsers or TUN mode for programs that ignore proxy settings. Verify both the exit IP and the DNS resolvers afterwards.
+
 Throne is a cross-platform Qt desktop client that continues the NekoRay project after NekoRay was archived. It runs Sing-box as its core with optional Xray support, so it can manage SOCKS5 and HTTP proxies alongside modern protocols from one window. Two routing features matter most: system proxy mode, which points applications at a local port, and TUN mode, which creates a virtual interface so traffic from almost any process can be captured.
 
 This guide focuses on a plain SOCKS5 or HTTP outbound such as an ISP endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=throne-proxy-client-tun-dns), then covers TUN and DNS checks. Throne is community-maintained with a fast release cadence, so verify labels against your build and the documentation at `throneproj.github.io`.
@@ -72,6 +74,17 @@ Throne also offers "System DNS", which changes the operating system resolver. Th
 4. Turn TUN off and repeat step 1 to confirm the difference.
 
 If DNS leaks while the IP is correct, inspect the routing profile for a DNS rule pointing to a local resolver, and check whether the core sends names remotely. Browsers with their own secure DNS settings may bypass system DNS entirely, so test consistently.
+
+## Common errors
+
+| Symptom or error | Cause | Fix |
+|---|---|---|
+| macOS will not open `Throne.app` | The unsigned build is quarantined | Move it to `/Applications` and remove the quarantine attribute as described above |
+| TUN toggle fails on Linux | Automatic privilege escalation is disabled or the core lacks capabilities | Re-enable it under Basic Settings, Security, or grant the capabilities |
+| Offline after Throne was force-quit | The system proxy still points at the closed local port | Reopen Throne, enable system proxy, then disable it normally |
+| Browser is proxied but a terminal or game is not | System proxy mode only reaches software that reads it | Use TUN mode |
+| Antivirus warns after enabling **System DNS** | The option edits the operating system resolver | Leave it off unless your TUN profile needs it, and note the old DNS servers |
+| Profile stopped working after an update | Core options changed between releases | Read the release notes before editing routes |
 
 ## Practical notes
 

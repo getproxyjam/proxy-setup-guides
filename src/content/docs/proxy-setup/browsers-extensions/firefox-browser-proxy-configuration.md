@@ -18,13 +18,19 @@ related:
   - "safari-macos-system-proxy-setup"
 ---
 
+To set a proxy in Firefox, open **Settings > Privacy and security**, click **Configure proxy** under Proxy settings, choose **Manual proxy configuration**, enter the host and port, and click **OK**. The setting applies to the current Firefox profile only, not to the rest of the computer.
+
 Firefox stands out among mainstream browsers because it includes its own proxy configuration dialog. Unlike Chromium-based browsers that mostly defer to the operating system, Firefox lets you set a proxy for the browser alone, independent of system settings. That makes it a good choice for testing an endpoint without affecting other applications.
 
 The quickest path is the Connection Settings dialog under Settings, but the details matter: HTTP and HTTPS proxies are configured separately, SOCKS5 has its own DNS toggle, and extensions or enterprise policies can override whatever you choose.
 
 ## Configure the Connection Settings dialog
 
-Open Firefox Settings, scroll to Network Settings or search for "proxy", and click Settings. The Connection Settings dialog offers these choices:
+Open Firefox Settings, select **Privacy and security** (or search for "proxy"), and click **Configure proxy** in the Proxy settings card. The labels here are from Firefox 153 ESR; older releases keep the same dialog under Network Settings.
+
+![Firefox 153 ESR settings under Privacy and security, showing the Proxy settings card with the Configure proxy button](../../../../assets/screenshots/firefox-proxy-settings-location.png)
+
+The Connection Settings dialog offers these choices:
 
 - **No proxy:** direct connection, useful when testing.
 - **Auto-detect proxy settings for this network:** uses WPAD or environment discovery. Convenient on corporate networks, but unpredictable on a machine that moves between networks.
@@ -34,11 +40,15 @@ Open Firefox Settings, scroll to Network Settings or search for "proxy", and cli
 
 For manual configuration, enter the HTTP proxy host and port. Also tick "Also use this proxy for HTTPS" if your provider expects the same endpoint for HTTPS targets. If you leave that box unticked and the HTTPS fields empty, HTTPS requests can go direct even though HTTP sites use the proxy, which produces confusing mixed results in an IP check.
 
-If the provider gives you a separate HTTPS/SSL proxy address, enter it in the HTTPS Proxy field instead. For FTP, fill it only if needed; most modern browsing does not use FTP. For SOCKS, enter a SOCKS host and port and choose SOCKS v5 unless your provider specifies v4. Leave the HTTP fields empty if you only want SOCKS routing, otherwise Firefox may send HTTP traffic to the HTTP proxy and only SOCKS for certain connections.
+![Firefox Connection Settings dialog with manual proxy configuration, HTTP proxy 203.0.113.10 port 8080 and Also use this proxy for HTTPS ticked](../../../../assets/screenshots/firefox-connection-settings-manual-proxy.png)
+
+If the provider gives you a separate HTTPS/SSL proxy address, enter it in the HTTPS Proxy field instead. For SOCKS, enter a SOCKS host and port and choose SOCKS v5 unless your provider specifies v4. Leave the HTTP fields empty if you only want SOCKS routing, otherwise Firefox may send HTTP traffic to the HTTP proxy and only SOCKS for certain connections.
 
 The DNS option under SOCKS is important. Enable "Proxy DNS when using SOCKS v5" so hostnames are resolved by the proxy rather than your local resolver. With that option on, the proxy sees the destination hostname and the DNS request follows the tunnel. With it off, Firefox resolves locally and sends the address, which can leak your location through DNS or return the wrong regional content if the site uses geo-aware DNS.
 
-Hover over the doh-rollout or DNS over HTTPS note if it appears: Firefox's DoH settings can interact with proxy and SOCKS DNS behavior. If you use SOCKS remote DNS, review whether DoH is enabled and whether it overrides your intent. In many builds DoH is disabled when a proxy is configured, but checking avoids surprises.
+![Firefox Connection Settings dialog with SOCKS host 203.0.113.10 port 8080, SOCKS v5 selected and Proxy DNS when using SOCKS v5 ticked](../../../../assets/screenshots/firefox-connection-settings-socks5.png)
+
+Firefox's DNS over HTTPS (DoH) settings can interact with proxy and SOCKS DNS behavior. If you use SOCKS remote DNS, review whether DoH is enabled and whether it overrides your intent. In many builds DoH is disabled when a proxy is configured, but checking avoids surprises.
 
 Apply the settings with OK. Firefox applies them to new connections promptly, though a reload is a good idea.
 
@@ -52,6 +62,8 @@ The dialog writes to Firefox preferences. You can view or set them directly at `
 - `network.proxy.socks` and `network.proxy.socks_port`, plus `network.proxy.socks_version` and `network.proxy.socks_remote_dns`.
 - `network.proxy.autoconfig_url` for a PAC file.
 - `network.proxy.no_proxies_on` for hosts and domains that bypass the proxy.
+
+![Firefox about:config filtered to modified network.proxy preferences for a manual HTTP and HTTPS proxy at 203.0.113.10 port 8080](../../../../assets/screenshots/firefox-about-config-network-proxy.png)
 
 Changing preferences directly is easy to get wrong because ports are integers and hostnames are strings. For a one-off setup, use the dialog. For a repeatable environment, put the same values in `user.js` inside a dedicated Firefox profile and launch Firefox with that profile. This is also a way to keep a proxied profile separate from your everyday browsing without changing system settings.
 
@@ -71,13 +83,16 @@ Organizations can lock proxy settings through a `policies.json` file or platform
 
 Visit `https://api.ipify.org` or `https://ipinfo.io/json` in a new tab. The returned address should match the endpoint in your provider dashboard. If you use a static residential address from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=firefox-browser-proxy-configuration), compare the result with the host details shown there.
 
-Useful checks when something fails:
+## Common errors
 
-- Open the Browser Console or Network panel and look for proxy authentication errors. A 407 means Firefox reached the proxy but the credentials were rejected. Enter credentials when prompted; Firefox may store them in the password manager.
-- Confirm the tick box for "Also use this proxy for HTTPS" if you entered only an HTTP proxy. A page loading over plain HTTP but failing over HTTPS is the classic symptom of leaving it unchecked.
-- For SOCKS5, check the version and port, and decide whether remote DNS is enabled. An IP echo page confirms the exit but not DNS; a DNS test page shows the resolver.
-- Check `about:policies` if settings are locked or grayed out.
-- Test the endpoint with `curl -x http://user:pass@host:port https://api.ipify.org` to isolate a provider problem from a Firefox preference problem.
+| Symptom or error | Cause | Fix |
+|---|---|---|
+| HTTP sites use the proxy but HTTPS sites show your own address | **Also use this proxy for HTTPS** is unticked and the HTTPS fields are empty | Tick the box or fill in the HTTPS Proxy field |
+| Sign-in prompt keeps returning (407) | The proxy rejects the credentials | Retype them and remove any stale saved login for the proxy |
+| Settings are greyed out | An enterprise policy or an extension controls the proxy | Check `about:policies` and `about:addons` |
+| Hostnames resolve locally with SOCKS5 | **Proxy DNS when using SOCKS v5** is off | Tick it, then retest with a DNS test page |
+
+To separate a provider problem from a Firefox setting, test the endpoint with `curl -x http://user:pass@host:port https://api.ipify.org`.
 
 ## Final notes
 

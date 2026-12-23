@@ -1,12 +1,15 @@
 ---
 title: "WhatsApp Proxy Setup for iOS and Android"
-description: "Use WhatsApp's built-in proxy setting to connect through an HTTP proxy, understand what the proxy can see, and troubleshoot stalled connections."
+description: "WhatsApp's proxy setting needs a TCP proxy that forwards to WhatsApp, not an HTTP or SOCKS5 proxy. Set it up on Android or iOS and fix connection problems."
 section: "messaging-apps"
 slug: "proxy-setup/messaging-apps/whatsapp-in-app-proxy-setup"
 primary_keyword: "whatsapp proxy"
 search_intent: "navigational"
 last_reviewed: "2026-12-16"
 sources:
+  - "https://github.com/WhatsApp/proxy"
+  - "https://faq.whatsapp.com/520504143274092"
+  - "https://github.com/WhatsApp/proxy/blob/main/FAQ.md"
   - "https://faq.whatsapp.com/464672393375909/"
   - "https://faq.whatsapp.com/general/security-and-privacy/end-to-end-encryption/"
   - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=whatsapp-in-app-proxy-setup"
@@ -16,77 +19,53 @@ related:
   - "android-wifi-proxy-setup"
 ---
 
-WhatsApp includes its own proxy setting inside the mobile app. Unlike a device-wide Wi-Fi proxy, this option applies to WhatsApp's connection itself, including on cellular data, and does not change how other apps reach the internet. It is intended for situations where WhatsApp is reachable only through an intermediary, for example on a restricted network or while testing from a specific exit address.
+WhatsApp's built-in proxy setting is under **Settings > Storage and data > Proxy**. It needs a server that forwards raw TCP to WhatsApp, such as one running WhatsApp's open source proxy. An ordinary HTTP proxy does not work there, and it is not a SOCKS5 form.
 
-The built-in form asks for a proxy host and port. It is not a Telegram-style SOCKS5 or MTProto proxy selector, and it should not be confused with a full tunnel. This guide covers where to find the setting, what traffic it affects, and how to verify it is working.
-
-A static residential (ISP) endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=whatsapp-in-app-proxy-setup) can serve as the HTTP proxy if your dashboard lists the host, port, and any credentials. Read the authentication note below before you start, because the WhatsApp form has limited fields.
+That also means an HTTP or SOCKS5 endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=whatsapp-in-app-proxy-setup) cannot be typed into this field. To send WhatsApp traffic through such an endpoint, use a device-level client or, for WhatsApp Web, a browser profile with its own proxy.
 
 ## Where to find the proxy setting
 
-Menu labels vary slightly by app version and platform, but the current paths are:
+Labels vary slightly by app version.
 
 **Android**
 
-1. Open WhatsApp and tap the three-dot menu, then **Settings**.
-2. Tap **Storage and data**.
-3. Find **Proxy** and tap it.
-4. Turn on **Use proxy**.
-5. Enter the **Proxy host** and **Proxy port**.
-6. If the form shows username and password fields, fill them in if your provider requires authentication. Save and restart WhatsApp if asked.
+1. Open WhatsApp, tap the three-dot menu, then **Settings**.
+2. Tap **Storage and data**, then **Proxy**.
+3. Choose to set up a proxy and enter the hostname or IP address of a WhatsApp proxy. Chat and media ports can be set too.
+4. Confirm with the check mark. The app shows a status message when the connection succeeds.
 
 **iOS**
 
 1. Open WhatsApp and go to **Settings**.
-2. Tap **Storage and Data**.
-3. Tap **Proxy**.
-4. Turn on **Use proxy**.
-5. Enter the host and port, plus credentials if the fields are available.
-6. Return to the chat list and let the connection re-establish.
+2. Tap **Storage and Data**, then **Proxy**.
+3. Turn the proxy on, enter the address and save.
 
-Some builds do not show the Proxy item at all. Availability can depend on app version, regional rollout, or device management. Update WhatsApp from the official store first, and avoid installing modified builds to unlock the option.
+If the Proxy item is missing, update WhatsApp from the official store and check for device management restrictions. Do not install modified builds to get it.
 
-## What kind of proxy WhatsApp expects
+## What server the setting expects
 
-WhatsApp's in-app option connects to an HTTP proxy by hostname and port. It is commonly used with a plain HTTP CONNECT capable proxy. Your endpoint must be reachable from the phone's current network and accept connections without an interactive browser login page.
-
-Authentication handling differs between versions. If the app does not offer username and password fields, it cannot send proxy credentials, so you need an endpoint that allows your phone's public IP or a provider configuration that supports that setup. Check your ProxyJam dashboard for the authentication method assigned to the endpoint before troubleshooting credentials inside WhatsApp.
-
-A SOCKS5-only endpoint will not work in this field. WhatsApp does not expose SOCKS5 or MTProto choices in this screen; those belong to other messaging apps.
+WhatsApp states that it supports only TCP proxying: the server copies bytes to WhatsApp and does not speak HTTP or SOCKS. You can run Meta's published proxy image (`facebook/whatsapp_proxy`) on your own host or use an address from an operator you trust. When you enter only a host, the app connects to port `443`. Ports `80` and `5222` are also used.
 
 ## What the proxy can and cannot see
 
-WhatsApp messages, calls, and media are protected with end-to-end encryption, so the proxy does not get plaintext message content. The proxy does see connection metadata: your device's IP address, the WhatsApp server addresses and ports you connect to, timing, and traffic volume. That metadata can still be sensitive. Use a proxy you trust, and avoid free public proxies that may log connections or inject responses.
-
-Using a proxy does not change your phone number, your WhatsApp account region, or your visible profile. It also does not unlock features tied to the app store account. Also check WhatsApp's terms and local law before relying on a proxy to work around a network policy you do not control.
+Messages and calls stay end-to-end encrypted, so the proxy operator does not get their content. The operator does see your IP address, connection times and traffic volume. Treat addresses published by strangers with care. A proxy does not change your phone number or profile, and you remain responsible for WhatsApp's terms and local law.
 
 ## Verify that WhatsApp uses the proxy
 
-There is no public IP echo built into WhatsApp, so verification is indirect:
+1. Turn the proxy on and check the status message.
+2. Send a message to a second device and wait for the delivery check marks.
+3. If you run the proxy, open `http://127.0.0.1:8199` on the server to read its statistics and confirm a new connection.
 
-1. Turn the proxy off and confirm WhatsApp sends and receives messages normally on the current network.
-2. Enable the proxy with an endpoint you know is online and allowed to accept connections.
-3. Send a test message to a second device or a trusted contact and wait for the delivery check marks. A message that stays on the clock icon suggests the connection is not established.
-4. Check your proxy provider's dashboard or logs for connections from the phone's public IP to the proxy port. The ProxyJam dashboard is the place to look if your plan shows active connections or IP details.
+## Common errors
 
-If you need a stronger check, temporarily use a proxy on a network you administer and watch its access log while you send a message. You should see a CONNECT request to a WhatsApp domain, but not the message contents.
-
-## Troubleshooting
-
-**WhatsApp shows "connecting" indefinitely.** The phone cannot reach the proxy host or port. Test the same endpoint from a computer on another network, confirm the port, and make sure your mobile carrier or Wi-Fi does not block outbound connections to that port.
-
-**Connection works briefly, then drops.** The endpoint may have session limits, may be rotating addresses, or may require re-authentication. Check provider documentation for the endpoint and try a stable static endpoint for a persistent login.
-
-**Messages send but calls fail.** Voice and video calls have stricter latency and UDP requirements. A busy or distant proxy can make calls unusable even when text messages work. Test a call after sending a text to separate signaling from media problems.
-
-**The Proxy menu is missing.** Update the app, check that you are using the official build, and remove any work profile or MDM policy that hides advanced network settings. If it is still missing, fall back to a device-level proxy or VPN that covers WhatsApp traffic.
-
-**Other apps cannot connect.** The in-app proxy only affects WhatsApp. If the whole phone lost connectivity, check the Wi-Fi or cellular settings separately.
+| Symptom or error | Cause | Fix |
+|---|---|---|
+| The proxy stays unconnected with an HTTP or SOCKS5 endpoint | The field needs a TCP forwarder to WhatsApp | Use a WhatsApp proxy, or remove the setting and use a device-level client |
+| A self-hosted proxy is unreachable from the phone | Host or cloud firewall blocks the ports | Open the ports and check `docker ps` |
+| Remapping the server's port 443 stops the connection | The app expects TLS on 443 and no TLS on other ports | Keep container port 443 mapped to 443 |
+| Calls are unavailable | WhatsApp does not offer calls while you use a proxy | Turn the proxy off to call |
+| Other apps cannot connect | The setting affects only WhatsApp | Check the phone's Wi-Fi or mobile settings |
 
 ## WhatsApp Web and desktop
 
-WhatsApp Web runs inside a browser and follows the browser or system proxy, not the mobile app's in-app setting. WhatsApp desktop apps follow their platform's proxy behavior through Chromium or the installed framework, which may also read system proxy settings. To route desktop WhatsApp through an endpoint, configure the system proxy on Windows or macOS, or launch the app in a browser profile with its own proxy settings. The phone still needs an internet connection to mirror chats to the web client.
-
-## When to use it
-
-The built-in proxy is best for a single phone that needs WhatsApp to connect through a specific exit, or for testing how the app behaves from another region. If you need all apps on the device to use the same endpoint, configure Wi-Fi proxy settings on Android or use a device-level tunnel on iOS, where the native Wi-Fi form supports only HTTP proxies. For a stable session where contacts and servers see an unchanging address, use a static residential endpoint from ProxyJam and keep its credentials private.
+WhatsApp Web runs in a browser and follows the browser or system proxy, not the phone's setting, so a browser profile with an HTTP or SOCKS5 proxy works for it. Desktop apps follow their platform's network settings.

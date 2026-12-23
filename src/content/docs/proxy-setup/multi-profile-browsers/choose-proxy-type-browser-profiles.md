@@ -16,6 +16,8 @@ related:
   - "proxy-rotation-rules-browser-profiles"
 ---
 
+For a profile that stays logged in, choose a static address such as a static residential (ISP) endpoint. Use rotating endpoints for short, stateless checks, mobile when you need to see behavior on a cellular network, and datacenter for internal or staging access where the network type does not matter.
+
 Browser profiles used for legitimate multi-account work, regional QA, price monitoring, or client management have different networking needs. A profile that stays logged in for weeks needs address stability; a profile that performs a few anonymous checks may need a fresh address per session. Picking the endpoint type before creating profiles prevents expensive rework and avoids obvious inconsistencies that sites flag.
 
 ## Start from the profile's lifetime and state
@@ -72,7 +74,7 @@ Endpoint type is only half the choice. Check how the endpoint authenticates and 
 
 Confirm that the multi-profile browser can hold the credentials and protocol you plan to use before buying a batch of endpoints. Some browsers support only one protocol per profile, and some handle password special characters poorly.
 
-Review [ProxyJam pricing](https://proxyjam.com/pricing/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=choose-proxy-type-browser-profiles) to compare available endpoint categories and current terms. There is no substitute for checking the actual product pages, since available locations and limits change.
+Review [ProxyJam pricing](https://proxyjam.com/pricing/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=choose-proxy-type-browser-profiles) to check current static residential terms. There is no substitute for checking the actual product pages, since available locations and limits change.
 
 ## Matching types to common profile tasks
 
@@ -83,6 +85,15 @@ Review [ProxyJam pricing](https://proxyjam.com/pricing/?utm_source=proxy-setup-g
 | Testing mobile site behavior | Mobile | Matches cellular network characteristics |
 | Internal or staging access | Datacenter | Fast and adequate when network type is irrelevant |
 | Temporary public research | Rotating residential | Short lifetime, no login state |
+
+## Common errors
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| A logged-in profile keeps asking for verification | It sits on a rotating or mobile endpoint whose address changes | Move long-lived profiles to a static endpoint |
+| A regional check shows one location every time | A static endpoint was chosen for a task that needs several regions | Use an endpoint per region, or a rotating product with location control from your provider |
+| A target site challenges a profile more than expected | The endpoint's network type does not match what the site expects, for example a datacenter range | Test another type with a few endpoints before buying a batch |
+| The endpoint cannot be entered in the profile | The browser does not support its protocol or authentication method | Confirm both in the profile editor before ordering |
 
 ## Validate before scaling
 

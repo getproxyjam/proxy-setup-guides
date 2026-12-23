@@ -41,6 +41,16 @@ Do not restore an archive directly over an active profile with the same name. In
 
 Launch the restored profile and check four things before using it: the exit IP, the intended site opens without re-authentication, the proxy extension state matches the map, and WebRTC/DNS behavior matches the baseline. If the site asks for a fresh login or verification code, complete it through the restored profile. If it rejects the address, compare the current exit IP with the recorded endpoint.
 
+## Common errors
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| The restored profile has its cookies but connects directly | The export did not include the proxy configuration | Re-enter the endpoint from the assignment map before opening any site |
+| The archive restores with missing sessions or damaged data | It was copied while the profile or a background process was still running | Close the profile completely and export again |
+| The restored profile fails to connect | The archive holds an endpoint that has since been replaced or has expired | Use the latest row in the map and confirm the endpoint in the provider dashboard |
+| The restored profile expects a proxy helper that is not there | The old machine used a local client or proxy extension that the archive does not carry | Install it again or move the profile to its own proxy setting |
+| The site asks for a new login after a restore | Browser version, device, or exit address differs from the original | Restore into a compatible version, set the recorded endpoint, and complete the verification once |
+
 ## Versioning the assignment map
 
 Keep the map in a git repository, an internal wiki with history, or a versioned spreadsheet. A small table is enough:

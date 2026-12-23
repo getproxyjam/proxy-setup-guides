@@ -18,6 +18,8 @@ related:
   - "socks5-proxy-configuration-fields"
 ---
 
+In Potatso, add an HTTP or SOCKS5 server from the **Home** tab, pick **Global** mode for the first test, then connect and allow the VPN configuration. Check the exit address in Safari before switching to rule-based routing.
+
 Apple's built-in iOS proxy menu applies only to a single Wi-Fi network and supports HTTP/PAC without SOCKS5. **Potatso** (published on the App Store by Potatso Lab LTD for iOS and iPadOS 17.0 or newer) is a free-to-download Network Extension client built around a Mihomo (Clash)-compatible routing engine. Once connected, it tunnels iPhone or iPad app traffic across both Wi-Fi and cellular data through your own HTTP(S) or [SOCKS5 proxy](https://proxyjam.com/socks5-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=potatso-ios-proxy-client-setup).
 
 Note for older tutorials: many third-party guides still show screenshots of the retired "Potatso Lite" interface. Current Potatso 3.x consolidates manual servers, Clash/Mihomo imports, live connection logs, and per-profile DNS controls into one app. Potatso supplies zero proxy servers itself; prepare the host, port, username, and password from your [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=potatso-ios-proxy-client-setup) dashboard first.
@@ -65,8 +67,13 @@ Two settings added in Potatso 3.6 worth checking for QA accuracy:
 3. Open Safari and load `https://api.ipify.org`. Confirm the address matches your ProxyJam dashboard IP.
 4. Open Potatso's **DNS** settings or run a browser DNS leak check to confirm lookups follow your configured DoH/DoT or proxy path rather than your mobile carrier's resolver. If you previously installed a system-wide encrypted DNS `.mobileconfig` profile under iOS **Settings > General > VPN & Device Management**, pause or remove it while testing regional DNS.
 
-## Troubleshooting
+## Common errors
 
-- **VPN connects, zero bytes come back.** iOS marks the packet tunnel connected as soon as Potatso binds its virtual interface. Open Potatso's **Active Connections** and built-in diagnostics log: `407` points to bad HTTP credentials, `connection refused` or immediate timeout points to a wrong port, protocol mismatch (`HTTP` vs `SOCKS5`), or an outdated IP allowlist after switching from Wi-Fi to 5G.
-- **Sites stall briefly when walking out of Wi-Fi range.** Cellular transitions change your phone's source IP. Username/password authentication survives network handoffs cleanly, whereas IP-allowlisted endpoints reject the new cellular IP until allowlisted.
-- **Local AirDrop, CarPlay, or LAN devices stop responding.** Keep private LAN subnets bypassed in Tunnel Routes, or switch from **Global** to **Rule** mode once you have confirmed the endpoint works. Follow all applicable service terms when testing mobile apps through a proxy.
+| Symptom or error | Cause | Fix |
+|---|---|---|
+| VPN badge appears but no data comes back | Potatso's local tunnel starts before the proxy has accepted anything | Check protocol, port and credentials, then read the connection diagnostics in the app |
+| Selected sites still show your own address | **Rule** mode matched them to a direct rule | Test in **Global** mode, then inspect the matched rule in the active connections view |
+| Nothing uses the proxy although the tunnel is up | **Direct** mode is selected | Switch to **Global** or **Rule** |
+| No internet after the endpoint stops answering | **Kill Switch** blocks traffic outside the tunnel | Fix the server entry, or turn Kill Switch off under **Settings > General** |
+| Connection drops when moving from Wi-Fi to cellular and does not recover | The source IP changed and the endpoint only accepts allowlisted addresses | Use username and password authentication where your plan provides it |
+| AirDrop, CarPlay or LAN devices stop responding | Local subnets are sent into the tunnel | Keep private ranges bypassed in Tunnel Routes |

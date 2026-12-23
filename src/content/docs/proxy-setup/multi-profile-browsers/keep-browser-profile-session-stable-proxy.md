@@ -65,6 +65,16 @@ For SOCKS5 profiles, also watch DNS behavior. A session can feel inconsistent if
 
 You do not need to open the profile constantly to monitor it. Test the endpoint directly with `curl` through the proxy to confirm it is reachable and returns the expected IP; this runs with the profile closed. Once a week or after changes, launch the profile and load a neutral IP echo page and a leak test page to confirm the IP, region, and resolver still match. Check the profile manager's status column for failed proxy checks before assuming a site problem. Avoid heavy test traffic; one echo request is enough.
 
+## Common errors
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| The session drops after an idle period | A rotating or sticky endpoint moved to a new address, or the site's own session expired | Compare the current IP with the recorded one before changing anything |
+| A site asks for verification although the IP is unchanged | Timezone, language, or geolocation settings changed or contradict the region | Restore the values used when the profile was set up and keep them |
+| Logins vanish between launches | The profile was opened twice or copied while running, damaging its store | Keep one instance at a time and restore from a clean backup if needed |
+| TLS errors appear across many sites | The machine clock is wrong | Turn on automatic time sync and relaunch |
+| A SOCKS5 profile behaves differently after a network change | Name resolution moved to another resolver | Reapply the DNS mode verified at setup and retest |
+
 ## Recovering a session that already wobbled
 
 If a profile starts asking for verification or dropping logins, change one thing at a time. First confirm the exit IP and region have not moved, then check whether locale or timezone changed, the profile was opened in two places, or system time drifted. If the endpoint is the problem, replace it deliberately rather than cycling through several temporary endpoints in quick succession.

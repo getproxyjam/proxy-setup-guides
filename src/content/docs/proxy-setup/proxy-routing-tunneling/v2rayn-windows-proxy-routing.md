@@ -17,6 +17,8 @@ related:
   - "win2socks-transparent-proxy-windows"
 ---
 
+In v2rayN, add a SOCKS or HTTP server with your host, port and credentials, set it as the active server, then enable the system proxy (or TUN mode for programs that ignore it). Confirm the exit address with an IP echo request.
+
 v2rayN is a desktop GUI client that manages Xray or sing-box cores and exposes them through a local proxy listener. It runs on Windows, Linux, and macOS, most commonly on Windows. People use it to organize server profiles, switch outbounds quickly, and apply routing rules for which domains use the proxy and which connect directly.
 
 With a generic SOCKS5 or HTTP endpoint such as a static residential (ISP) proxy from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=v2rayn-windows-proxy-routing), v2rayN can hold the credentials and turn on the system proxy. The same steps apply to imported protocol profiles. Menu labels change between major versions, so check the project wiki if yours differs.
@@ -67,14 +69,15 @@ If a site behaves differently from the IP echo test, confirm whether its domain 
 
 Run the curl test from a fresh terminal so existing environment variables do not override the system proxy. Also note that some browsers use their own proxy extensions or secure DNS settings; check those if one browser disagrees with the others.
 
-## Common issues
+## Common errors
 
-**Connection test works but web pages fail.** The system proxy may be off, or the browser may use a different proxy extension. Check Windows proxy settings and the browser's proxy configuration.
-
-**Authentication fails immediately.** Verify the type (SOCKS versus HTTP) matches the port and credentials. A SOCKS credential sent to an HTTP listener will not complete the handshake.
-
-**TUN mode fails to start.** Run v2rayN with the required privileges and check that the core and TUN driver are installed for your Windows build. Consult the wiki for the current requirements.
-
-**Only some apps use the proxy.** System proxy applies to apps that honor it. Use TUN mode or configure those apps individually.
+| Symptom or error | Cause | Fix |
+|---|---|---|
+| Latency test passes but pages fail | System proxy is off, or a browser extension overrides it | Enable system proxy and check the browser's proxy extension |
+| Traffic uses a different server from the highlighted row | Highlighting a row does not make it active | Set it as the active server |
+| Pasted share link does not import | Line breaks or unencoded `@`, `:` or `/` in the credentials | Percent-encode them or enter the fields manually |
+| Authentication fails immediately | SOCKS profile pointed at an HTTP port, or the reverse | Match the profile type to the port |
+| TUN mode does not start | Missing administrator rights | Restart v2rayN elevated and check the wiki's TUN requirements |
+| One site goes direct | A routing rule matched it before the proxy rule | Read the outbound in the log and adjust rule order |
 
 A static ProxyJam endpoint keeps the same exit address across restarts. If you need several exit locations, manage distinct profiles and switch deliberately. See [ProxyJam plans](https://proxyjam.com/pricing/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=v2rayn-windows-proxy-routing) for current options, and use proxy routing within the terms of the services you access.

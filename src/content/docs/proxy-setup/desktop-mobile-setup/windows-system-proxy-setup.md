@@ -19,6 +19,8 @@ related:
   - "fiddler-classic-upstream-proxy"
 ---
 
+Go to **Settings > Network & internet > Proxy**, click **Set up** under manual proxy, turn on **Use a proxy server** and enter the address and port. Services using WinHTTP and most terminal tools need `netsh winhttp` or environment variables instead.
+
 Windows does not have one proxy setting that every program obeys. The Settings app changes a per-user configuration that WinINet and many desktop applications read. Services and command line tools may use WinHTTP, .NET, curl, or environment variables instead, and each looks in a different place. If you set the proxy in Settings and a terminal command still connects directly, the endpoint is usually fine and the client is reading a different configuration layer.
 
 This guide covers the three main layers for a static residential (ISP) endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=windows-system-proxy-setup): Windows Settings, WinHTTP, and process environment variables. Keep the proxy host, port, and credentials from your dashboard available.
@@ -95,17 +97,17 @@ curl.exe -s https://api.ipify.org
 
 Run this before and after enabling the proxy. The second result should match the exit IP in your ProxyJam dashboard. Then check a browser page and a service command, for example `winget` or a scheduled script, because those may exercise different layers. For a stricter check, visit a header echo site and compare the reported address with a direct request.
 
-## Troubleshooting
+## Common errors
 
-**Browser works, terminal does not.** The terminal tool is not reading the Settings proxy. Set `HTTPS_PROXY` for that shell or pass the tool's proxy flag.
+| Symptom or error | Cause | Fix |
+|---|---|---|
+| Browser is proxied, terminal is not | The tool does not read the Settings proxy | Set `HTTPS_PROXY` in that shell or pass the tool's proxy flag |
+| A Windows service still connects directly | WinHTTP has a separate machine-wide setting | Check `netsh winhttp show proxy` |
+| 407 responses | The endpoint needs credentials and the client did not send them | Answer the prompt, or remove a wrong saved entry in Credential Manager |
+| Intranet names go to the proxy | They are missing from the exceptions | Add them, separated by semicolons |
+| Settings revert after sign-in | A VPN client, script or Group Policy rewrites them | Check the value after restart and ask the administrator |
+| Store app cannot reach a debugging proxy on `127.0.0.1` | Loopback isolation for UWP apps | Add a `CheckNetIsolation` loopback exemption for development profiles only |
 
-**Everything returns 407.** The endpoint requires authentication. Enter credentials in the prompt or use an app that can send them. If the browser saved the wrong password, open Windows Credential Manager and remove the proxy entry.
-
-**Localhost or intranet apps break.** Add their hostnames to the bypass list. Windows may treat single-label names as local or attempt WPAD discovery, so explicit entries in `ProxyOverride` help.
-
-**Proxy works until reboot.** A VPN client or a policy script may rewrite `Internet Settings` at login. Check the effective value in Settings and with `netsh winhttp show proxy` after a restart.
-
-**Store apps cannot reach localhost tools.** Windows Store / UWP apps run in an isolated network context and may require a loopback exemption when connecting to a debugging proxy on `127.0.0.1`. Use `CheckNetIsolation.exe LoopbackExempt -a -n=<package-family-name>` only for development profiles you control.
 
 ## FAQ
 

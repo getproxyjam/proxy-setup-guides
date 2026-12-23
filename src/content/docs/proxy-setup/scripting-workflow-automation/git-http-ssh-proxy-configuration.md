@@ -5,7 +5,7 @@ section: "scripting-workflow-automation"
 slug: "proxy-setup/scripting-workflow-automation/git-http-ssh-proxy-configuration"
 primary_keyword: "git proxy"
 search_intent: "informational"
-last_reviewed: "2026-12-18"
+last_reviewed: "2026-12-23"
 sources:
   - "https://git-scm.com/docs/git-config"
   - "https://man.openbsd.org/ssh_config"
@@ -17,6 +17,10 @@ related:
   - "embedding-proxy-in-application-code"
   - "linux-desktop-proxy-setup"
 ---
+
+For HTTPS remotes, set `http.proxy` (preferably scoped to one host) to an HTTP or SOCKS5 proxy URL. SSH remotes ignore that setting and need a `ProxyCommand` in `~/.ssh/config`.
+
+Tested on 2026-12-23: Git 2.47.3, OpenSSH 10.0p2 and Ncat 7.95 (debian:trixie-slim), against a local authenticated test proxy. HTTPS remotes ran against github.com and SSH remotes against a local test server; `nc -X connect` worked only on a proxy port without a login, `nc -X 5` was tried only against a proxy that requires one, and the Windows `connect.exe` block was not run.
 
 Git uses two completely separate network stacks depending on your remote URL:
 
@@ -111,7 +115,7 @@ GIT_CURL_VERBOSE=1 git ls-remote https://github.com/git/git.git HEAD
 GIT_SSH_COMMAND="ssh -v" git ls-remote git@github.com:org/repo.git HEAD
 ```
 
-In `GIT_CURL_VERBOSE=1` output, look for `Connected to proxy.example.com` followed by `CONNECT github.com:443` (or the SOCKS5 negotiation) and `HTTP/1.1 200 Connection established`. Warning: `GIT_CURL_VERBOSE=1` prints `Proxy-Authorization` and `Authorization` headers to your terminal, so avoid running it in public CI build logs.
+In `GIT_CURL_VERBOSE=1` output, look for `CONNECT github.com:443` (or the SOCKS5 negotiation), `HTTP/1.1 200 Connection established` and a `Connected to proxy.example.com` line naming the proxy port. Warning: `GIT_CURL_VERBOSE=1` prints `Proxy-Authorization` and `Authorization` headers to your terminal, so avoid running it in public CI build logs.
 
 To list every active proxy rule across system, global, and repo configs (along with the exact file defining each line), run:
 
@@ -121,19 +125,27 @@ git config --list --show-origin | grep -i proxy
 
 ## Remove or reset stale proxy rules
 
-Developers frequently get `Failed to connect to ... port 8080: Connection refused` weeks after leaving a test network because an old rule lingered in one of Git's three config scopes:
+Developers frequently get `Failed to connect to ... port 8080` weeks after leaving a test network because an old rule lingered in one of Git's three config scopes:
 
 ```bash
 git config --global --unset-all http.proxy
-git config --global --unset-all https.proxy
 git config --global --unset http.https://github.com.proxy
 git config --local --unset-all http.proxy
 ```
 
-Also check `env | grep -i proxy` in your shell; `http_proxy`, `https_proxy`, and `ALL_PROXY` still apply to Git whenever `http.proxy` is unset.
+`--unset` and `--unset-all` exit with code 5 when the key is not there, which is harmless here. Also check `env | grep -i proxy` in your shell; `http_proxy`, `https_proxy`, and `ALL_PROXY` still apply to Git whenever `http.proxy` is unset.
 
-## Troubleshooting
+## Common errors
 
-- ** HTTP `407 Proxy Authentication Required` in Git.** Special characters (`@`, `:`, `#`, `%`) inside an inline password break URL parsing. Either omit the password (`http://user@host:port`) so the credential helper passes it cleanly, or percent-encode special characters (`%40`, `%3A`).
-- **`RPC failed; curl 56 Recv failure` during a large clone.** An intermediate proxy timed out or modified chunked transfer encoding. Test switching the URL scheme from `http://` to `socks5h://` if your provider exposes a SOCKS5 port, so TLS runs over a raw TCP socket without HTTP proxy parsing.
-- **Git submodules ignore your repo-local proxy.** Submodule clones initialize their own `.git/modules/<name>/config`. Use `--global` host-scoped rules (`http.https://github.com.proxy`) or `-c http.proxy=...` on `git submodule update --init --recursive` so child invocations inherit the setting.
+| Error | Cause | Fix |
+|---|---|---|
+| `CONNECT tunnel failed, response 407` | Wrong proxy password. Special characters in an inline password can also cause it. | Omit the password so the credential helper supplies it, or percent-encode it. |
+| `could not read Password for 'http://proxyuser@proxy.example.com:8080': terminal prompts disabled` | Username-only URL with no stored password and no way to prompt. | Run once interactively with a credential helper. |
+| `Failed to connect to proxy.example.com port 8081 after 0 ms: Could not connect to server` | Wrong port, or a stale proxy rule. | Fix or unset the setting. |
+| `GnuTLS, handshake failed: An unexpected TLS packet was received.` | `https://` proxy URL on a plain HTTP port. | Use `http://`. |
+| `User was rejected by the SOCKS5 server (1 1).` | Wrong SOCKS5 login. | Check the credentials. |
+| `nc: authentication method negotiation failed` | The SOCKS5 proxy wants a login, which OpenBSD `nc` cannot send. | Use `ncat --proxy-auth`. |
+| `nc: Unable to read proxy passphrase` | `nc -P` had no terminal to prompt on. | Run from a terminal or use `ncat`. |
+| `Ncat: Error: authentication failed.` (SOCKS5) or `Ncat: Proxy returned status code 407.` (HTTP) | Wrong `--proxy-auth` value. | Check the login. |
+| A large clone stops partway through | Something on the path cuts long transfers. | Try the SOCKS5 port if there is one. |
+| Submodules skip your repo-local proxy | Each submodule has its own config. | Use a global host-scoped rule or `-c http.proxy=...`. |

@@ -17,6 +17,8 @@ related:
   - "openvpn-client-http-socks-proxy"
 ---
 
+A SOCKS5 form needs the protocol set to SOCKS5, a host, a port and, if the server asks for them, a username and password. Turn on remote DNS (`socks5h://` in curl) so the proxy resolves destination names.
+
 A "SOCKS5 configurator" usually means a proxy settings form in an application or operating system, or a small utility that generates a SOCKS5 profile from host, port, and credentials. Both ask for the same handful of values. Confusion starts when an app labels the protocol differently, offers SOCKS4 and SOCKS5 side by side, or adds a remote DNS checkbox that changes how hostnames are resolved.
 
 This guide explains each field and how to test a configuration. Examples use a static residential (ISP) endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=socks5-proxy-configuration-fields), with host, port, username, and password from the dashboard.
@@ -81,14 +83,15 @@ If names fail to resolve only when using `socks5h://`, the proxy may block or fa
 
 To check UDP, remember that SOCKS5 UDP requires server support and client support. Many HTTP-oriented apps only use TCP. Do not assume UDP will pass just because TCP works.
 
-## Common pitfalls
+## Common errors
 
-**SOCKS4 selected instead of SOCKS5.** SOCKS4 cannot carry IPv6, UDP, or username/password authentication. If authentication is configured and the handshake stalls, check the protocol type first.
-
-**Credentials in a URL with unescaped symbols.** A password containing `@` or `:` breaks URL parsing. Use separate fields or percent-encoding.
-
-**System proxy loops.** If a device-wide tool forwards traffic to a local port that itself points at the same system proxy, connections loop. Point local clients directly at the upstream SOCKS5 endpoint.
-
-**App ignores the system proxy.** Many games, updates services, and terminal programs ignore OS proxy settings. Configure them individually or use a transparent routing client.
+| Symptom or error | Cause | Fix |
+|---|---|---|
+| Authentication fields are greyed out or ignored | SOCKS4 or SOCKS4a is selected | Select SOCKS5 |
+| curl reports a proxy error instead of an HTTP 407 | SOCKS authentication happens before any HTTP request | Check username, password and that the port speaks SOCKS5 |
+| URL form fails to parse | `@`, `:`, `/` or `#` in the password | Percent-encode it or use separate fields |
+| Names fail with `socks5h://` but work with `socks5://` | The proxy cannot resolve that name | Try another name; switching to local DNS changes what your network sees |
+| Connections loop after setting a system proxy | A local forwarder points back at the system proxy | Point the forwarder directly at the upstream endpoint |
+| Some programs ignore the setting | They do not read the operating system proxy | Configure them individually or use a transparent routing client |
 
 A static SOCKS5 endpoint suits stable sessions and apps that need a consistent exit address. For varying exit addresses, plan endpoints separately instead of rotating credentials on one endpoint. Review [ProxyJam](https://proxyjam.com/pricing/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=socks5-proxy-configuration-fields) plans for current options, and use the proxy only as permitted by the target service and applicable law.

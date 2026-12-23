@@ -17,6 +17,8 @@ related:
   - "macos-network-proxy-setup"
 ---
 
+Go to **Settings > Wi-Fi**, tap the information icon next to your network, choose **Configure Proxy > Manual**, enter the server and port, add credentials under **Authentication** if needed, and save. The setting applies to that Wi-Fi network only, not to cellular data.
+
 iOS and iPadOS keep proxy configuration inside each Wi-Fi network. There is no switch that applies a proxy to cellular data, and there is no SOCKS5 field in the standard interface. The built-in form is designed for HTTP and HTTPS proxies, with optional authentication and a bypass list. This matters when your proxy provider expects credentials or a specific protocol, so it is worth checking your endpoint details before changing anything.
 
 For a static residential (ISP) endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=iphone-ipad-wifi-proxy-setup), the host, port, and login come from your dashboard. Have them ready, then follow the steps below.
@@ -51,17 +53,16 @@ Turn the proxy off first and open `https://api.ipify.org` in Safari. Note your n
 
 If authentication is enabled, iOS prompts for the password the first time a connection needs it. If you mistype it, the prompt can return repeatedly, or pages may stall. Go back into the proxy screen and re-enter the credentials carefully. Password managers can paste the value, but watch for trailing spaces.
 
-## Troubleshooting
+## Common errors
 
-**Safari shows the local IP even though the proxy is on.** Confirm the proxy was saved on the Wi-Fi network you are actually using. Join another SSID and the proxy setting does not follow unless you configure it there too.
-
-**Pages time out but the proxy host pings.** Check the port, confirm the endpoint accepts connections from your current public IP, and make sure the protocol is HTTP or HTTPS rather than SOCKS5. The iOS manual form cannot speak SOCKS5.
-
-**Authentication prompt loops.** The username or password is wrong, or the provider expects IP allowlisting instead of credentials. Verify on a desktop client with the same values.
-
-**Some sites load and others fail.** A PAC file or bypass list may be incomplete, or a target is rejecting the proxy exit. Temporarily clear **Ignore Proxy For** and test again.
-
-**The password prompt appears for unrelated apps.** The system sends proxy credentials only when the proxy challenges. An app using its own connection stack may still bypass the proxy entirely.
+| Symptom or error | Cause | Fix |
+|---|---|---|
+| Safari still shows your own address | The proxy was saved on a different Wi-Fi network | Open the network you are joined to and check **Configure Proxy** |
+| Password prompt keeps returning | Wrong credentials, a trailing space, or an endpoint that expects IP allowlisting | Retype both fields and compare with a desktop client |
+| Pages time out | Wrong port, or a SOCKS5 port in an HTTP-only form | Use the HTTP port |
+| **Configure Proxy** is greyed out or locked | A configuration profile manages the network | Ask the administrator or test on a personal device |
+| Proxy seems ignored while a VPN is on | The VPN captures or overrides the traffic | Disconnect it while testing |
+| Only some sites fail | A PAC file or **Ignore Proxy For** entry, or the site rejects the exit address | Clear the bypass list and compare another site |
 
 ## Managed devices and configuration profiles
 

@@ -1,0 +1,33 @@
+---
+title: "SOCKS4 vs SOCKS5: Differences and When to Use Each"
+description: "SOCKS5 adds authentication methods, UDP association, IPv6 and domain name targets to SOCKS4. See when an older SOCKS4 setting still matters."
+sources:
+  - "https://www.openssh.com/txt/socks4.protocol"
+  - "https://www.openssh.com/txt/socks4a.protocol"
+  - "https://www.rfc-editor.org/rfc/rfc1928"
+  - "https://www.rfc-editor.org/rfc/rfc1929"
+  - "https://proxyjam.com/socks5-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=socks4-vs-socks5"
+related:
+  - "socks5-proxy-configuration-fields"
+  - "proxychains-linux-chain-configuration"
+  - "a-parser-proxy-checker-task-setup"
+---
+
+Choose SOCKS5 whenever both your software and the proxy support it. SOCKS4 has no password authentication, no UDP, and addresses targets by IPv4. Pick it only when an older program offers nothing else and your endpoint accepts it.
+
+| | SOCKS4 | SOCKS4a | SOCKS5 |
+|---|---|---|---|
+| Target address | IPv4 | IPv4 or domain name | IPv4, IPv6 or domain name |
+| Authentication | User ID field, no password | User ID field, no password | Negotiated methods, including username and password (RFC 1929) |
+| Commands | `CONNECT`, `BIND` | `CONNECT`, `BIND` | `CONNECT`, `BIND`, `UDP ASSOCIATE` |
+| Name resolution on the proxy | No | Yes | Yes, when the client sends a name |
+
+## When to pick which
+
+- **SOCKS5:** new setups, endpoints with a username and password, remote DNS.
+- **SOCKS4a:** a legacy client that needs the proxy to resolve names.
+- **SOCKS4:** a legacy client where nothing newer is selectable.
+
+A SOCKS4 client cannot talk to a SOCKS5-only listener just because the port is right: the handshakes differ. A SOCKS5 label also does not guarantee UDP, which the server must permit.
+
+[ProxyChains-NG](../../proxy-setup/proxy-routing-tunneling/proxychains-linux-chain-configuration/) accepts SOCKS4, SOCKS4a, SOCKS5 and HTTP entries. For the fields a SOCKS5 form asks for, see [SOCKS5 configuration fields](../../proxy-setup/proxy-routing-tunneling/socks5-proxy-configuration-fields/). ProxyJam static residential proxies support [SOCKS5](https://proxyjam.com/socks5-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=socks4-vs-socks5) and HTTP.

@@ -17,6 +17,8 @@ related:
   - "linux-iptables-transparent-proxy"
 ---
 
+To send Fiddler Classic traffic through an upstream proxy, open **Tools > Options > Gateway**, choose **Manual Proxy Configuration**, and enter the endpoint as `host:port`. Fiddler keeps capturing on `127.0.0.1:8888` while requests leave through the upstream.
+
 Fiddler Classic is a local interception proxy. It registers itself as the system proxy on Windows so browsers and other WinINet-aware apps send their requests to Fiddler on `127.0.0.1:8888`, where you can inspect, rewrite, and replay them. Often you also want those outbound requests to leave from a different network location, either to test geo-specific behavior, to debug a corporate gateway, or to compare responses from a clean exit. That is the upstream proxy or gateway feature.
 
 This guide uses a static residential (ISP) endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=fiddler-classic-upstream-proxy) as the upstream example. Keep the host, port, protocol, and credentials from your dashboard at hand.
@@ -65,7 +67,14 @@ If the page shows your local IP, one of these is happening:
 - The client is not using Fiddler at all, for example a browser with its own proxy extension or a service using WinHTTP.
 - The upstream string has the wrong protocol, causing Fiddler to fall back to direct connections.
 
-If requests fail with 407, the upstream rejected the credentials. Re-enter them on the Gateway tab and restart capture. If the connection times out, verify that the provider allows your public IP or that the username and password are correct.
+## Common errors
+
+| Symptom or error | Cause | Fix |
+|---|---|---|
+| The IP page shows your local address | The client is not using Fiddler, or the gateway setting is not applied | Check the client's proxy settings and the Gateway tab |
+| Requests fail with 407 | The upstream rejects the credentials | Check them with curl against the same endpoint |
+| Only `CONNECT` tunnels appear for HTTPS | **Decrypt HTTPS traffic** is off, or the certificate is not trusted | Enable it under **Tools > Options > HTTPS** and trust the root certificate |
+| Internet access breaks after Fiddler closes unexpectedly | The system proxy still points to `127.0.0.1:8888` | Turn off the proxy in Windows proxy settings |
 
 ## Filtering the session view
 

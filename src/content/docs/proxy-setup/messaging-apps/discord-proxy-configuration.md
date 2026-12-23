@@ -7,6 +7,7 @@ primary_keyword: "discord proxy"
 search_intent: "informational"
 last_reviewed: "2026-12-18"
 sources:
+  - "https://docs.discord.com/developers/topics/opcodes-and-status-codes"
   - "https://support.discord.com/hc/en-us/articles/115001310031-Voice-Connection-Errors"
   - "https://support.discord.com/hc/en-us/articles/38749827197591-A-V-E2EE-Enforcement-for-Non-Stage-Voice-Calls"
   - "https://www.electronjs.org/docs/latest/api/command-line-switches"
@@ -18,6 +19,8 @@ related:
   - "google-chrome-proxy-configuration"
   - "socksdroid-android-socks5-setup"
 ---
+
+Discord has no proxy setting of its own, so route it through a proxied browser profile (Discord Web) or a per-app client such as Proxifier for the desktop app. Text and files work through HTTP or SOCKS5; voice and video need a route that can carry UDP.
 
 Unlike Telegram or WhatsApp, **Discord has no built-in proxy menu** inside User Settings on desktop or mobile. Choosing how to route Discord depends on a protocol split inside the app itself:
 
@@ -42,7 +45,7 @@ If your team manages an authorized community or support workspace and primarily 
 1. Create a separate Firefox or Chrome profile used only for that workspace.
 2. Attach your proxy to that profile:
    - In **Chrome or Edge**, install the [ProxyJam browser extension](https://proxyjam.com/browser-extension/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=discord-proxy-configuration) or FoxyProxy and select your HTTP endpoint.
-   - In **Firefox**, open **Settings > Network Settings**, choose **Manual proxy configuration**, enter your HTTP or SOCKS5 endpoint (with **Proxy DNS when using SOCKS v5** enabled), and save.
+   - In **Firefox**, open **Settings > Privacy and security > Configure proxy**, choose **Manual proxy configuration**, enter your HTTP or SOCKS5 endpoint (with **Proxy DNS when using SOCKS v5** enabled), and save.
 3. Verify the profile's exit IP at `https://api.ipify.org` in a tab first, then sign in to `https://discord.com/app`.
 4. If you do not use voice calls in that browser profile, restrict WebRTC local IP leakage in the browser's privacy settings or extension controls so STUN probes do not expose your local LAN or ISP address alongside the proxy IP.
 
@@ -63,11 +66,20 @@ When text chat works through your proxy and voice channels refuse to connect, in
 - **Voice gateway close code `4017`:** starting in March 2026, Discord enforces the **DAVE** (Audio & Video End-to-End Encryption) protocol on non-stage voice and video calls. Out-of-date desktop or third-party clients are rejected with code `4017` regardless of your proxy; update the official Discord app (temporarily allowing `Update.exe` through your proxy or updating directly) before debugging network routes.
 - **High ping spikes or robotic audio:** turn off **Enable Quality of Service High Packet Priority** under **User Settings > Voice & Video** (QoS DSCP tags sometimes get dropped by intermediate gateways) and pick a proxy endpoint geographically close to both you and the server's voice region.
 
+## Common errors
+
+| Symptom or error | Cause | Fix |
+|---|---|---|
+| Voice stays on connecting or reports no route while chat works | The route carries TCP only and drops voice UDP | Use a client and SOCKS5 endpoint that both relay UDP, or connect voice directly |
+| Voice gateway close code `4017` | The client does not support Discord's end-to-end encryption protocol (DAVE) | Update the official app |
+| `--proxy-server` does not work with a username and password proxy | Electron does not support a username and password for this switch | Use a per-app client that stores credentials |
+| The route drops after a Discord update on Windows | The rule covers `Discord.exe` but not the updater | Add `Update.exe` to the same rule |
+
 ## Verify and stay within platform rules
 
 Discord displays no outbound IP inside User Settings. Confirm your routing before launching Discord:
 
 1. In the exact same proxied browser profile (or by adding `curl.exe` temporarily to the same Proxifier rule as `Discord.exe`), query `https://api.ipify.org` and verify it prints your ProxyJam endpoint IP.
-2. InsideProxifier, Potatso, or your client's live connection monitor, open Discord and confirm `gateway.discord.gg:443` and `discord.com:443` show your proxy as the active outbound rule rather than `Direct`.
+2. Inside Proxifier, Potatso, or your client's live connection monitor, open Discord and confirm `gateway.discord.gg:443` and `discord.com:443` show your proxy as the active outbound rule rather than `Direct`.
 
 Keep one stable static residential IP assigned to your workspace rather than rotating regions every few minutes, which triggers security verification prompts. Never use proxies for automated self-bots, unsolicited mass messaging, or account creation abuse; follow Discord's Terms of Service and Community Guidelines at all times.

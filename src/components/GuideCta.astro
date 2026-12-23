@@ -1,0 +1,73 @@
+---
+/**
+ * Contextual ProxyJam note under a guide. The only product claim allowed here:
+ * static residential (ISP) proxies supporting HTTP and SOCKS5.
+ */
+interface Props {
+  section: string;
+  slug: string;
+}
+const { section, slug } = Astro.props;
+
+const link = (path: string) => {
+  const url = new URL(path, 'https://proxyjam.com/');
+  url.search = new URLSearchParams({
+    utm_source: 'proxy-setup-guides',
+    utm_medium: 'referral',
+    utm_campaign: 'guide-context-cta',
+    utm_content: slug,
+  }).toString();
+  return url.href;
+};
+
+const isp = { path: '/isp-proxies/', label: 'ISP proxies' };
+const socks = { path: '/socks5-proxies/', label: 'SOCKS5 proxies' };
+const pricing = { path: '/pricing/', label: 'Pricing' };
+
+const notes: Record<string, { text: string; links: (typeof isp)[] }> = {
+  'proxy-routing-tunneling': {
+    text: 'Routing rules and tunnel clients need an endpoint to point at. If your client accepts HTTP or SOCKS5, a static residential (ISP) proxy fits; pick the protocol the client handles best.',
+    links: [socks, isp, pricing],
+  },
+  'scripting-workflow-automation': {
+    text: 'For scripts and workflows that should keep the same proxy address between runs, look at static residential (ISP) proxies with HTTP or SOCKS5. If every request needs a new address, a static proxy is the wrong tool.',
+    links: [isp, socks, pricing],
+  },
+  'scraping-data-extraction': {
+    text: 'Static residential (ISP) proxies with HTTP or SOCKS5 fit jobs that need a stable address. Jobs that need a new address for every request call for a rotating setup instead.',
+    links: [isp, pricing],
+  },
+  'traffic-inspection-debugging': {
+    text: 'When a debugging tool forwards to an upstream proxy, a static residential (ISP) proxy with HTTP or SOCKS5 keeps the upstream address the same while you compare requests. Check which of the two your tool accepts.',
+    links: [isp, socks, pricing],
+  },
+  'desktop-mobile-setup': {
+    text: 'For a system or Wi-Fi proxy setting, a static residential (ISP) proxy gives you one address to enter once. It supports HTTP and SOCKS5; check which protocol your operating system field accepts.',
+    links: [isp, pricing],
+  },
+  'messaging-apps': {
+    text: 'ProxyJam static residential (ISP) proxies speak HTTP and SOCKS5. They fit only apps with a proxy field for one of these; MTProto or app-specific proxy settings need a different kind of server.',
+    links: [socks, isp],
+  },
+  'browsers-extensions': {
+    text: 'For a browser or extension profile, a static residential (ISP) proxy with HTTP or SOCKS5 keeps the same address across sessions. Check how your browser handles proxy authentication for the protocol you choose.',
+    links: [isp, socks, pricing],
+  },
+  'multi-profile-browsers': {
+    text: 'If each profile should keep its own fixed address, assign one static residential (ISP) proxy per profile, over HTTP or SOCKS5.',
+    links: [isp, pricing],
+  },
+  'campaign-tracking-tools': {
+    text: 'Tracking software that accepts an HTTP or SOCKS5 proxy can use a static residential (ISP) proxy, so checks come from the same address each time.',
+    links: [isp, pricing],
+  },
+};
+// Apps whose proxy field takes neither HTTP nor SOCKS5.
+const note = slug === 'whatsapp-in-app-proxy-setup' ? undefined : notes[section];
+---
+{note && (
+  <aside class="guide-cta" aria-label="ProxyJam proxies for this task">
+    <p><strong>Need a proxy for this?</strong> {note.text}</p>
+    <ul>{note.links.map((item) => <li><a href={link(item.path)}>{item.label}</a></li>)}</ul>
+  </aside>
+)}

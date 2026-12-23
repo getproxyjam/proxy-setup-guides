@@ -17,6 +17,8 @@ related:
   - "linux-iptables-transparent-proxy"
 ---
 
+On Android, edit the connected Wi-Fi network, set **Proxy** to **Manual**, then enter the hostname and port and save. The stock dialog takes an HTTP proxy only, with no username, password or SOCKS5 fields, and does not cover mobile data.
+
 Android exposes proxy configuration per saved Wi-Fi network rather than as a single phone-wide switch. The interface is plain: a host, a port, and a list of bypassed addresses. That simplicity covers most HTTP proxy testing, but it also means there are no credentials fields and no SOCKS5 option in the stock dialog. Understanding those boundaries before you start saves a lot of debugging.
 
 Stock Android steps below apply to Pixel and other AOSP-based devices. Samsung One UI and other manufacturer skins move the labels around; the underlying fields are the same. If you need a static residential (ISP) endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=android-wifi-proxy-setup), have the host, port, and access method from your dashboard ready.
@@ -79,6 +81,16 @@ The emulator proxy applies to the emulated device's network stack. Inside the gu
 With the proxy disabled, open Chrome on the phone and visit `https://api.ipify.org`. Record the result. Enable the manual proxy, wait for Wi-Fi to reconnect, and reload the page. The address should change to the proxy's exit IP, which for a ProxyJam static residential endpoint is the fixed address shown in your dashboard. Also test a second app to see whether it honors the system proxy or connects directly.
 
 If the browser shows an error page, look at the wording. A DNS failure for the proxy hostname usually means a typo or a captive DNS problem. A connection refused or timeout points to the wrong port or a provider firewall that has not allowlisted your current public IP. An HTTP 407 or repeated login popup indicates the endpoint wants authentication that Android's native field cannot supply.
+
+## Common errors
+
+| Symptom or error | Cause | Fix |
+|---|---|---|
+| Proxy fields are not visible | They are collapsed under **Advanced options** | Expand the options |
+| Page reports that the proxy hostname cannot be resolved | Typo, or `http://` was typed into the hostname field | Enter the bare hostname or IP |
+| Sign-in popup or 407 | The endpoint wants credentials the stock dialog cannot store | Use IP allowlisting if available, or a client app that sends credentials |
+| Proxy stays active after you tested with ADB | The global `http_proxy` setting persists | Run `adb shell settings put global http_proxy :0` and reboot if needed |
+| Emulator ignores the guest Wi-Fi proxy | It was started with `-http-proxy` | Restart the emulator without that flag |
 
 ## Practical setup checklist
 

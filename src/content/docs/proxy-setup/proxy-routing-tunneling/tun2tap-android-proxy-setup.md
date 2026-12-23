@@ -61,12 +61,15 @@ Use a test endpoint first. From a [ProxyJam](https://proxyjam.com/isp-proxies/?u
 3. Run a DNS leak test page in the routed browser. The resolvers shown should be the ones you configured, not your carrier's. Android's Private DNS setting can interfere, so set it to Off or Automatic while testing.
 4. Switch between Wi-Fi and cellular and repeat step 1.
 
-## Limits and common problems
+## Common errors
 
-- Connected with no internet: the usual causes are the wrong protocol for the port, bad credentials, or a UDP setting the proxy does not support. Turn UDP off, retest, then change one setting at a time.
-- Another VPN stopped: expected, see the one-VPN rule above.
-- Tunnel dies in the background: set the app's battery usage to unrestricted in Android settings.
-- No SOCKS4 or SSH: the listing names SOCKS5 and HTTP only.
+| Symptom or error | Cause | Fix |
+|---|---|---|
+| Connected but no internet | Protocol does not match the port, or credentials are wrong | Change one setting at a time and test the endpoint from a computer |
+| Browsing works but some apps stall after enabling UDP | The UDP method chosen (badvpn-UDP or SOCKS5 UDP Associate) is not supported by your server | Turn UDP off and retest |
+| No field for credentials in your build | Unconfirmed: the listing does not document authentication | Test with a non-sensitive endpoint, or use SocksDroid or Super Proxy, which document it |
+| Cannot add an SSH or SOCKS4 server | The listing names SOCKS5 and HTTP only | Use a supported protocol |
+| Another VPN disconnects | Android runs one VPN at a time | Use one or the other |
 
 ## Undo
 

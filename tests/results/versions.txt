@@ -1,0 +1,55 @@
+Run date: 2026-12-23
+Docker: 29.7.2 arm64
+
+image | id or repo digest
+golang:1.27.5 | golang@sha256:3e9fdd830830e9c6005d172aefd8a14aa1fd193c9975c6cb244b7810173f6d1a
+eclipse-temurin:25-jdk | eclipse-temurin@sha256:a3004be8af9de358fb952d3535a3c3475d16d32430b9dff29f91a6fb8f9c8677
+eclipse-temurin:21-jdk | eclipse-temurin@sha256:a23dfdaf46f0fed2a5332565fe504fc02cfe0149ca68f6a58722ab96020cf68d
+mcr.microsoft.com/dotnet/sdk:10.0 | mcr.microsoft.com/dotnet/sdk@sha256:75e4e163eab3277548a21815b44d3ac4aef3ecfd86150ab7543ba9074555dc2e
+php:8.5.14-cli | php@sha256:190ab2c0f358e58b04db4878a65d9364368bf8af51ee4ba456e2da1d4c1610a4
+debian:trixie-slim | debian@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979
+python:3.14.11-slim | python@sha256:f184ac0582d6fbb935f7398493e0e2dc0a378afb0ee0ce9fe9cf42529e419f76
+node:26.15.1-trixie-slim | node@sha256:a74d637856659a6f5bb7e8e815a0c9c0be1901711ae0d0279c1e8a53e8d0c27e
+debian:bookworm-slim | debian@sha256:8fc23199a66929a35c183c2592c022cd5a99f07fd512fc0e1b9cee4b7329fe2c
+docker.n8n.io/n8nio/n8n:3.7.4 | docker.n8n.io/n8nio/n8n@sha256:4081c664e5529bf7c67ef82a95c843a3d2ab7e338f710e8ce6c69d4719e0105c
+
+Squid Cache: Version 5.7
+Dante v1.4.2.  Copyright (c) 1997 - 2014 Inferno Nettverk A/S, Norway
+
+VERSION .NET SDK 10.0.405
+VERSION @playwright/mcp 0.0.88
+VERSION Chromium 156.0.8078.159 built on Debian GNU/Linux 13 (trixie)
+VERSION GNU Wget 1.25.0 built on linux-gnu.
+VERSION Mozilla Firefox 153.9.0esr, geckodriver 0.36.0 (a3d508507022 2025-02-24 15:57 +0000)
+VERSION Ncat: Version 7.95 ( https://nmap.org/ncat )
+VERSION Node v26.15.1, undici 8.14.1
+VERSION Node v26.15.1, undici 8.14.1 (bundled 8.14.1)
+VERSION OpenSSH_10.0p2 Debian-7+deb13u4, OpenSSL 3.5.10 1 Dec 2026
+VERSION PHP 8.5.14, libcurl 8.14.1
+VERSION PySocks 1.7.1
+VERSION Python 3.13.5 (selenium cases)
+VERSION Python 3.14.11
+VERSION Python 3.14.11, SQLite 3.46.1
+VERSION aiohttp 3.14.5
+VERSION apt 3.0.4 (arm64) on Debian 13.8
+VERSION axios 1.23.0
+VERSION curl 8.14.1 (aarch64-unknown-linux-gnu) libcurl/8.14.1 OpenSSL/3.5.10 zlib/1.3.1 brotli/1.1.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.64.0 nghttp3/1.8.0 librtmp/2.3 OpenLDAP/2.6.10
+VERSION git version 2.47.3
+VERSION go version go1.27.5 linux/arm64
+VERSION httpx 0.29.0
+VERSION n8n 3.7.4
+VERSION npm 11.21.3, Node v26.15.1
+VERSION openjdk version "21.0.13.1" 2026-11-17 LTS
+VERSION openjdk version "25.0.5.1" 2026-11-17 LTS
+VERSION pip 26.3.1 on Python 3.14.11
+VERSION playwright (node) 1.66.1, puppeteer 26.3.0
+VERSION playwright (python) 1.66.1
+VERSION pnpm 12.30.1
+VERSION python-socks 3.2.2
+VERSION requests 2.34.2
+VERSION ruff 0.17.8
+VERSION selenium (python) 4.55.0
+VERSION socksio 1.0.0
+VERSION uv 0.14.0, mcp-server-fetch 2026.12.18
+VERSION yarn berry 4.19.0
+VERSION yarn classic 1.22.22
