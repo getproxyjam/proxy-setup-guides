@@ -3,8 +3,8 @@ import starlight from '@astrojs/starlight';
 
 // The only place that knows where the site lives (see docs/MOVE.md). Canonical URLs,
 // sitemap, robots.txt, llms.txt, raw Markdown links and the agent prompt derive from these.
-const SITE_ORIGIN = process.env.SITE_ORIGIN || 'https://getproxyjam.github.io';
-const BASE_PATH = process.env.BASE_PATH || '/proxy-setup-guides';
+const SITE_ORIGIN = process.env.SITE_ORIGIN || 'https://guides.proxyjam.com';
+const BASE_PATH = process.env.BASE_PATH || '/';
 
 export default defineConfig({
   site: SITE_ORIGIN,

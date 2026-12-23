@@ -2,7 +2,7 @@
 
 **Practical, original English-language documentation for configuring proxies in the tools people use.** The collection covers desktop and mobile devices, proxy clients, browsers, automation, scraping, traffic inspection, messaging, and browser profile workflows.
 
-- **Read the guides:** [Proxy Setup Guides on GitHub Pages](https://getproxyjam.github.io/proxy-setup-guides/)
+- **Read the guides:** [Proxy Setup Guides](https://guides.proxyjam.com/)
 - **Browse the source:** [getproxyjam/proxy-setup-guides](https://github.com/getproxyjam/proxy-setup-guides)
 - **Explore ProxyJam:** [proxyjam.com](https://proxyjam.com/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=readme)
 
@@ -14,15 +14,15 @@ There are 113 guides across nine task-based sections. Start with a section index
 
 | Section | Guides | Browse |
 | --- | --- | --- |
-| [Proxy Routing & Tunneling](https://getproxyjam.github.io/proxy-setup-guides/proxy-setup/proxy-routing-tunneling/) | Configure proxy clients, routing rules, tunnels, and DNS behavior. | [`src/content/docs/proxy-setup/proxy-routing-tunneling/`](src/content/docs/proxy-setup/proxy-routing-tunneling/) |
-| [Scripting & Workflow Automation](https://getproxyjam.github.io/proxy-setup-guides/proxy-setup/scripting-workflow-automation/) | Add proxy support to scripts, APIs, browser automation, and workflow tools. | [`src/content/docs/proxy-setup/scripting-workflow-automation/`](src/content/docs/proxy-setup/scripting-workflow-automation/) |
-| [Scraping & Data Extraction](https://getproxyjam.github.io/proxy-setup-guides/proxy-setup/scraping-data-extraction/) | Configure proxies for cURL, Python, scraping frameworks, and extraction tools. | [`src/content/docs/proxy-setup/scraping-data-extraction/`](src/content/docs/proxy-setup/scraping-data-extraction/) |
-| [Traffic Inspection & Debugging](https://getproxyjam.github.io/proxy-setup-guides/proxy-setup/traffic-inspection-debugging/) | Route traffic through debugging tools and understand their proxy settings. | [`src/content/docs/proxy-setup/traffic-inspection-debugging/`](src/content/docs/proxy-setup/traffic-inspection-debugging/) |
-| [Desktop & Mobile Setup](https://getproxyjam.github.io/proxy-setup-guides/proxy-setup/desktop-mobile-setup/) | Set system, Wi-Fi, and device-level proxy settings. | [`src/content/docs/proxy-setup/desktop-mobile-setup/`](src/content/docs/proxy-setup/desktop-mobile-setup/) |
-| [Messaging Apps](https://getproxyjam.github.io/proxy-setup-guides/proxy-setup/messaging-apps/) | Understand proxy options and limitations in messaging applications. | [`src/content/docs/proxy-setup/messaging-apps/`](src/content/docs/proxy-setup/messaging-apps/) |
-| [Browsers & Extensions](https://getproxyjam.github.io/proxy-setup-guides/proxy-setup/browsers-extensions/) | Configure browser proxy settings, extensions, and browser automation actions. | [`src/content/docs/proxy-setup/browsers-extensions/`](src/content/docs/proxy-setup/browsers-extensions/) |
-| [Multi-Profile Browsers](https://getproxyjam.github.io/proxy-setup-guides/proxy-setup/multi-profile-browsers/) | Organize proxy assignments, sessions, rules, and troubleshooting by profile. | [`src/content/docs/proxy-setup/multi-profile-browsers/`](src/content/docs/proxy-setup/multi-profile-browsers/) |
-| [Campaign Tracking Tools](https://getproxyjam.github.io/proxy-setup-guides/proxy-setup/campaign-tracking-tools/) | Configure proxy use in campaign and tracking software. | [`src/content/docs/proxy-setup/campaign-tracking-tools/`](src/content/docs/proxy-setup/campaign-tracking-tools/) |
+| [Proxy Routing & Tunneling](https://guides.proxyjam.com/proxy-setup/proxy-routing-tunneling/) | Configure proxy clients, routing rules, tunnels, and DNS behavior. | [`src/content/docs/proxy-setup/proxy-routing-tunneling/`](src/content/docs/proxy-setup/proxy-routing-tunneling/) |
+| [Scripting & Workflow Automation](https://guides.proxyjam.com/proxy-setup/scripting-workflow-automation/) | Add proxy support to scripts, APIs, browser automation, and workflow tools. | [`src/content/docs/proxy-setup/scripting-workflow-automation/`](src/content/docs/proxy-setup/scripting-workflow-automation/) |
+| [Scraping & Data Extraction](https://guides.proxyjam.com/proxy-setup/scraping-data-extraction/) | Configure proxies for cURL, Python, scraping frameworks, and extraction tools. | [`src/content/docs/proxy-setup/scraping-data-extraction/`](src/content/docs/proxy-setup/scraping-data-extraction/) |
+| [Traffic Inspection & Debugging](https://guides.proxyjam.com/proxy-setup/traffic-inspection-debugging/) | Route traffic through debugging tools and understand their proxy settings. | [`src/content/docs/proxy-setup/traffic-inspection-debugging/`](src/content/docs/proxy-setup/traffic-inspection-debugging/) |
+| [Desktop & Mobile Setup](https://guides.proxyjam.com/proxy-setup/desktop-mobile-setup/) | Set system, Wi-Fi, and device-level proxy settings. | [`src/content/docs/proxy-setup/desktop-mobile-setup/`](src/content/docs/proxy-setup/desktop-mobile-setup/) |
+| [Messaging Apps](https://guides.proxyjam.com/proxy-setup/messaging-apps/) | Understand proxy options and limitations in messaging applications. | [`src/content/docs/proxy-setup/messaging-apps/`](src/content/docs/proxy-setup/messaging-apps/) |
+| [Browsers & Extensions](https://guides.proxyjam.com/proxy-setup/browsers-extensions/) | Configure browser proxy settings, extensions, and browser automation actions. | [`src/content/docs/proxy-setup/browsers-extensions/`](src/content/docs/proxy-setup/browsers-extensions/) |
+| [Multi-Profile Browsers](https://guides.proxyjam.com/proxy-setup/multi-profile-browsers/) | Organize proxy assignments, sessions, rules, and troubleshooting by profile. | [`src/content/docs/proxy-setup/multi-profile-browsers/`](src/content/docs/proxy-setup/multi-profile-browsers/) |
+| [Campaign Tracking Tools](https://guides.proxyjam.com/proxy-setup/campaign-tracking-tools/) | Configure proxy use in campaign and tracking software. | [`src/content/docs/proxy-setup/campaign-tracking-tools/`](src/content/docs/proxy-setup/campaign-tracking-tools/) |
 
 ## Run locally
 
@@ -78,7 +78,7 @@ The `work/` directory is reserved for private editorial briefs and QA records. I
 GitHub Actions builds and deploys the site to GitHub Pages when `main` is updated. The workflow runs `npm ci`, `npm run validate`, and `npm run build`, then publishes `dist/`. You can also start the same workflow from the [Actions page](https://github.com/getproxyjam/proxy-setup-guides/actions) with **Deploy to GitHub Pages → Run workflow**.
 
 - [Latest Pages workflow runs](https://github.com/getproxyjam/proxy-setup-guides/actions/workflows/pages.yml)
-- [Published site](https://getproxyjam.github.io/proxy-setup-guides/)
+- [Published site](https://guides.proxyjam.com/)
 
 ## Site services
 

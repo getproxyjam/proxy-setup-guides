@@ -1,6 +1,6 @@
 # Moving the site to https://guides.proxyjam.com
 
-Until the move, the site stays at `https://getproxyjam.github.io/proxy-setup-guides/`.
+The site moved here from `https://getproxyjam.github.io/proxy-setup-guides/` (see Status at the end).
 
 ## What GitHub documents, and what was only observed
 
@@ -46,3 +46,7 @@ Canonical URLs, Open Graph image, JSON-LD, sitemap, `robots.txt`, `llms.txt`, ra
 - The consent cookie is then set on `.proxyjam.com` under the name `cookie-consent`, the same as proxyjam.com uses, so one decision covers both.
 - `robots.txt` starts to count: crawlers read it only at the host root, so today's copy under `/proxy-setup-guides/` is not used. Submit the sitemap in Search Console by hand until the move.
 - Visitors who already answered on github.io are asked again.
+
+## Status
+
+Moved on 2026-12-23. The steps above are kept as a record. Do not remove the custom domain in the Pages settings: the redirects from the old `github.io` URLs depend on it.

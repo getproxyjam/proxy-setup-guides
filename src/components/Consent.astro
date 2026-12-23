@@ -7,7 +7,7 @@
 import { GA4_ID } from '../consts';
 ---
 {GA4_ID && (
-  <div class="consent not-content" data-ga4={GA4_ID}>
+  <div class="consent not-content" data-ga4={GA4_ID} data-host={new URL(import.meta.env.SITE).hostname}>
     <button type="button" class="consent__settings" data-consent-open hidden>Cookie settings</button>
     <div class="consent__card not-content" role="region" aria-label="Cookie consent" tabindex="-1" hidden>
       <p><strong>Cookies</strong>: with your permission we use Google Analytics to count visits and clicks to proxyjam.com. Nothing is loaded unless you accept.</p>
@@ -38,6 +38,8 @@ import { GA4_ID } from '../consts';
     };
 
     function start() {
+      // Local builds and previews must not report into the live property.
+      if (host !== root.getAttribute('data-host')) return;
       window['ga-disable-' + id] = false;
       if (started) return;
       started = true;
