@@ -1,0 +1,74 @@
+name: Guide tests
+
+on:
+  schedule:
+    - cron: '17 6 3 * *'
+  workflow_dispatch:
+    inputs:
+      pinned:
+        description: Use the pinned "Tested on" versions (tells a harness fault from a library update)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: guide-tests
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      LATEST: ${{ inputs.pinned && '0' || '1' }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      # the step limit is below the job limit so that a hang still reaches the steps after it
+      - name: Run the guide tests
+        timeout-minutes: 75
+        shell: bash
+        run: tests/run.sh 2>&1 | tee tests/results/run.log
+      - name: Upload logs
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: guide-test-logs
+          path: |
+            tests/results/*.log
+            tests/results/versions*.txt
+      - name: Open, update or close the issue
+        if: ${{ (success() || failure()) && !inputs.pinned }}
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          OUTCOME: ${{ job.status }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          title='Guide tests failing'
+          number=$(gh issue list --state open --limit 500 --json number,title \
+            --jq "[.[] | select(.title == \"$title\")][0].number // empty")
+          if [ "$OUTCOME" = success ]; then
+            if [ -n "$number" ]; then
+              gh issue close "$number" --comment "Green again: $RUN_URL"
+            fi
+            exit 0
+          fi
+          {
+            echo "The monthly run against the newest library versions failed: $RUN_URL"
+            echo
+            echo "Logs are in the run's guide-test-logs artifact. Run the workflow with \"pinned\" checked to tell a harness fault from a library update."
+            echo
+            echo '```'
+            grep -E 'FAILED|^FAIL' tests/results/run.log | head -60 || tail -20 tests/results/run.log || true
+            echo '```'
+          } > body.md
+          if [ -n "$number" ]; then
+            gh issue comment "$number" --body-file body.md
+          else
+            gh issue create --title "$title" --body-file body.md
+          fi

@@ -49,7 +49,8 @@ expect "ALL_PROXY fallback" "^$PROXY_IP" "ALL_PROXY=$HTTP_URL $(run def)"
 show "no variables on Linux: direct (fails on this isolated network)" "$(run def) 2>&1 | grep -m2 -E 'Exception'"
 # factory block: needs a package, restored from nuget.org through the test proxy
 mkdir -p /tmp/c/factory; cd /tmp/c/factory
-printf '<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net10.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings></PropertyGroup><ItemGroup><PackageReference Include="Microsoft.Extensions.Http" Version="10.0.0" /><PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.0" /></ItemGroup></Project>\n' > factory.csproj
+V=10.0.0; [ "${LATEST:-0}" != 1 ] || V='*'
+printf '<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net10.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings></PropertyGroup><ItemGroup><PackageReference Include="Microsoft.Extensions.Http" Version="%s" /><PackageReference Include="Microsoft.Extensions.Hosting" Version="%s" /></ItemGroup></Project>\n' "$V" "$V" > factory.csproj
 { cat <<'CS'
 using System.Net;
 using Microsoft.Extensions.DependencyInjection;

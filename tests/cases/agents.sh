@@ -23,5 +23,5 @@ send({"jsonrpc": "2.0", "id": 2, "method": "tools/call", "params": {"name": "fet
 print(p.stdout.readline())
 p.kill()
 PY
-show "mcp-server-fetch tool call with HTTPS_PROXY in env" "python mcp.py 2>&1 | tail -3"
+expect "mcp-server-fetch tool call with HTTPS_PROXY in env" "$PROXY_IP" "python mcp.py 2>&1 | tail -3"
 done_case

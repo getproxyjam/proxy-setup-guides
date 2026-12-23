@@ -3,7 +3,8 @@
 G=/code/pip-proxy-configuration
 export PIP_DISABLE_PIP_VERSION_CHECK=1
 export PIP_PROXY_URL=$HTTP_URL
-python -m pip install -q --proxy "$HTTP_URL" pip==26.3.1 2>&1 | grep -v '^\[notice'
+PIP=pip==26.3.1; [ "${LATEST:-0}" != 1 ] || PIP=pip
+python -m pip install -q -U --proxy "$HTTP_URL" "$PIP" 2>&1 | grep -v '^\[notice'
 echo "VERSION pip $(python -m pip --version | awk '{print $2}') on $(python -V)"
 D='python -m pip download six --no-deps -d /tmp/dl --no-cache-dir --retries 0 --timeout 10'
 expect "no proxy: direct access is impossible" "from versions: none" "$D"

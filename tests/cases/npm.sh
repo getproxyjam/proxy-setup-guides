@@ -23,7 +23,7 @@ new; show "wrong password" "npm install left-pad --https-proxy=http://testuser:n
 new; show "wrong port" "npm install left-pad --https-proxy=http://testuser:testpass@proxy.example.com:8081 2>&1 | head -6"
 new; show "wrong scheme: https proxy url" "npm install left-pad --https-proxy=https://testuser:testpass@proxy.example.com:8080 2>&1 | head -6"
 new; show "socks5 url" "npm install left-pad --https-proxy=socks5://testuser:testpass@proxy.example.com:1080 2>&1 | head -6"
-new; show "socks5h url" "npm install left-pad --https-proxy=socks5h://testuser:testpass@proxy.example.com:1080 2>&1 | head -6"
+new; expect "socks5h url" "added 1 package" "npm install left-pad --https-proxy=socks5h://testuser:testpass@proxy.example.com:1080 2>&1 | head -6"
 new; show "socks5h wrong password" "npm install left-pad --https-proxy=socks5h://testuser:nope@proxy.example.com:1080 2>&1 | head -6"
 new; show "cafile with the system bundle" "cp /etc/ssl/certs/ca-certificates.crt /tmp/n/ca.pem; npm ping --cafile=/tmp/n/ca.pem --https-proxy=$HTTP_URL 2>&1 | tail -2"
 new; show "undo block" "npm config set https-proxy $HTTP_URL; $(cat $G/bash-*.txt | grep -E '^(npm config delete|unset)'); npm config ls"
@@ -38,11 +38,11 @@ new; : > yarn.lock
 show "Yarn Berry ignores npm's variable names" "HTTPS_PROXY= npm_config_https_proxy=$HTTP_URL YARN_HTTP_RETRY=0 YARN_ENABLE_IMMUTABLE_INSTALLS=false YARN_ENABLE_GLOBAL_CACHE=false $B add left-pad 2>&1 | tail -4"
 Y='yarn --no-progress --cache-folder /tmp/n/cache --network-timeout 8000'
 new; expect "Yarn Classic: config set https-proxy" "success" "yarn config set https-proxy $HTTP_URL; yarn config list | grep -i proxy; $Y add left-pad"
-new; show "Yarn Classic: HTTPS_PROXY variable" "HTTPS_PROXY=$HTTP_URL $Y add left-pad 2>&1 | tail -4"
-new; show "Yarn Classic: npm's .npmrc" "echo https-proxy=$HTTP_URL > .npmrc; $Y add left-pad 2>&1 | tail -4"
+new; expect "Yarn Classic: HTTPS_PROXY variable" "left-pad@1.3.0" "HTTPS_PROXY=$HTTP_URL $Y add left-pad 2>&1 | tail -4"
+new; expect "Yarn Classic: npm's .npmrc" "left-pad@1.3.0" "echo https-proxy=$HTTP_URL > .npmrc; $Y add left-pad 2>&1 | tail -4"
 
 PN='pnpm --store-dir /tmp/n/store'
-new; printf 'https-proxy=%s\n' "$HTTP_URL" > .npmrc; show "pnpm: https-proxy in .npmrc" "$PN add left-pad 2>&1 | tail -5"
-new; printf 'httpsProxy: %s\n' "$HTTP_URL" > pnpm-workspace.yaml; show "pnpm: httpsProxy in pnpm-workspace.yaml" "$PN add left-pad 2>&1 | tail -5"
-new; show "pnpm: HTTPS_PROXY variable" "HTTPS_PROXY=$HTTP_URL $PN add left-pad 2>&1 | tail -5"
+new; printf 'https-proxy=%s\n' "$HTTP_URL" > .npmrc; expect "pnpm: https-proxy in .npmrc" "left-pad 1.3.0" "$PN add left-pad 2>&1 | tail -5"
+new; printf 'httpsProxy: %s\n' "$HTTP_URL" > pnpm-workspace.yaml; expect "pnpm: httpsProxy in pnpm-workspace.yaml" "left-pad 1.3.0" "$PN add left-pad 2>&1 | tail -5"
+new; expect "pnpm: HTTPS_PROXY variable" "left-pad 1.3.0" "HTTPS_PROXY=$HTTP_URL $PN add left-pad 2>&1 | tail -5"
 done_case

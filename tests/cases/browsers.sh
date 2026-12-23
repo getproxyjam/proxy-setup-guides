@@ -81,9 +81,9 @@ send({"jsonrpc": "2.0", "id": 3, "method": "tools/call", "params": {"name": "bro
 print(p.stdout.readline()[:600])
 p.kill()
 PY
-show "playwright mcp: JSON block with user:pass in --proxy-server" "python3 mcp.py 2>&1"
+expect "playwright mcp: JSON block with user:pass in --proxy-server" "Ran Playwright code" "python3 mcp.py 2>&1"
 show "playwright mcp: wrong password" "timeout 80 python3 mcp.py 'user:nope@' 2>&1 | cut -c1-300"
-show "playwright mcp: PLAYWRIGHT_MCP_PROXY_SERVER variable" "sed 's/\*cfg\]/]/' mcp.py > mcpenv.py; PLAYWRIGHT_MCP_PROXY_SERVER=http://user:pass@proxy.example.com:8080 python3 mcpenv.py 2>&1 | cut -c1-300"
+expect "playwright mcp: PLAYWRIGHT_MCP_PROXY_SERVER variable" "Ran Playwright code" "sed 's/\*cfg\]/]/' mcp.py > mcpenv.py; PLAYWRIGHT_MCP_PROXY_SERVER=http://user:pass@proxy.example.com:8080 python3 mcpenv.py 2>&1 | cut -c1-300"
 show "playwright mcp: URL without credentials" "python3 mcp.py '' 2>&1"
 # selenium-wire, which the guide mentions, installed through the proxy
 /opt/py/bin/pip install -q --proxy $HTTP_URL selenium-wire 2>&1 | grep -v notice | tail -2

@@ -1,2 +1,3 @@
 .gen/
 results/*.log
+results/versions-latest.txt
