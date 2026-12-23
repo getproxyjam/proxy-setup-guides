@@ -1,16 +1,17 @@
 ---
-title: "FoxyProxy Setup for Chrome and Firefox"
-description: "Install and configure FoxyProxy v8+ in Chrome and Firefox with HTTP or SOCKS5 endpoints, URL pattern rules, JSON backups, and DNS checks."
+title: "FoxyProxy for Chrome: Setup and Rules (Firefox Too)"
+description: "Set up FoxyProxy in Chrome or Firefox: add an HTTP or SOCKS5 proxy, route sites by URL pattern, use it in Incognito, back up settings and fix errors."
 section: "browsers-extensions"
 slug: "proxy-setup/browsers-extensions/foxyproxy-browser-extension-setup"
 primary_keyword: "foxyproxy chrome"
 search_intent: "informational"
-last_reviewed: "2026-12-18"
+last_reviewed: "2026-12-23"
 sources:
   - "https://github.com/foxyproxy/browser-extension/blob/master/src/content/help.html"
   - "https://github.com/foxyproxy/browser-extension/blob/master/src/_locales/en/messages.json"
   - "https://chromium.googlesource.com/chromium/src/+/HEAD/net/base/net_error_list.h"
   - "https://github.com/foxyproxy/browser-extension"
+  - "https://man.openbsd.org/ssh"
   - "https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/proxy"
   - "https://chromium.googlesource.com/chromium/src/+/HEAD/net/docs/proxy.md"
   - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=foxyproxy-browser-extension-setup"
@@ -23,7 +24,7 @@ related:
 
 To set up FoxyProxy, install the extension, open **Options > Proxies**, click **Add**, enter the proxy type, hostname, port and credentials, save, then select the proxy from the toolbar icon. In Firefox you must also allow the extension to run in private windows, and in Chrome a username and password work with HTTP and HTTPS proxies, not SOCKS5.
 
-FoxyProxy lets you route Chrome, Edge, Brave, or Firefox through one or more proxy servers without changing your operating system's network settings. Version 8 and version 9 share a rewritten Manifest V3 codebase across Chromium browsers and Firefox, so the interface looks nearly identical in both, even though the underlying browser APIs behave differently under the hood.
+FoxyProxy lets you route Chrome, Edge, Brave, or Firefox through one or more proxy servers without changing your operating system's network settings. Version 8 and version 9 share a rewritten Manifest V3 codebase across Chromium browsers and Firefox, so the interface looks nearly identical in both, even though the underlying browser APIs behave differently under the hood. The extension is open source and does not come with a proxy of its own for this setup: you enter the endpoint you already have.
 
 Before installing, pick the right edition from the Chrome Web Store or Mozilla Add-ons:
 
@@ -82,6 +83,25 @@ To route only selected sites through an endpoint:
 ![FoxyProxy proxy entry with an Include wildcard pattern for subdomains of example.com under Proxy by Patterns](../../../../assets/screenshots/foxyproxy-proxy-by-patterns.png)
 
 ![FoxyProxy toolbar popup in Firefox listing Disable, Proxy by Patterns and the US-ISP-QA proxy](../../../../assets/screenshots/foxyproxy-toolbar-popup.png)
+
+## Everyday switches: off, exclusions, Incognito and shortcuts
+
+- **Turn it off:** choose **Disable** in the toolbar popup. Your saved entries stay.
+- **Global Exclude:** a list in Options of hosts that no FoxyProxy entry should proxy, separated by commas, spaces or new lines. Use it for intranet names instead of repeating an Exclude pattern on every proxy. The browser already keeps `localhost`, `127.0.0.1/8` and `::1` off the proxy.
+- **Quick host rules:** in FoxyProxy Standard, **Include Host** and **Exclude Host** in the popup add the current page's host to a chosen proxy's patterns (HTTP and HTTPS pages only).
+- **Incognito:** first allow the extension in private windows, then pick the Incognito proxy in Options. URL patterns do not apply to this setting.
+- **Keyboard shortcuts:** associate a proxy with a shortcut in Options, then assign the keys on `chrome://extensions/shortcuts` in Chrome.
+- **Sync:** leave **Enable Sync** off unless you want your proxy settings copied into browser sync storage.
+
+## Use FoxyProxy with an SSH tunnel
+
+If you have SSH access to a server, OpenSSH can provide a local SOCKS proxy for FoxyProxy:
+
+```bash
+ssh -N -D 127.0.0.1:1080 user@server.example.com
+```
+
+Leave the command running, add a proxy with type `SOCKS5`, hostname `127.0.0.1` and port `1080`, keep the username and password empty, and select it. In Firefox, keep **Proxy DNS** on. Websites then see the server's IP address. Because the local proxy takes no login, the Chrome SOCKS5 limit above does not apply.
 
 ## Bulk import and JSON backup safety
 

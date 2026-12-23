@@ -37,7 +37,7 @@ Each row repeats what the linked guide states. Versions change, so check the gui
 | [Android Wi-Fi](../../proxy-setup/desktop-mobile-setup/android-wifi-proxy-setup/) | Yes | No | No username or password fields either |
 | [SocksDroid](../../proxy-setup/proxy-routing-tunneling/socksdroid-android-socks5-setup/) | No | Yes | SOCKS5 only |
 | [Viber](../../proxy-setup/messaging-apps/viber-built-in-proxy-setup/) | No plain HTTP option | Yes | Also lists other tunnel types |
-| [WhatsApp](../../proxy-setup/messaging-apps/whatsapp-in-app-proxy-setup/) | Yes | No | In-app proxy field |
+| [WhatsApp](../../proxy-setup/messaging-apps/whatsapp-in-app-proxy-setup/) | No | No | The in-app field needs a TCP proxy that forwards to WhatsApp |
 | [Postman](../../proxy-setup/scripting-workflow-automation/postman-proxy-configuration/) | Yes | Yes | Choose the type in the dropdown |
 | [apt](../../proxy-setup/scripting-workflow-automation/apt-proxy-configuration/) | Yes | Yes, as `socks5h` | |
 | [pip](../../proxy-setup/scripting-workflow-automation/pip-proxy-configuration/) | Yes | Unreliable | It failed in the guide's test; use the HTTP port |

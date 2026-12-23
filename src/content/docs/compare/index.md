@@ -21,7 +21,7 @@ Start with the narrowest method that covers your traffic. For one browser, use a
 | Route Firefox only | Firefox connection settings | [Firefox proxy settings](../proxy-setup/browsers-extensions/firefox-browser-proxy-configuration/) |
 | Route one request or script | Tool option or environment variable | [cURL](../proxy-setup/scraping-data-extraction/curl-proxy-configuration/), [Python](../proxy-setup/scraping-data-extraction/python-proxy-configuration-socks-http/) |
 | Apps that follow the OS setting | System proxy | [Windows](../proxy-setup/desktop-mobile-setup/windows-system-proxy-setup/), [macOS](../proxy-setup/desktop-mobile-setup/macos-network-proxy-setup/), [Linux](../proxy-setup/desktop-mobile-setup/linux-desktop-proxy-setup/) |
-| A Linux program with no proxy option | ProxyChains | [ProxyChains on Linux](../proxy-setup/proxy-routing-tunneling/proxychains-linux-chain-configuration/) |
+| A dynamically linked Linux program with no proxy option | ProxyChains | [ProxyChains on Linux](../proxy-setup/proxy-routing-tunneling/proxychains-linux-chain-configuration/) |
 | Desktop apps with per-application rules | Rule-based client | [Proxifier](../proxy-setup/proxy-routing-tunneling/proxifier-proxy-rules-dns-setup/), [ProxyCap](../proxy-setup/proxy-routing-tunneling/proxycap-proxy-rules-setup/) |
 | Android apps that ignore Wi-Fi proxy settings | Local VPN client | [SocksDroid](../proxy-setup/proxy-routing-tunneling/socksdroid-android-socks5-setup/), [Super Proxy](../proxy-setup/proxy-routing-tunneling/super-proxy-android-app-setup/) |
 

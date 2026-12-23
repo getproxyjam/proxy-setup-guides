@@ -5,12 +5,11 @@ section: "messaging-apps"
 slug: "proxy-setup/messaging-apps/whatsapp-in-app-proxy-setup"
 primary_keyword: "whatsapp proxy"
 search_intent: "navigational"
-last_reviewed: "2026-12-16"
+last_reviewed: "2026-12-23"
 sources:
   - "https://github.com/WhatsApp/proxy"
   - "https://faq.whatsapp.com/520504143274092"
   - "https://github.com/WhatsApp/proxy/blob/main/FAQ.md"
-  - "https://faq.whatsapp.com/464672393375909/"
   - "https://faq.whatsapp.com/general/security-and-privacy/end-to-end-encryption/"
   - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=whatsapp-in-app-proxy-setup"
 related:
@@ -19,9 +18,9 @@ related:
   - "android-wifi-proxy-setup"
 ---
 
-WhatsApp's built-in proxy setting is under **Settings > Storage and data > Proxy**. It needs a server that forwards raw TCP to WhatsApp, such as one running WhatsApp's open source proxy. An ordinary HTTP proxy does not work there, and it is not a SOCKS5 form.
+WhatsApp's built-in proxy setting is under **Settings > Storage and data > Proxy**. It needs a server that forwards raw TCP to WhatsApp, such as one running WhatsApp's open source proxy. An ordinary HTTP or SOCKS5 proxy does not work there, and calls are not supported while a proxy is in use.
 
-That also means an HTTP or SOCKS5 endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=whatsapp-in-app-proxy-setup) cannot be typed into this field. To send WhatsApp traffic through such an endpoint, use a device-level client or, for WhatsApp Web, a browser profile with its own proxy.
+That also means an HTTP or SOCKS5 endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=whatsapp-in-app-proxy-setup) will not work in this field. To send WhatsApp traffic through such an endpoint, use a device-level client or, for WhatsApp Web, a browser profile with its own proxy.
 
 ## Where to find the proxy setting
 
@@ -48,7 +47,7 @@ WhatsApp states that it supports only TCP proxying: the server copies bytes to W
 
 ## What the proxy can and cannot see
 
-Messages and calls stay end-to-end encrypted, so the proxy operator does not get their content. The operator does see your IP address, connection times and traffic volume. Treat addresses published by strangers with care. A proxy does not change your phone number or profile, and you remain responsible for WhatsApp's terms and local law.
+Messages stay end-to-end encrypted, so the proxy operator does not get their content. The operator does see your IP address, connection times and traffic volume. Treat addresses published by strangers with care. A proxy does not change your phone number or profile, and you remain responsible for WhatsApp's terms and local law.
 
 ## Verify that WhatsApp uses the proxy
 
@@ -63,9 +62,9 @@ Messages and calls stay end-to-end encrypted, so the proxy operator does not get
 | The proxy stays unconnected with an HTTP or SOCKS5 endpoint | The field needs a TCP forwarder to WhatsApp | Use a WhatsApp proxy, or remove the setting and use a device-level client |
 | A self-hosted proxy is unreachable from the phone | Host or cloud firewall blocks the ports | Open the ports and check `docker ps` |
 | Remapping the server's port 443 stops the connection | The app expects TLS on 443 and no TLS on other ports | Keep container port 443 mapped to 443 |
-| Calls are unavailable | WhatsApp does not offer calls while you use a proxy | Turn the proxy off to call |
+| Calls are unavailable | WhatsApp does not support calling while you use a proxy server | Turn the proxy off to call |
 | Other apps cannot connect | The setting affects only WhatsApp | Check the phone's Wi-Fi or mobile settings |
 
 ## WhatsApp Web and desktop
 
-WhatsApp Web runs in a browser and follows the browser or system proxy, not the phone's setting, so a browser profile with an HTTP or SOCKS5 proxy works for it. Desktop apps follow their platform's network settings.
+WhatsApp Web runs in a browser and follows the browser or system proxy, not the phone's setting, so give that browser profile its own proxy. Use HTTP if the proxy needs a password in Chrome, which does not support SOCKS5 authentication. Do not assume a desktop app follows either setting; test it.

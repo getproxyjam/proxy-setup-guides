@@ -1,6 +1,6 @@
 ---
-title: "Git Proxy Setup for HTTPS and SSH Remotes"
-description: "Configure Git http.proxy per host, store proxy passwords in a credential helper instead of plain text, and route SSH git remotes via ProxyCommand."
+title: "Git Proxy Settings for HTTPS and SSH Remotes"
+description: "Set, check and unset a Git proxy: http.proxy per host, environment variables and NO_PROXY, credential helpers, certificate errors and SSH ProxyCommand."
 section: "scripting-workflow-automation"
 slug: "proxy-setup/scripting-workflow-automation/git-http-ssh-proxy-configuration"
 primary_keyword: "git proxy"
@@ -20,12 +20,14 @@ related:
 
 For HTTPS remotes, set `http.proxy` (preferably scoped to one host) to an HTTP or SOCKS5 proxy URL. SSH remotes ignore that setting and need a `ProxyCommand` in `~/.ssh/config`.
 
-Tested on 2026-12-23: Git 2.47.3, OpenSSH 10.0p2 and Ncat 7.95 (debian:trixie-slim), against a local authenticated test proxy. HTTPS remotes ran against github.com and SSH remotes against a local test server; `nc -X connect` worked only on a proxy port without a login, `nc -X 5` was tried only against a proxy that requires one, and the Windows `connect.exe` block was not run.
+Tested on 2026-12-23: Git 2.47.3, OpenSSH 10.0p2 and Ncat 7.95 (debian:trixie-slim), against a local authenticated test proxy. HTTPS remotes ran against github.com and SSH remotes against a local test server; `nc -X connect` worked only on a proxy port without a login, `nc -X 5` was tried only against a proxy that requires one, and the Windows `connect.exe` block was not run. The `NO_PROXY`, `--get-urlmatch` and `http.sslCAInfo` behaviour was checked the same day with Git 2.47.3.
 
 Git uses two completely separate network stacks depending on your remote URL:
 
 - **HTTPS remotes** (`https://github.com/org/repo.git`) run through `libcurl` and obey `http.proxy`, `remote.<name>.proxy`, and `https_proxy` / `all_proxy` environment variables.
 - **SSH remotes** (`git@github.com:org/repo.git` or `ssh://...`) spawn `ssh` directly, ignoring every `git config http.proxy` setting on your machine.
+
+The unencrypted `git://` protocol is a third case: it ignores `http.proxy` and uses `core.gitProxy`. This page is about your Git client settings, not the separate GitProxy push-policy server from FINOS.
 
 Check which transport your repository uses with `git remote -v` before configuring your [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=git-http-ssh-proxy-configuration) static residential (ISP) endpoint.
 
@@ -61,6 +63,27 @@ Useful variations supported by `git-config`:
   ```
 
 Note from the Git documentation: whatever HTTP proxy you pick must be transparent at the payload layer and must not rewrite, compress-transform, or buffer chunked smart-HTTP streams, or large `git clone` and `git push` packfile transfers will abort mid-stream.
+
+## Environment variables and NO_PROXY
+
+Without `http.proxy`, Git follows the usual libcurl variables. They suit a single shell session or a CI job:
+
+```bash
+export HTTPS_PROXY="http://proxyuser@proxy.example.com:8080"
+export NO_PROXY="git.internal.example"
+```
+
+In our test, `NO_PROXY` also won over a configured `http.proxy`: a listed host was contacted directly. If a remote ignores your proxy, check that variable. Git has no `http.noProxy` or `https.proxy` setting, although some examples online use them; for a per-host exception in config, use the empty `http.<url>.proxy` value shown above.
+
+## Certificate errors behind an inspecting proxy
+
+A company proxy that decrypts HTTPS signs sites with its own certificate authority, and Git then reports that the certificate signer or issuer is not trusted. Get the CA certificate from your network administrator and trust it for that host:
+
+```bash
+git config --global http.https://git.example.com.sslCAInfo /path/to/company-ca.pem
+```
+
+The file replaces the default CA bundle for matching URLs. Do not set `http.sslVerify` to `false`: it lets anyone on the path impersonate the server. When the proxy URL itself is `https://` with a private CA, the setting is `http.proxySSLCAInfo` instead.
 
 ## SSH remotes: configure OpenSSH ProxyCommand
 
@@ -105,7 +128,13 @@ Host github.com
 
 ## Verify the active route
 
-Never guess whether Git actually used the proxy; inspect the handshake directly:
+To see which proxy value applies to one remote, after host-scoped rules are matched:
+
+```bash
+git config --get-urlmatch http.proxy https://github.com/org/repo.git
+```
+
+No output means no config rule matches, but environment variables can still apply. To confirm that Git actually used the proxy, inspect the handshake:
 
 ```bash
 # Inspect libcurl proxy handshake for HTTPS remotes (redact tokens before sharing output!)
@@ -143,6 +172,7 @@ git config --local --unset-all http.proxy
 | `could not read Password for 'http://proxyuser@proxy.example.com:8080': terminal prompts disabled` | Username-only URL with no stored password and no way to prompt. | Run once interactively with a credential helper. |
 | `Failed to connect to proxy.example.com port 8081 after 0 ms: Could not connect to server` | Wrong port, or a stale proxy rule. | Fix or unset the setting. |
 | `GnuTLS, handshake failed: An unexpected TLS packet was received.` | `https://` proxy URL on a plain HTTP port. | Use `http://`. |
+| `server verification failed: certificate signer not trusted` | An inspecting proxy or private server uses a CA that Git does not know. | Set `http.<url>.sslCAInfo`. |
 | `User was rejected by the SOCKS5 server (1 1).` | Wrong SOCKS5 login. | Check the credentials. |
 | `nc: authentication method negotiation failed` | The SOCKS5 proxy wants a login, which OpenBSD `nc` cannot send. | Use `ncat --proxy-auth`. |
 | `nc: Unable to read proxy passphrase` | `nc -P` had no terminal to prompt on. | Run from a terminal or use `ncat`. |

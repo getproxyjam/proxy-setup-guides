@@ -1,11 +1,11 @@
 ---
-title: "mitmproxy Upstream Proxy Mode and Auth"
-description: "Chain mitmproxy, mitmdump, or mitmweb to an upstream HTTP or HTTPS proxy with authentication, trust the mitm.it CA safely, and verify the exit IP."
+title: "mitmproxy: Install, Upstream Proxy Mode and Auth"
+description: "What mitmproxy does, how to install it, chain mitmproxy, mitmweb or mitmdump to an upstream proxy with auth, trust the CA, and save or replay flows."
 section: "traffic-inspection-debugging"
 slug: "proxy-setup/traffic-inspection-debugging/mitmproxy-upstream-proxy-setup"
 primary_keyword: "mitmproxy"
 search_intent: "informational"
-last_reviewed: "2026-12-18"
+last_reviewed: "2026-12-23"
 sources:
   - "https://docs.mitmproxy.org/stable/concepts/certificates/"
   - "https://docs.mitmproxy.org/stable/overview/installation/"
@@ -15,6 +15,8 @@ sources:
   - "https://github.com/mitmproxy/mitmproxy/blob/main/mitmproxy/proxy/mode_specs.py"
   - "https://docs.mitmproxy.org/stable/concepts/modes/"
   - "https://docs.mitmproxy.org/stable/concepts/options/"
+  - "https://docs.mitmproxy.org/stable/"
+  - "https://github.com/mitmproxy/mitmproxy/blob/main/LICENSE"
   - "https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=mitmproxy-upstream-proxy-setup"
 related:
   - "charles-proxy-upstream-setup"
@@ -23,6 +25,18 @@ related:
 ---
 
 `mitmproxy` normally connects straight from your machine to the destination server after inspecting a request. When you need to inspect decrypted HTTP/HTTPS requests locally *and* have those requests exit from a remote IP address, such as a static residential (ISP) endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/?utm_source=proxy-setup-guides&utm_medium=referral&utm_campaign=guide-product-links&utm_content=mitmproxy-upstream-proxy-setup), start it in **upstream proxy mode**: `mitmproxy --mode upstream:http://host:port --set upstream_auth="username:password"`.
+
+## What is mitmproxy?
+
+mitmproxy is a free, open source (MIT license) intercepting proxy for HTTP and HTTPS. You point a client at it, then read, pause, change or replay its requests and responses. Developers use it to debug APIs and mobile apps and to test software they are allowed to inspect.
+
+| Command | Interface | Typical use |
+|---|---|---|
+| `mitmproxy` | Terminal UI | Interactive debugging over SSH or in a shell |
+| `mitmweb` | Browser UI | Clicking through flows visually |
+| `mitmdump` | No UI | Logging, saving and Python addons in scripts |
+
+The default **regular** mode goes directly to the destination. This guide covers **upstream** mode, which hands every request to a second proxy. Other modes, such as reverse, transparent, WireGuard and local capture, change how traffic reaches mitmproxy and are described in the official modes documentation.
 
 ## Install mitmproxy
 
@@ -114,6 +128,26 @@ A working upstream setup satisfies two checks at once:
 
 What the upstream proxy sees: for `https://` targets, mitmproxy terminates the client's local TLS session and opens a fresh TLS session through the upstream proxy's `CONNECT` tunnel to the origin server (verifying the origin's real certificate unless you disable verification, which you should avoid). The upstream proxy provider sees the destination `host:port` and TLS ciphertext, never your decrypted payloads or local `mitm.it` CA key.
 
+## Save, replay and modify flows
+
+`mitmdump` can record a session through the upstream proxy and read it back later:
+
+```bash
+# Set upstream_auth in config.yaml, or add --set upstream_auth to the two commands that connect
+# Record
+mitmdump --mode upstream:http://proxy.example.com:8080 -w session.mitm
+
+# Print the saved flows without starting a proxy
+mitmdump -nr session.mitm
+
+# Send the saved requests again through the upstream proxy
+mitmdump --mode upstream:http://proxy.example.com:8080 -C session.mitm
+```
+
+To add a test header to every request, pass `--modify-headers '/~q/X-Debug/1'`. These commands were checked with mitmproxy 12.3.2 (the `mitmproxy/mitmproxy` Docker image) on 2026-12-23 over plain HTTP, against a local authenticated test proxy.
+
+Replaying repeats the original action, so avoid it for orders, deletes and other requests that change data. Saved flow files hold cookies, tokens and request bodies, and in our plain HTTP test the flow also carried the `Proxy-Authorization` header with the upstream login. Treat them as secrets.
+
 ## Common errors
 
 | Symptom or error | Cause | Fix |
@@ -121,12 +155,14 @@ What the upstream proxy sees: for `https://` targets, mitmproxy terminates the c
 | `Upstream proxy <address> refused HTTP CONNECT request: 407 ...` | `upstream_auth` is missing, mistyped or rejected | Set `upstream_auth` as `username:password` and retest the same endpoint with curl |
 | `The client does not trust the proxy's certificate for <host>` in the event log | The mitmproxy CA is not trusted on the client, or the app pins its certificate | Install the CA from `mitm.it`; for pinned apps use `--ignore-hosts` |
 | `If you can see this, traffic is not going through mitmproxy.` at `http://mitm.it` | The client is not using the local listener | Set the client proxy to `127.0.0.1:8080`, or the workstation LAN IP from a phone |
-| No flows appear | The client bypasses the listener | Check `no_proxy`, browser proxy extensions and Wi-Fi client isolation |
+| No flows appear | The client bypasses the listener | Check `no_proxy`, browser proxy extensions and Wi-Fi client isolation. Some apps, common on Android, ignore the system proxy setting and need a different capture mode |
 | Startup fails with a SOCKS5 upstream address | Upstream mode accepts only `http` and `https` | Use the endpoint's HTTP port |
 | The mitmweb page asks for a token or password | The web interface is protected by default | Open the URL with the token that mitmweb printed, or set `web_password` |
 
 Press `E` in the console UI to open the event log.
 
 ## Cleanup
+
+The CA private key lives in `~/.mitmproxy`. Anyone who copies it can impersonate HTTPS sites to devices that trust that certificate, so never share that folder.
 
 Stop `mitmproxy`, revert any OS or browser proxy settings, delete `upstream_auth` from `~/.mitmproxy/config.yaml` if you no longer need it, and remove the mitmproxy root CA from any shared or mobile device you tested on.

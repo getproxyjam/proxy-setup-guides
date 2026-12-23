@@ -111,4 +111,4 @@ npm-yarn-proxy-configuration,scripting-workflow-automation,npm proxy,170,16,info
 java-httpclient-proxy-configuration,scripting-workflow-automation,java httpclient proxy,10,13,informational,2026-12-21,measured,C,written
 aiohttp-proxy-configuration,scripting-workflow-automation,aiohttp proxy,20,0,informational,2026-12-21,measured,C,written
 httpx-proxy-configuration,scripting-workflow-automation,httpx proxy,30,18,informational,2026-12-21,measured,C,written
-find-ip-address-through-proxy,proxy-routing-tunneling,how to find my ip address,,,informational,,no_data,,written
+find-ip-address-through-proxy,proxy-routing-tunneling,how to find my ip address,14800,51,informational,2026-12-23,measured,A,written
