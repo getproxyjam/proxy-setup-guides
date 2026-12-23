@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import DefaultMarkdownContent from '@astrojs/starlight/components/MarkdownContent.astro';
 import GuideCta from './GuideCta.astro';
+import GuideList from './GuideList.astro';
 import { isComparison, markdownUrl, pageUrl } from '../lib/site';
 const guides = await getCollection('docs');
 const data = Astro.locals.starlightRoute.entry.data;
@@ -37,6 +38,7 @@ const agentPrompt = [
     </div>
   )}
   <slot />
+  {!isGuide && !isComparison(entry.id) && <GuideList id={entry.id} />}
   {isGuide && <GuideCta section={data.section!} slug={entry.id.split('/').pop()!} />}
   {(sources.length > 0 || related.length > 0 || data.last_reviewed) && (
     <aside class="guide-meta" aria-label="Guide references">

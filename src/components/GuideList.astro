@@ -1,0 +1,34 @@
+---
+/**
+ * Contents of an index page, built from the collection so it never goes stale:
+ * a section index lists its guides, the home page lists the sections.
+ */
+import { getCollection } from 'astro:content';
+import { pageUrl } from '../lib/site';
+
+interface Props {
+  id: string;
+}
+const { id } = Astro.props;
+const docs = await getCollection('docs');
+const guidesIn = (section: string) => docs.filter((item) => item.id.startsWith(`${section}/`) && item.data.section);
+const isSection = (item: (typeof docs)[number]) => /^proxy-setup\/[^/]+$/.test(item.id);
+
+const isHome = id === 'index' || id === '';
+const items = (isHome ? docs.filter(isSection) : guidesIn(id)).sort((a, b) => a.data.title.localeCompare(b.data.title));
+const href = (item: (typeof docs)[number]) => new URL(pageUrl(item.id)).pathname;
+---
+{items.length > 0 && (
+  <section class="guide-list not-content">
+    <h2>{isHome ? 'Browse by topic' : `${items.length} ${items.length === 1 ? 'guide' : 'guides'} in this section`}</h2>
+    <ul>
+      {items.map((item) => (
+        <li>
+          <a href={href(item)}>{item.data.title}</a>
+          {isHome && <span class="guide-list__count">{guidesIn(item.id).length}</span>}
+          <p>{item.data.description}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}
