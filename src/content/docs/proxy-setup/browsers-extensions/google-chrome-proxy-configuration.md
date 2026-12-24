@@ -5,7 +5,7 @@ section: "browsers-extensions"
 slug: "proxy-setup/browsers-extensions/google-chrome-proxy-configuration"
 primary_keyword: "chrome proxy settings"
 search_intent: "informational"
-last_reviewed: "2026-12-18"
+last_reviewed: "2026-12-24"
 sources:
   - "https://chromium.googlesource.com/chromium/src/+/HEAD/net/base/net_error_list.h"
   - "https://chromium.googlesource.com/chromium/src/+/HEAD/net/docs/proxy.md"
@@ -17,6 +17,7 @@ related:
   - "choosing-browser-proxy-extension"
   - "microsoft-edge-proxy-configuration"
   - "firefox-browser-proxy-configuration"
+  - "browser-extension-vs-system-proxy"
 ---
 
 Google Chrome does not include an independent proxy configuration dialog inside its settings pages. Clicking **Settings > System > Open your computer's proxy settings** hands control to Windows, macOS, or your Linux desktop environment, which changes routing for every other application on the machine that follows the system network stack.
@@ -92,6 +93,17 @@ Useful details of `--proxy-server` and `--proxy-bypass-list`:
 Each Chrome profile maintains its own extensions and cookies. Installing the [ProxyJam browser extension](https://proxyjam.com/browser-extension/) or a rule-based manager such as FoxyProxy inside a dedicated Chrome profile keeps proxy routing and credentials scoped to that profile without terminal commands.
 
 Extensions rely on Chrome's `chrome.proxy` API. Under Manifest V3, an extension can assign a fixed proxy server or generate an in-memory PAC script for domain rules, and it can answer `407` challenges automatically for HTTP and HTTPS proxies through `webRequest.onAuthRequired`. Note that `chrome.proxy` still runs atop Chromium's socket layer, so an extension cannot add username/password authentication to a raw SOCKS5 socket inside Chrome.
+
+## Turn the proxy off in Chrome
+
+Undo it in the layer where you set it:
+
+- **System proxy:** open `chrome://settings/system`, select **Open your computer's proxy settings**, and switch off **Use a proxy server** on Windows, both web proxy entries on macOS, or choose **Disabled** in GNOME. This also affects other apps that follow the system proxy.
+- **Command-line flag:** close that Chrome window and start Chrome normally. The flag is not saved. To force a direct connection while a system proxy stays on, start Chrome with `--no-proxy-server` and its own `--user-data-dir`.
+- **Extension:** switch it to its direct or system mode, or disable it at `chrome://extensions`.
+- **Policy:** only the administrator who set it can remove it.
+
+Then reload `https://api.ipify.org`. It should show your own address again.
 
 ## Inspect active state and clear cached bad proxies
 

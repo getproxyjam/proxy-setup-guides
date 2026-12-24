@@ -1,6 +1,7 @@
 ---
 title: "Proxy Types and Methods: Which One Fits Your Task"
 description: "Pick a proxy protocol and a configuration method by task: browser only, one command, a whole device, or apps without proxy settings."
+last_reviewed: "2026-12-23"
 sources:
   - "https://www.rfc-editor.org/rfc/rfc9110"
   - "https://www.rfc-editor.org/rfc/rfc1928"

@@ -1,6 +1,8 @@
 # Python ETL guide: the session block and the SQLite upsert block.
 . /cases/lib.sh
 trust_ca
+# the session sets trust_env=False, so REQUESTS_CA_BUNDLE is not read: the test CA goes into certifi
+cat /certs/ca.crt >> "$(python -c 'import certifi; print(certifi.where())')"
 echo "VERSION $(python -V), SQLite $(python -c 'import sqlite3; print(sqlite3.sqlite_version)')"
 G=/code/python-etl-pipeline-proxy
 export REQUESTS_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt ETL_PROXY_URL=$HTTP_URL

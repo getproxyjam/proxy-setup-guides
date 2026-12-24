@@ -5,7 +5,7 @@ section: "multi-profile-browsers"
 slug: "proxy-setup/multi-profile-browsers/add-proxy-to-isolated-browser-profile"
 primary_keyword: "add proxy to browser profile"
 search_intent: "informational"
-last_reviewed: "2026-12-16"
+last_reviewed: "2026-12-24"
 sources:
   - "https://curl.se/docs/manpage.html"
   - "https://www.rfc-editor.org/rfc/rfc1928"
@@ -53,6 +53,8 @@ If the profile manager has a test or check button next to the form, run it befor
 HTTP and HTTPS proxies are simple and widely supported. For HTTPS destinations, the browser asks the proxy for a tunnel with `CONNECT`, then negotiates TLS with the destination. Because the target hostname is visible to the proxy and the tunnel is straightforward to debug, HTTP proxies are a good default for ordinary browser work.
 
 SOCKS5 operates at a lower level and forwards TCP connections without interpreting HTTP. It can also support UDP through the `UDP ASSOCIATE` command, though server support varies. If a profile manager offers a choice between local and remote DNS for SOCKS5, remote DNS sends hostnames to the proxy for resolution and is often preferred when content or access depends on the proxy region. The tradeoff is that resolution failures then come from the proxy side rather than the local machine. See RFC 1928 for the protocol basics.
+
+Chromium-based browsers, Chrome included, cannot send a username and password to a SOCKS5 proxy ([Chromium proxy documentation](https://chromium.googlesource.com/chromium/src/+/HEAD/net/docs/proxy.md)). If your endpoint needs a login, choose HTTP unless the profile manager relays the SOCKS5 connection itself.
 
 Do not mix schemes. A gateway listening for SOCKS5 on one port and HTTP on another needs the matching selection in the profile.
 

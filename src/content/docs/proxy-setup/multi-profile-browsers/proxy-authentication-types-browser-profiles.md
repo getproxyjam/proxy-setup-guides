@@ -5,7 +5,7 @@ section: "multi-profile-browsers"
 slug: "proxy-setup/multi-profile-browsers/proxy-authentication-types-browser-profiles"
 primary_keyword: "proxy authentication browser profile"
 search_intent: "informational"
-last_reviewed: "2026-12-16"
+last_reviewed: "2026-12-24"
 sources:
   - "https://curl.se/docs/manpage.html"
   - "https://www.rfc-editor.org/rfc/rfc1929"
@@ -25,7 +25,7 @@ A proxy gateway can decide whether to serve a request in more than one way. The 
 
 ## How each method works
 
-With **username and password authentication**, every request to the proxy carries credentials. For HTTP proxies the browser receives a `407 Proxy Authentication Required` challenge and retries with credentials encoded in the `Proxy-Authorization` header. For SOCKS5, RFC 1929 defines a username and password sub-negotiation that happens before the target connection is requested. The browser profile stores the credentials and supplies them automatically, so you do not see a login prompt for each page.
+With **username and password authentication**, every request to the proxy carries credentials. For HTTP proxies the browser receives a `407 Proxy Authentication Required` challenge and retries with credentials encoded in the `Proxy-Authorization` header. For SOCKS5, RFC 1929 defines a username and password sub-negotiation that happens before the target connection is requested. Chromium-based browsers do not implement that step ([source](https://chromium.googlesource.com/chromium/src/+/HEAD/net/docs/proxy.md)), so a SOCKS5 login works only if the profile manager handles the connection outside the browser. Otherwise use the HTTP endpoint or IP allowlisting. With HTTP, a profile manager can store the credentials and answer the challenge, so you do not see a login prompt for each page.
 
 With **IP allowlisting**, the gateway checks the source address of the incoming connection against a list configured in the provider dashboard. If the address matches, the proxy accepts the request without credentials. If it does not, the request is refused or challenged. No secret is stored in the browser profile, but the machine or network that connects must have a stable public address that you control.
 
@@ -50,7 +50,7 @@ In a profile editor, put the username and password in their own fields when the 
 For example, if the password is `p@ss:word`, the URL-encoded form is `p%40ss%3Aword`:
 
 ```text
-socks5://alice:p%40ss%3Aword@proxy.example.com:1080
+http://alice:p%40ss%3Aword@proxy.example.com:8080
 ```
 
 The separate-field approach avoids encoding mistakes:

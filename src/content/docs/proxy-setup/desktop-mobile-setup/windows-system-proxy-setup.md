@@ -5,7 +5,7 @@ section: "desktop-mobile-setup"
 slug: "proxy-setup/desktop-mobile-setup/windows-system-proxy-setup"
 primary_keyword: "windows proxy settings"
 search_intent: "informational"
-last_reviewed: "2026-12-16"
+last_reviewed: "2026-12-24"
 sources:
   - "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-winhttp"
   - "https://learn.microsoft.com/en-us/windows/win32/wininet/using-wininet"
@@ -17,6 +17,7 @@ related:
   - "linux-iptables-transparent-proxy"
   - "linux-desktop-proxy-setup"
   - "fiddler-classic-upstream-proxy"
+  - "csharp-httpclient-proxy-configuration"
 ---
 
 Go to **Settings > Network & internet > Proxy**, click **Set up** under manual proxy, turn on **Use a proxy server** and enter the address and port. Services using WinHTTP and most terminal tools need `netsh winhttp` or environment variables instead.
@@ -86,6 +87,22 @@ Invoke-WebRequest https://api.ipify.org -Proxy "http://proxy.example.net:8080"
 ```
 
 Windows PowerShell 5.1 and PowerShell 7 differ in how they pick up system proxy settings, so pass `-Proxy` or set environment variables when you need certainty. The `curl.exe` shipped with Windows 11 reads `http_proxy` and `https_proxy`; pass `-x` to override them for one command.
+
+## Turn the proxy off in Windows
+
+Clear each layer you changed:
+
+1. **Settings:** open **Settings > Network & internet > Proxy**, open the manual proxy entry, and turn off **Use a proxy server**. If a script address is set under automatic setup, turn off **Use setup script** too.
+2. **WinHTTP:** run `netsh winhttp reset proxy` in an elevated prompt.
+3. **Environment variables:** remove them from the current PowerShell session and from your user profile:
+
+```powershell
+Remove-Item Env:HTTP_PROXY, Env:HTTPS_PROXY -ErrorAction SilentlyContinue
+[Environment]::SetEnvironmentVariable("HTTP_PROXY", $null, "User")
+[Environment]::SetEnvironmentVariable("HTTPS_PROXY", $null, "User")
+```
+
+Open a new terminal afterwards. If the proxy switches itself back on, a VPN client, a script or Group Policy is setting it.
 
 ## Verify the route
 

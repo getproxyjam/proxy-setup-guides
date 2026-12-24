@@ -14,6 +14,7 @@ related:
   - "python-requests-rotating-proxy-pool"
   - "python-proxy-configuration-socks-http"
   - "scrapy-rotating-proxy-downloader-middleware"
+  - "phantombuster-proxy-pool-configuration"
 ---
 
 Google has closed the Custom Search JSON API to new customers and set January 1, 2027 as the discontinuation date. Existing integrations that call `https://www.googleapis.com/customsearch/v1` will stop returning results after that date. If your product depends on that endpoint for web search results, the decision is no longer whether to migrate, but which replacement matches your query volume, geography requirements, and budget.

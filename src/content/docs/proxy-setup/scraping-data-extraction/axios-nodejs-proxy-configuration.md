@@ -5,7 +5,7 @@ section: "scraping-data-extraction"
 slug: "proxy-setup/scraping-data-extraction/axios-nodejs-proxy-configuration"
 primary_keyword: "axios proxy"
 search_intent: "informational"
-last_reviewed: "2026-12-18"
+last_reviewed: "2026-12-24"
 sources:
   - "https://github.com/axios/axios/blob/v1.x/lib/core/settle.js"
   - "https://axios-http.com/docs/req_config"
@@ -17,6 +17,7 @@ related:
   - "python-proxy-configuration-socks-http"
   - "playwright-browser-proxy-setup"
   - "puppeteer-proxy-configuration"
+  - "nodejs-undici-fetch-proxy-configuration"
 ---
 
 In Node.js, Axios gives you two distinct ways to route requests through a proxy:
@@ -108,7 +109,9 @@ Two `NO_PROXY` subtleties documented by Axios:
 - **CIDR blocks match IP-literal URLs only.** An entry like `10.0.0.0/8` or `2001:db8::/32` bypasses the proxy for `http://10.1.2.3/health`, yet `http://db.internal/` will still hit the proxy unless `.internal` is also listed by domain suffix, because Axios does not resolve DNS before checking CIDR rules.
 - **Force one direct call.** Pass `{ proxy: false }` on a single internal health check (`axios.get('http://internal-service/ready', { proxy: false })`) to ignore environment variables for that request alone.
 
-Warning on error logging: `redact: ['auth', 'proxy']` masks object keys, not credentials embedded inside a raw string value such as an environment variable or agent URL. Never log `error.config` raw in production error handlers; log `error.message`, `error.code`, and `error.response?.status`.
+Warning on error logging: `redact: ['auth', 'proxy']` masks object keys, not credentials embedded inside a raw string value such as an environment variable or agent URL. It also applies only to `error.toJSON()`: `console.log(error)` still prints the proxy password. Never log the error object itself or `error.config`; log `error.message`, `error.code`, and `error.response?.status`.
+
+Tested on 2026-12-24: Axios 1.23.0 on Node.js 26.15.1, against a local authenticated test proxy. The test covered HTTP and SOCKS5 proxies, environment variables, `NO_PROXY` and log redaction, not Windows or macOS.
 
 ## Common errors
 

@@ -17,6 +17,7 @@ related:
   - "curl-proxy-configuration"
   - "wget-proxy-configuration"
   - "axios-nodejs-proxy-configuration"
+  - "nodejs-undici-fetch-proxy-configuration"
 ---
 
 npm talks to its registry over HTTPS, so the setting that matters is `https-proxy`. This one-off command sends a single install through a proxy without writing any file:

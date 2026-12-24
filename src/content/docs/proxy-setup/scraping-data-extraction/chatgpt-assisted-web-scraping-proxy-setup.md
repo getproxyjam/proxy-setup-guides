@@ -5,7 +5,7 @@ section: "scraping-data-extraction"
 slug: "proxy-setup/scraping-data-extraction/chatgpt-assisted-web-scraping-proxy-setup"
 primary_keyword: "chatgpt web scraping"
 search_intent: "informational"
-last_reviewed: "2026-12-16"
+last_reviewed: "2026-12-24"
 sources:
   - "https://platform.openai.com/docs/guides/text"
   - "https://requests.readthedocs.io/en/latest/user/advanced/#proxies"
@@ -14,6 +14,7 @@ related:
   - "claude-assisted-web-scraping-proxy-setup"
   - "python-proxy-configuration-socks-http"
   - "python-requests-rotating-proxy-pool"
+  - "google-custom-search-api-alternative-serp-scraping"
 ---
 
 ChatGPT can shorten the time it takes to write a scraper, especially when you need a selector strategy, a retry wrapper, or an explanation of a stack trace. It is not a replacement for a scraping runtime. The OpenAI API receives prompt text and returns generated text; your program still has to open the connection, route it through a proxy, respect rate limits, and check the output.
@@ -62,18 +63,19 @@ import requests
 def get_page(url: str, endpoint: str) -> tuple[int, str]:
     proxies = {"http": endpoint, "https": endpoint}
     session = requests.Session()
-    session.proxies.update(proxies)
     session.headers.update({
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
                       "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36",
         "Accept-Language": "en-US,en;q=0.9",
     })
     try:
-        response = session.get(url, timeout=(10, 30))
+        response = session.get(url, proxies=proxies, timeout=(10, 30))
         return response.status_code, response.text
     finally:
         session.close()
 ```
+
+If the model suggests `session.proxies` instead, check for `HTTP_PROXY` and `HTTPS_PROXY` in the environment: they override the session value.
 
 Generate endpoint URLs from environment variables so passwords with special characters are encoded once and never committed. Test one endpoint first with an IP echo service to confirm the exit country matches the page you expect.
 
@@ -115,6 +117,8 @@ def repair_fragment(fragment: str) -> str:
 ```
 
 Confirm the current model identifier and API method in OpenAI's documentation before deploying. Add a validation layer around any model output: parse JSON, check types, reject unexpected keys, and fall back to the deterministic result on failure.
+
+Tested on 2026-12-24: Requests 2.34.2 and the OpenAI Python SDK 3.76.1. The fetch code ran against a local authenticated test proxy. The API code ran against a local stub, so the quality of real model answers was not tested.
 
 ## Proxy troubleshooting with logs
 

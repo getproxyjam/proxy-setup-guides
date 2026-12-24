@@ -1,11 +1,11 @@
 ---
-title: "Using Claude for Web Scraping Workflows: What It Can Do and Proxy Setup"
+title: "Claude for Web Scraping: Uses, Limits, Proxy Setup"
 description: "Use Claude to design parsers, review rotation logic, and debug scraping errors while your own code handles proxy connections and fetching."
 section: "scraping-data-extraction"
 slug: "proxy-setup/scraping-data-extraction/claude-assisted-web-scraping-proxy-setup"
 primary_keyword: "claude web scraping"
 search_intent: "informational"
-last_reviewed: "2026-12-16"
+last_reviewed: "2026-12-24"
 sources:
   - "https://docs.anthropic.com/en/docs/build-with-claude/overview"
   - "https://requests.readthedocs.io/en/latest/user/advanced/#proxies"
@@ -85,6 +85,8 @@ def clean_html(raw: str) -> str:
     text = str(soup.body or soup)
     return re.sub(r"\s+", " ", text)[:12000]
 
+raw_html = open("sample.html", encoding="utf-8").read()  # one saved page
+
 prompt = f"""You are helping write a Python parser with BeautifulSoup.
 Return only a JSON object with keys: title, price, availability.
 Use stable selectors such as data attributes when present.
@@ -94,14 +96,16 @@ HTML:
 {clean_html(raw_html)}
 """
 message = client.messages.create(
-    model="claude-sonnet-4-5",
-    max_tokens=1200,
+    model="claude-sonnet-5-6",
+    max_tokens=4096,
     messages=[{"role": "user", "content": prompt}],
 )
-print(message.content[0].text)
+print("".join(block.text for block in message.content if block.type == "text"))
 ```
 
 Check the model identifier against Anthropic's current documentation before running; model names change over time. Treat the returned parser as a draft. Run it against at least twenty saved pages, including pages with missing fields, and add schema tests.
+
+Tested on 2026-12-24: Requests 2.34.2 and the Anthropic Python SDK 2.25.0. The fetch code ran against a local authenticated test proxy. The API code ran against a local stub, so the quality of real model answers was not tested.
 
 ## Reviewing proxy logic with Claude
 

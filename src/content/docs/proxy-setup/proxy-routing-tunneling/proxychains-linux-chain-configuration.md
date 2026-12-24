@@ -5,7 +5,7 @@ section: "proxy-routing-tunneling"
 slug: "proxy-setup/proxy-routing-tunneling/proxychains-linux-chain-configuration"
 primary_keyword: "proxychains"
 search_intent: "informational"
-last_reviewed: "2026-12-16"
+last_reviewed: "2026-12-24"
 sources:
   - "https://github.com/rofl0r/proxychains-ng/blob/master/src/proxychains.conf"
   - "https://github.com/rofl0r/proxychains-ng/blob/master/src/common.c"
@@ -18,6 +18,8 @@ related:
   - "openvpn-client-http-socks-proxy"
   - "socks5-proxy-configuration-fields"
   - "proxifier-proxy-rules-dns-setup"
+  - "tor-browser-upstream-proxy-setup"
+  - "proxychains-vs-tun2socks"
 ---
 
 Put your proxy on a line under `[ProxyList]` as `socks5 IP port user pass` or `http IP port user pass`, keep `proxy_dns` enabled, and start the program with `proxychains4` in front of it. It works for TCP in dynamically linked programs only.
@@ -38,13 +40,15 @@ sudo apt install proxychains4
 
 On Arch Linux the package is `proxychains-ng`. You can also build from source using the instructions in the project README. After installation, the command is usually `proxychains4`; some distributions also provide a `proxychains` symlink.
 
-Without `-f`, ProxyChains-NG looks at `PROXYCHAINS_CONF_FILE`, then `./proxychains.conf`, then `~/.proxychains/proxychains.conf`, then the system configuration directory and `/etc/proxychains.conf`. Distribution packages may use a different file name, such as `/etc/proxychains4.conf`. To see which file your build uses or to force one explicitly:
+On Kali Linux and other Debian-based systems the packaged file is `/etc/proxychains4.conf`.
+
+Without `-f`, ProxyChains-NG looks at `PROXYCHAINS_CONF_FILE`, then `./proxychains.conf`, then `~/.proxychains/proxychains.conf`, then the system configuration directory and `/etc/proxychains.conf`. Distribution packages may use a different file name, such as `/etc/proxychains4.conf`. On Debian, a leftover `/etc/proxychains.conf` takes precedence over it. To see which file your build uses or to force one explicitly:
 
 ```bash
 proxychains4 -f ~/.proxychains/proxychains.conf curl https://api.ipify.org
 ```
 
-The environment variable `PROXYCHAINS_CONF_FILE` can also point to a specific configuration file, which is useful in scripts. Copy the default config to your home directory before editing, so package upgrades do not overwrite or conflict with your changes.
+The environment variable `PROXYCHAINS_CONF_FILE` can also point to a specific configuration file, which is useful in scripts. Copy the default config to your home directory before editing, so package upgrades do not overwrite or conflict with your changes. The packaged file ends with a sample entry, `socks4 127.0.0.1 9050`. Delete that line before adding your proxy, or it becomes the first hop.
 
 ## Configuration structure
 
@@ -58,10 +62,11 @@ tcp_connect_time_out 8000
 
 [ProxyList]
 socks5 203.0.113.10 1080 user pass
-http 127.0.0.1 8080
 ```
 
-Proxy types accepted in the list include `socks4`, `socks5`, and `http`. For authenticated SOCKS5, append the username and password after the port. If the password contains spaces or shell special characters, be careful with quoting rules; the config parser splits on whitespace, so prefer credentials without spaces or use a local authenticating proxy that injects them.
+Each extra line adds a hop to the same chain, not a spare for another command. List a second proxy only when you want traffic to pass through both, or when `dynamic_chain` should skip whichever one is down.
+
+Proxy types accepted in the list include `socks4`, `socks5`, and `http`. For authenticated SOCKS5, append the username and password after the port. The parser splits on whitespace and quotes do not help, so use a password without spaces.
 
 ## Chain modes explained
 
@@ -115,13 +120,15 @@ Useful checks:
 - `file $(which program)` and `getcap $(which program)` help identify static or capability-bearing binaries.
 - For a chain that fails in strict mode, test each proxy in the list individually by temporarily reducing the list to one entry.
 
+Tested on 2026-12-24: proxychains4 4.17 on Debian 13, against a local authenticated test proxy. The test covered the config file search order, chain modes, remote DNS and the error texts, not Arch, Kali or a source build.
+
 ## Common errors
 
 | Symptom or error | Cause | Fix |
 |---|---|---|
 | `proxy ... has invalid value or is not numeric` | A hostname is used where a numeric IP is required (always for the first proxy) | Put the proxy's IP address in `[ProxyList]` |
 | `error: no valid proxy found in config` | `[ProxyList]` is empty, or another config file is being read | Check the `config file found` line, or pass `-f` |
-| `<--denied` after a hop | SOCKS authentication was rejected, or an HTTP proxy answered `CONNECT` with something other than 200 | Recheck type, username and password; for HTTP, check the destination is allowed |
+| `<--denied` after a hop | SOCKS authentication was rejected, an HTTP proxy answered `CONNECT` with something other than 200, or a later proxy in the chain is down | Recheck type, username and password; for HTTP, check the destination is allowed; test each proxy on its own |
 | `<--socket error or timeout!` | The connection through the proxy failed or timed out, including a SOCKS5 server refusing the destination | Test the same proxy with `curl -x`; raise the timeouts if it is only slow |
 | Line ends in `timeout` at the first proxy | The first proxy is unreachable from this machine | Check the IP, port and outbound firewall |
 | `!!!need more proxies!!!` | Not enough working proxies for the chain mode or `chain_len` | Remove dead entries, lower `chain_len` or use `dynamic_chain` |

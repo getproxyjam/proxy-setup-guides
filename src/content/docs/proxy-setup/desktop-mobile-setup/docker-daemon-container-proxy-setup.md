@@ -5,7 +5,7 @@ section: "desktop-mobile-setup"
 slug: "proxy-setup/desktop-mobile-setup/docker-daemon-container-proxy-setup"
 primary_keyword: "docker proxy"
 search_intent: "informational"
-last_reviewed: "2026-12-18"
+last_reviewed: "2026-12-24"
 sources:
   - "https://docs.docker.com/engine/daemon/proxy/"
   - "https://docs.docker.com/engine/cli/proxy/"
@@ -15,6 +15,7 @@ related:
   - "git-http-ssh-proxy-configuration"
   - "curl-proxy-configuration"
   - "embedding-proxy-in-application-code"
+  - "n8n-proxy-configuration"
 ---
 
 For `docker pull`, set the proxy on the daemon (`/etc/docker/daemon.json` on Linux, or the Proxies screen in Docker Desktop). For containers and builds, set it in `~/.docker/config.json` or pass `--env` and `--build-arg`, because they do not use the daemon's proxy setting.
@@ -97,7 +98,7 @@ docker run --rm \
   curlimages/curl:latest -sS https://api.ipify.org
 ```
 
-Setting both uppercase and lowercase names prevents surprises across runtimes: Go and Node.js check lowercase `http_proxy` / `https_proxy` first, while certain Python and Java tools read uppercase variables.
+Set both names, with the same value, because runtimes disagree: Go reads uppercase first, while Python and Node.js prefer lowercase.
 
 ### Client-wide default (`~/.docker/config.json`)
 
@@ -120,6 +121,8 @@ Keep two behaviors in mind with `~/.docker/config.json`:
 1. It applies only to **newly created** containers and builds; already-running containers keep their startup environment.
 2. Variables injected from `config.json` are stored in cleartext inside each container's inspection metadata and survive `docker commit`, so prefer per-run `--env` or secret-mounted app configuration when handling production credentials.
 
+Tested on 2026-12-24: Docker Engine 29.10.2, Compose 5.8.1 and Buildx 0.39.1 on Linux, against a local authenticated test proxy. The test covered image pulls, builds, containers and Compose, not Docker Desktop, rootless mode or the systemd drop-in.
+
 ## Common errors
 
 | Symptom or error | Cause | Fix |
@@ -128,5 +131,5 @@ Keep two behaviors in mind with `~/.docker/config.json`:
 | `daemon.json` proxy has no effect on macOS or Windows | Docker Desktop ignores it | Set it under **Settings > Resources > Proxies** |
 | systemd drop-in variables are not applied | `daemon.json` proxy settings take precedence, or systemd was not reloaded | Keep one method; run `systemctl daemon-reload` and restart |
 | Password with `#` or other special characters breaks in a drop-in | systemd treats `%` specially | URL-encode the character and double the percent sign, for example `%%23` |
-| Container cannot reach a proxy on `127.0.0.1` | That address is the container itself | Use `host.docker.internal`, with `--add-host=host.docker.internal:host-gateway` on Linux |
+| Container cannot reach a proxy on `127.0.0.1` | That address is the container itself | Use `host.docker.internal`, with `--add-host=host.docker.internal:host-gateway` on Linux. The proxy must also listen on the Docker bridge address, not only on `127.0.0.1` |
 | Calls between Compose services return 502 or 503 | Service names are being sent to the proxy | Add them to `NO_PROXY` and `no_proxy` |

@@ -1,5 +1,6 @@
 ---
 import { GOOGLE_SITE_VERIFICATION } from '../consts';
+import { getEntry } from 'astro:content';
 import { absolute, hasMarkdown, markdownUrl, pageUrl } from '../lib/site';
 const { head } = Astro.locals.starlightRoute;
 const entry = Astro.locals.starlightRoute.entry;
@@ -9,13 +10,27 @@ const canonical = pageUrl(entry?.id ?? 'index');
 const markdown = entry && hasMarkdown(entry) ? markdownUrl(entry.id) : undefined;
 const description = entry?.data.description ?? 'Practical proxy setup guides from ProxyJam.';
 const image = absolute('og-guides.png');
-const jsonLd = isHome
-  ? { '@context': 'https://schema.org', '@type': 'CollectionPage', name: title, description, url: canonical, isPartOf: { '@type': 'WebSite', name: 'ProxyJam', url: 'https://proxyjam.com/' } }
-  : { '@context': 'https://schema.org', '@type': 'TechArticle', headline: title, description, url: canonical, image, dateModified: entry?.data.last_reviewed, publisher: { '@type': 'Organization', name: 'ProxyJam', url: 'https://proxyjam.com/' }, mainEntityOfPage: canonical };
+const website = { '@type': 'WebSite', '@id': absolute('#website'), name: 'ProxyJam Guides', url: absolute('') };
+const publisher = { '@type': 'Organization', name: 'ProxyJam', url: 'https://proxyjam.com/', logo: absolute('favicon.png') };
+// Parent index of the page: proxy-setup/<section>/<slug> -> proxy-setup/<section>, compare/<slug> -> compare.
+const id = (entry?.id ?? 'index').replace(/\.mdx?$/, '');
+const parentId = id.split('/').slice(0, -1).join('/');
+const parent = parentId && parentId !== 'proxy-setup' ? await getEntry('docs', parentId) : undefined;
+const isArticle = Boolean(parent);
+const page = isArticle
+  ? { '@type': 'TechArticle', headline: title, description, url: canonical, image, dateModified: entry?.data.last_reviewed, author: publisher, publisher, mainEntityOfPage: canonical, isPartOf: { '@id': website['@id'] } }
+  : { '@type': 'CollectionPage', name: title, description, url: canonical, isPartOf: { '@id': website['@id'] } };
+const trail = [
+  { name: 'Proxy Setup Guides', item: absolute('') },
+  ...(parent ? [{ name: parent.data.title, item: pageUrl(parent.id) }] : []),
+  { name: title, item: canonical },
+];
+const breadcrumbs = isHome || id === '404' ? [] : [{ '@type': 'BreadcrumbList', itemListElement: trail.map((step, i) => ({ '@type': 'ListItem', position: i + 1, ...step })) }];
+const jsonLd = { '@context': 'https://schema.org', '@graph': [website, page, ...breadcrumbs] };
 ---
 {head.map(({ tag, attrs, content }) => {
   const Tag = tag;
-  const updatedAttrs = tag === 'meta' && attrs?.property === 'og:type' ? { ...attrs, content: isHome ? 'website' : 'article' } : attrs;
+  const updatedAttrs = tag === 'meta' && attrs?.property === 'og:type' ? { ...attrs, content: isArticle ? 'article' : 'website' } : attrs;
   return <Tag {...updatedAttrs} set:html={content} />;
 })}
 {markdown && <link rel="alternate" type="text/markdown" href={markdown} />}
@@ -24,5 +39,6 @@ const jsonLd = isHome
 <meta property="og:image:type" content="image/png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="ProxyJam proxy setup guides" />
 <meta name="twitter:image" content={image} />
 <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />

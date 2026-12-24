@@ -1,6 +1,7 @@
 ---
 title: "Forward Proxy vs Reverse Proxy: The Difference"
 description: "A forward proxy acts for clients that choose it. A reverse proxy sits in front of servers. Compare who configures each and what each sees."
+last_reviewed: "2026-12-23"
 sources:
   - "https://www.rfc-editor.org/rfc/rfc9110"
   - "https://proxyjam.com/isp-proxies/"

@@ -5,7 +5,7 @@ section: "desktop-mobile-setup"
 slug: "proxy-setup/desktop-mobile-setup/linux-desktop-proxy-setup"
 primary_keyword: "linux proxy settings"
 search_intent: "informational"
-last_reviewed: "2026-12-23"
+last_reviewed: "2026-12-24"
 sources:
   - "https://help.gnome.org/users/gnome-help/stable/net-proxy.html"
   - "https://manpages.debian.org/bookworm/apt/apt.conf.5.en.html"
@@ -73,7 +73,7 @@ export NO_PROXY="localhost,127.0.0.1,.local,192.168.0.0/16"
 
 Set `http_proxy` in lowercase: curl ignores the uppercase `HTTP_PROXY` for `http://` addresses, while it does read `HTTPS_PROXY` and `ALL_PROXY` in uppercase. Other tools differ, so check yours. For SOCKS5, `socks5h://` resolves destination names on the proxy, while `socks5://` resolves locally. Working with an all-proxy variable alongside specific HTTP and HTTPS variables can confuse some programs, so remove `ALL_PROXY` if you do not need SOCKS.
 
-For a system-wide default that affects login shells, add the exports to `/etc/environment` or a file in `/etc/profile.d/`. Graphical sessions launched from a display manager may start before those variables are read, so GNOME's settings panel remains the reliable path for GUI apps.
+For a system-wide default that affects login shells, add the exports to `/etc/environment` or a `.sh` file in `/etc/profile.d/`. Graphical sessions launched from a display manager may start before those variables are read, so GNOME's settings panel remains the reliable path for GUI apps.
 
 For systemd services, environment variables in your shell do nothing. Use a drop-in:
 
@@ -88,7 +88,7 @@ Then run `systemctl daemon-reload` and restart the service. For credentials, pre
 
 - **APT:** create `/etc/apt/apt.conf.d/80proxy` with `Acquire::http::Proxy "http://proxy.example.net:8080";` and the matching `https` line. Remove the file to revert.
 - **snapd:** set `sudo snap set system proxy.http="http://proxy.example.net:8080"` and `proxy.https`.
-- **Git:** `git config --global http.proxy http://proxy.example.net:8080` and `https.proxy`; unset with `--unset`.
+- **Git:** `git config --global http.proxy http://proxy.example.net:8080` covers both HTTP and HTTPS remotes; remove it with `git config --global --unset http.proxy`.
 - **curl:** reads `http_proxy` and `https_proxy`, or accepts `-x`.
 - **Docker daemon:** configure `HTTP_PROXY` and `HTTPS_PROXY` through a systemd drop-in, and configure client proxy settings separately if required.
 
@@ -113,7 +113,7 @@ If `-x` works but the environment test does not, the variable is missing or miss
 
 To rule out DNS leakage with SOCKS5 or HTTP proxies, check what DNS resolution path your client takes. A browser that does DNS over HTTPS may resolve names locally even when the proxy is active. Test a geo-specific site and confirm the rendered region matches the endpoint.
 
-Tested on 2026-12-23: GNOME Settings 48.4, GNOME Web 48.5 and curl 8.14.1 on Linux, against a local authenticated test proxy. The test covered the proxy panel, the `gsettings` commands and the shell variables, not KDE, APT, snapd, Git, Docker or systemd.
+Tested on 2026-12-23: GNOME Settings 48.4, GNOME Web 48.5 and curl 8.14.1 on Linux, against a local authenticated test proxy. The test covered the proxy panel, the `gsettings` commands and the shell variables, not KDE, snapd, Docker or systemd. APT and Git 2.47.3 were tested the same way on 2026-12-24.
 
 ## Common errors
 

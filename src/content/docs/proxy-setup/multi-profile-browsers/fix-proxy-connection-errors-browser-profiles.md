@@ -5,7 +5,7 @@ section: "multi-profile-browsers"
 slug: "proxy-setup/multi-profile-browsers/fix-proxy-connection-errors-browser-profiles"
 primary_keyword: "fix proxy connection error browser profile"
 search_intent: "informational"
-last_reviewed: "2026-12-16"
+last_reviewed: "2026-12-24"
 sources:
   - "https://curl.se/docs/manpage.html"
   - "https://www.rfc-editor.org/rfc/rfc1928"
@@ -65,7 +65,9 @@ If `curl` works and the profile does not, compare the two line by line: scheme, 
 
 A common failure is selecting SOCKS5 while the provider issued an HTTP proxy on that port, or the reverse. The browser sends a SOCKS greeting to an HTTP listener, and the connection closes without a useful message. Confirm from the dashboard which protocol belongs to the port; if HTTP and SOCKS5 use separate ports, match the number to the selected type.
 
-With SOCKS5, local versus remote DNS also matters. If the target host cannot be resolved locally, or the provider expects remote resolution, a profile configured for local DNS may fail on hostnames that resolve only through the proxy network. Where the manager offers a DNS mode, switch it and retest.
+If SOCKS5 fails in a Chromium-based browser while the same login works in `curl`, the login is the cause: [Chrome does not support SOCKS5 authentication](https://chromium.googlesource.com/chromium/src/+/HEAD/net/docs/proxy.md). Switch the profile to the HTTP endpoint.
+
+With SOCKS5, local versus remote DNS also matters outside Chromium, which always resolves names at the proxy. If the target host cannot be resolved locally, or the provider expects remote resolution, a profile configured for local DNS may fail on hostnames that resolve only through the proxy network. Where the manager offers a DNS mode, switch it and retest.
 
 ## Check authorization and account state
 

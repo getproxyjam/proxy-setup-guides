@@ -16,6 +16,7 @@ related:
   - "python-proxy-configuration-socks-http"
   - "axios-nodejs-proxy-configuration"
   - "embedding-proxy-in-application-code"
+  - "csharp-httpclient-proxy-configuration"
 ---
 
 Give `java.net.http.HttpClient` a proxy with `HttpClient.Builder.proxy(ProxySelector.of(...))` and answer the proxy's login challenge with `authenticator(...)`. For HTTPS targets there is one extra step that trips almost everyone: the JDK disables Basic authentication for `CONNECT` tunnels by default, so you must clear that setting at launch. Save this as `ProxyCheck.java`:

@@ -15,6 +15,7 @@ related:
   - "shadowrocket-proxy-server-setup"
   - "proxychains-linux-chain-configuration"
   - "openvpn-client-http-socks-proxy"
+  - "socks4-vs-socks5"
 ---
 
 A SOCKS5 form needs the protocol set to SOCKS5, a host, a port and, if the server asks for them, a username and password. Turn on remote DNS (`socks5h://` in curl) so the proxy resolves destination names.

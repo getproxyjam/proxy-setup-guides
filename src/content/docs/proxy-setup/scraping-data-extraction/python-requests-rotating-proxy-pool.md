@@ -5,7 +5,7 @@ section: "scraping-data-extraction"
 slug: "proxy-setup/scraping-data-extraction/python-requests-rotating-proxy-pool"
 primary_keyword: "python requests proxy rotation"
 search_intent: "informational"
-last_reviewed: "2026-12-16"
+last_reviewed: "2026-12-24"
 sources:
   - "https://requests.readthedocs.io/en/latest/user/advanced/#proxies"
   - "https://requests.readthedocs.io/en/latest/user/advanced/#session-objects"
@@ -92,27 +92,35 @@ The recursive acquire pattern is fine for small pools, but add a maximum wait or
 
 ## Fetch with rotation and retries
 
-Combine the pool with a `Session` that sets timeouts and a stable `User-Agent`. Treat connection errors and 407 responses as proxy faults. Treat 429 and 5xx responses as target rate limits, rotate the endpoint, and back off.
+Combine the pool with a `Session` that sets timeouts and a stable `User-Agent`. Treat connection errors as proxy faults and rotate. Treat 403, 429 and 5xx responses as target answers: rotate the endpoint and back off. Stop on 407, because a wrong login fails on every endpoint that shares it.
 
 ```python
 import time
 import requests
-from requests.exceptions import ProxyError, ConnectTimeout, SSLError, ReadTimeout
+from requests.exceptions import ConnectionError, ReadTimeout
 
 TARGET_STATUSES = {403, 429, 500, 502, 503, 504}
+
+
+class ProxyAuthError(RuntimeError):
+    """The proxy rejected the login; rotating will not help."""
+
 
 def fetch(url, pool, max_attempts=4):
     last_error = None
     for attempt in range(max_attempts):
         proxy = pool.acquire()
         session = requests.Session()
-        session.proxies.update({"http": proxy, "https": proxy})
         session.headers["User-Agent"] = (
             "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
             "(KHTML, like Gecko) Chrome/124.0 Safari/537.36"
         )
         try:
-            response = session.get(url, timeout=(10, 25))
+            response = session.get(
+                url, proxies={"http": proxy, "https": proxy}, timeout=(10, 25)
+            )
+            if response.status_code == 407:
+                raise ProxyAuthError("HTTP 407 from the proxy")
             if response.status_code in TARGET_STATUSES:
                 pool.release(proxy, failed=True)
                 last_error = f"HTTP {response.status_code}"
@@ -120,7 +128,10 @@ def fetch(url, pool, max_attempts=4):
                 continue
             pool.release(proxy)
             return response
-        except (ProxyError, ConnectTimeout, ReadTimeout, SSLError) as exc:
+        # ConnectionError covers ProxyError, SSLError and ConnectTimeout.
+        except (ConnectionError, ReadTimeout) as exc:
+            if "Tunnel connection failed: 407" in str(exc):  # refused CONNECT for an https:// target
+                raise ProxyAuthError("HTTP 407 from the proxy") from None
             pool.release(proxy, failed=True)
             last_error = repr(exc)
             time.sleep(min(2 ** attempt, 8))
@@ -129,11 +140,15 @@ def fetch(url, pool, max_attempts=4):
     raise RuntimeError(f"Failed after {max_attempts} attempts: {last_error}")
 ```
 
+The proxy is passed with each request on purpose. Environment variables win over `session.proxies`: if `HTTP_PROXY` or `HTTPS_PROXY` is set, Requests uses it and ignores the session value. The `proxies=` argument is not overridden.
+
 Creating a new `Session` per attempt costs a TLS handshake but avoids inheriting stale connections from a dead proxy. If throughput matters, cache one session per proxy and close it when the proxy is marked failed.
 
 ## Distinguish proxy failures from target failures
 
 A 407 response means the proxy rejected authentication. A 403 or 429 usually comes from the target, but a bad proxy IP reputation can also produce 403. Keep these signals separate in logs.
+
+Tested on 2026-12-24: Requests 2.34.2 on Python 3.14.11, against a local authenticated test proxy. The test covered rotation, cooldown, 407 handling and environment variables, not a real target or its rate limits.
 
 ## Common errors
 

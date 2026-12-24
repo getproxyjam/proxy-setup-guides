@@ -5,7 +5,7 @@ section: "scraping-data-extraction"
 slug: "proxy-setup/scraping-data-extraction/wget-proxy-configuration"
 primary_keyword: "wget proxy"
 search_intent: "informational"
-last_reviewed: "2026-12-18"
+last_reviewed: "2026-12-24"
 sources:
   - "https://git.savannah.gnu.org/cgit/wget.git/tree/src/http.c"
   - "https://www.gnu.org/software/wget/manual/html_node/Proxies.html"
@@ -35,7 +35,7 @@ Notice the scheme in `https_proxy=http://proxy.example.com:8080`: `https_proxy` 
 
 ### 1. Environment variables (best for scripts and CI jobs)
 
-GNU Wget reads lowercase `http_proxy`, `https_proxy`, `ftp_proxy`, and `no_proxy` out of the box (some builds ignore uppercase `HTTP_PROXY` for security reasons in CGI contexts, so always export the lowercase variables for Wget):
+GNU Wget reads lowercase `http_proxy`, `https_proxy`, `ftp_proxy`, and `no_proxy` out of the box. It ignores uppercase `HTTP_PROXY` and `HTTPS_PROXY`, so always export the lowercase variables:
 
 ```bash
 export http_proxy="http://proxy.example.com:8080"
@@ -69,11 +69,11 @@ If you only set `-e http_proxy=...` and the server redirects to `https://cdn.exa
 
 ### 3. `~/.wgetrc` file (keeps passwords out of `ps`)
 
-Command-line arguments such as `--proxy-password=...` are visible in the OS process table (`ps aux`) while a large download runs. On shared Linux hosts, store the proxy configuration in `~/.wgetrc` (or a dedicated file referenced via `WGETRC=/path/to/job.wgetrc`) locked to mode `600`:
+Command-line arguments such as `--proxy-password=...` are visible in the OS process table (`ps aux`) while a large download runs. On shared Linux hosts, keep the proxy settings in a file only you can read. A separate file, selected with `WGETRC`, leaves an existing `~/.wgetrc` untouched:
 
 ```bash
-install -m 600 /dev/null ~/.wgetrc
-cat <<'EOF' > ~/.wgetrc
+install -m 600 /dev/null ~/proxy.wgetrc
+cat <<'EOF' > ~/proxy.wgetrc
 use_proxy = on
 http_proxy = http://proxy.example.com:8080
 https_proxy = http://proxy.example.com:8080
@@ -81,7 +81,11 @@ no_proxy = localhost,127.0.0.1,.internal.example
 proxy_user = your_username
 proxy_password = your_password
 EOF
+
+WGETRC=~/proxy.wgetrc wget -qO- https://api.ipify.org
 ```
+
+To use the proxy for every Wget command, add the same lines to `~/.wgetrc` in an editor and run `chmod 600 ~/.wgetrc`. While `WGETRC` is set, Wget reads that file instead of `~/.wgetrc`.
 
 Startup file directives override environment variables, and `--no-proxy` on the command line still overrides `.wgetrc` whenever you need a direct fetch.
 
@@ -110,11 +114,13 @@ wget -qSO- \
 
 Confirm the printed body matches the IP listed in your ProxyJam dashboard, and confirm stderr prints `HTTP/1.1 200 OK` from the target server.
 
+Tested on 2026-12-24: GNU Wget 1.25.0 and proxychains4 4.17 on Linux, against a local authenticated test proxy. The test covered the startup file, environment variables, redirects and the error texts, not Windows.
+
 ## Common errors
 
 | Symptom or error | Cause | Fix |
 |---|---|---|
 | `Proxy tunneling failed: Proxy Authentication Required` | The proxy answered `CONNECT` with 407 | Check `--proxy-user` and `--proxy-password`, or percent-encode the URL login |
-| TLS failure right away when connecting to the proxy | `https://` used for a plain HTTP proxy port | Set `https_proxy=http://host:port` |
+| `Must be HTTP` | `http_proxy` is an `https://` URL | Use `http://host:port`. Wget 1.25 does not encrypt the connection to the proxy, even for an `https://` value in `https_proxy` |
 | Your own IP appears although `HTTPS_PROXY` is set | Wget reads the lowercase variables | Export `https_proxy` and `http_proxy` |
 | Target rate limits a recursive mirror | All requests come from one address too quickly | Add `--wait=2 --random-wait` and obey `robots.txt` |

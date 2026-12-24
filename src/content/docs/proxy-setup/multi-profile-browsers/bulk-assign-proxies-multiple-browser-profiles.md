@@ -5,7 +5,7 @@ section: "multi-profile-browsers"
 slug: "proxy-setup/multi-profile-browsers/bulk-assign-proxies-multiple-browser-profiles"
 primary_keyword: "bulk assign proxies browser profiles"
 search_intent: "informational"
-last_reviewed: "2026-12-16"
+last_reviewed: "2026-12-24"
 sources:
   - "https://curl.se/docs/manpage.html"
   - "https://www.rfc-editor.org/rfc/rfc1928"
@@ -27,7 +27,7 @@ Setting up ten profiles by hand is tedious but manageable. Setting up two hundre
 A bulk import is a pairing problem. Every profile needs exactly one proxy row, and the pairing should be deliberate. Start with a spreadsheet or CSV that has one row per profile and these columns:
 
 - `profile_name`: a unique label that matches the naming convention used in the profile manager.
-- `protocol`: `http`, `https`, or `socks5`, matching what the provider issues.
+- `protocol`: `http`, `https`, or `socks5`, matching what the provider issues. For endpoints with a login, prefer `http`: Chromium-based browsers have no SOCKS5 username and password support ([source](https://chromium.googlesource.com/chromium/src/+/HEAD/net/docs/proxy.md)).
 - `host`: proxy hostname or IP address.
 - `port`: numeric port.
 - `username` and `password`: leave blank if authentication is by IP allowlist.

@@ -5,16 +5,17 @@ section: "scraping-data-extraction"
 slug: "proxy-setup/scraping-data-extraction/curl-proxy-configuration"
 primary_keyword: "curl proxy"
 search_intent: "informational"
-last_reviewed: "2026-12-16"
+last_reviewed: "2026-12-24"
 sources:
   - "https://github.com/curl/curl/blob/master/lib/cf-h1-proxy.c"
-  - "https://curl.se/docs/manpage.html"
   - "https://curl.se/docs/manpage.html#--proxy"
   - "https://proxyjam.com/isp-proxies/"
 related:
   - "python-proxy-configuration-socks-http"
   - "python-requests-rotating-proxy-pool"
   - "scrapy-rotating-proxy-downloader-middleware"
+  - "php-curl-proxy-configuration"
+  - "http-vs-socks5-proxy"
 ---
 
 cURL accepts a proxy through the `-x` (`--proxy`) flag. A complete command looks like this:
@@ -65,7 +66,7 @@ SOCKS5 carries TCP and, depending on the client and server, UDP. Basic curl HTTP
 
 ## Environment variables and exclusions
 
-curl reads lowercase and uppercase proxy variables. `http_proxy` applies to HTTP requests, `https_proxy` to HTTPS requests, and `all_proxy` is a fallback for protocols without a specific setting. Upper and lowercase handling differs for security reasons on some systems, so set the exact variable your shell and tools expect.
+`http_proxy` applies to HTTP requests, `https_proxy` to HTTPS requests, and `all_proxy` is a fallback for protocols without a specific setting. curl accepts these names in lowercase or uppercase, except `http_proxy`, which works in lowercase only. The lowercase forms are the safe choice.
 
 ```bash
 export https_proxy="http://user:pass@host:8080"
@@ -76,9 +77,33 @@ curl https://example.com/
 
 An explicit `-x` overrides the environment. Use `--noproxy` for a one-off exclusion, or `--proxy ""` to force a direct connection regardless of environment variables. That is useful in CI where a machine-wide proxy is set but one health check must reach a local service.
 
+## Save the proxy in .curlrc
+
+To use one proxy for every curl command, put it in curl's config file. That is `~/.curlrc` on Linux and macOS, and `.curlrc` or `_curlrc` in your user profile folder on Windows. Option names are the long flags without the dashes:
+
+```text
+proxy = "http://proxy.example.com:8080"
+proxy-user = "user:pass"
+noproxy = "localhost,127.0.0.1"
+```
+
+The file holds a password, so restrict it with `chmod 600 ~/.curlrc`. A `-x` flag on the command line overrides the saved proxy, but the saved `proxy-user` is still sent to a `-x` proxy whose URL has no login. Give that proxy its own login, or use `-q`. The saved proxy overrides environment variables. To skip the file for one command, make `-q` the very first option:
+
+```bash
+curl -q https://api.ipify.org
+```
+
+If only one job needs the proxy, save the same lines as `proxy.curlrc` and load them with `-K`. This also keeps the password out of your shell history:
+
+```bash
+curl -K proxy.curlrc https://api.ipify.org
+```
+
+To stop using the proxy, delete the lines from `~/.curlrc` and run `unset http_proxy https_proxy all_proxy HTTPS_PROXY ALL_PROXY`.
+
 ## Verify the route and the exit IP
 
-Start with verbose output. A working HTTPS request through a proxy shows a line such as `Uses proxy env variable https_proxy` when an environment variable is active, or `Connected to host (host) port 8080` followed by `CONNECT example.com:443`. A successful `CONNECT` reply is `200 Connection established`.
+Start with verbose output. A working HTTPS request through a proxy shows a line such as `Uses proxy env variable https_proxy` when an environment variable is active, then a `CONNECT example.com:443` request and the reply `HTTP/1.1 200 Connection established`.
 
 To confirm the public address the target sees, query an IP echo endpoint through the same proxy:
 
@@ -87,6 +112,8 @@ curl -sS -x http://user:pass@host:8080 https://api.ipify.org
 ```
 
 Compare the result with the IP shown in the ProxyJam dashboard and with your own address from a direct request. If the direct and proxied results match, the proxy is not being used, usually because an environment variable or another config file overrides the flag, or because the target host matched a bypass rule.
+
+Tested on 2026-12-24: curl 8.14.1 on Linux, against a local authenticated test proxy. The test covered `.curlrc`, environment variables, SOCKS5 name resolution and the error table, not Windows or NTLM login.
 
 ## Common errors
 
@@ -99,7 +126,7 @@ Compare the result with the IP shown in the ProxyJam dashboard and with your own
 | Exit code 28 | Timeout at the proxy or behind it | Retry with `-v` and `--max-time` |
 | 403 or a login redirect | The target refused the request; the proxy works | Inspect with `-i` |
 
-A proxy that works in a browser can still fail in curl. Browsers may use their own extension or PAC configuration, while curl uses flags and environment variables only. Reproduce the exact endpoint, port, credentials, and protocol in the command before changing the target request.
+A proxy that works in a browser can still fail in curl. Browsers may use their own extension or PAC configuration, while curl uses flags, `.curlrc` and environment variables. Reproduce the exact endpoint, port, credentials, and protocol in the command before changing the target request.
 
 ## When a single proxy is the wrong tool
 

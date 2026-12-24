@@ -5,7 +5,7 @@ section: "messaging-apps"
 slug: "proxy-setup/messaging-apps/whatsapp-in-app-proxy-setup"
 primary_keyword: "whatsapp proxy"
 search_intent: "navigational"
-last_reviewed: "2026-12-23"
+last_reviewed: "2026-12-24"
 sources:
   - "https://github.com/WhatsApp/proxy"
   - "https://faq.whatsapp.com/520504143274092"
@@ -43,11 +43,48 @@ If the Proxy item is missing, update WhatsApp from the official store and check 
 
 ## What server the setting expects
 
-WhatsApp states that it supports only TCP proxying: the server copies bytes to WhatsApp and does not speak HTTP or SOCKS. You can run Meta's published proxy image (`facebook/whatsapp_proxy`) on your own host or use an address from an operator you trust. When you enter only a host, the app connects to port `443`. Ports `80` and `5222` are also used.
+WhatsApp states that it supports only TCP proxying: the server copies bytes to WhatsApp and does not speak HTTP or SOCKS. You can run Meta's published proxy image (`facebook/whatsapp_proxy`) on your own host or use an address from an operator you trust. When you enter only a host, the app connects to port `443`. Ports `80` and `5222` are also used, and `587` or `7777` carry media.
+
+## Run your own WhatsApp proxy
+
+You need a server with a public IP address and Docker. The server itself must be able to reach WhatsApp.
+
+1. Start Meta's image. Its README recommends exposing only ports `443` and `587` when the server has a public address, which is enough for messages and media:
+
+   ```bash
+   docker run -d --name whatsapp-proxy --restart unless-stopped \
+     -p 443:443 -p 587:587 \
+     -p 127.0.0.1:8199:8199 \
+     facebook/whatsapp_proxy:latest
+   ```
+
+   Port `8199` is a statistics page. The command binds it to `127.0.0.1`, so it is not open to the internet.
+
+2. Allow inbound TCP `443` and `587` in the server's firewall and in the cloud provider's firewall.
+3. Check that the container is running:
+
+   ```bash
+   docker ps --filter name=whatsapp-proxy
+   curl -sI http://127.0.0.1:8199
+   ```
+
+4. In WhatsApp, enter the server's IP address or domain name as the proxy host. Leave the chat port at `443`, and set the media port to `587` if the app asks for one.
+
+To view the statistics page from your computer, forward the port over SSH and open `http://127.0.0.1:8199`:
+
+```bash
+ssh -L 8199:127.0.0.1:8199 user@your-server
+```
+
+To remove the proxy, turn it off in WhatsApp first, then run `docker rm -f whatsapp-proxy`.
 
 ## What the proxy can and cannot see
 
 Messages stay end-to-end encrypted, so the proxy operator does not get their content. The operator does see your IP address, connection times and traffic volume. Treat addresses published by strangers with care. A proxy does not change your phone number or profile, and you remain responsible for WhatsApp's terms and local law.
+
+## Turn the proxy off
+
+Open **Settings > Storage and data > Proxy** again and switch the proxy off. WhatsApp goes back to a direct connection, and calls become available again.
 
 ## Verify that WhatsApp uses the proxy
 
@@ -68,3 +105,13 @@ Messages stay end-to-end encrypted, so the proxy operator does not get their con
 ## WhatsApp Web and desktop
 
 WhatsApp Web runs in a browser and follows the browser or system proxy, not the phone's setting, so give that browser profile its own proxy. Use HTTP if the proxy needs a password in Chrome, which does not support SOCKS5 authentication. Do not assume a desktop app follows either setting; test it.
+
+## FAQ
+
+**Can I enter a SOCKS5 or HTTP proxy in WhatsApp?** No. The field accepts only a server that forwards TCP to WhatsApp. For an HTTP or SOCKS5 endpoint, use a device-level client such as [Super Proxy](../../proxy-routing-tunneling/super-proxy-android-app-setup/) on Android or [Shadowrocket](../../proxy-routing-tunneling/shadowrocket-proxy-server-setup/) on iOS.
+
+**Does the proxy also change my IP address in other apps?** No. The setting applies to WhatsApp only.
+
+**Can the proxy owner read my messages?** No, messages stay end-to-end encrypted. The owner can see your IP address and when you connect.
+
+**Do I need to build the image myself?** No. Meta publishes a ready image on Docker Hub. Build from the repository only if you want to customize it.

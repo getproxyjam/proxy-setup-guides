@@ -1,5 +1,5 @@
 ---
-title: "How to Configure an HTTP Proxy on iPhone and iPad"
+title: "iOS Proxy Settings: HTTP Proxy on iPhone and iPad"
 description: "Set an HTTP proxy for Wi-Fi on iPhone or iPad. Learn how authentication works and verify which apps use the connection."
 section: "desktop-mobile-setup"
 slug: "proxy-setup/desktop-mobile-setup/iphone-ipad-wifi-proxy-setup"

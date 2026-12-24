@@ -21,6 +21,7 @@ related:
   - "curl-proxy-configuration"
   - "socks5-proxy-configuration-fields"
   - "prevent-webrtc-dns-leaks-browser-profiles"
+  - "magadan-location-proxy-guide"
 ---
 
 To see your public IP address in a terminal, run `curl https://api.ipify.org`. To see the address a proxy gives you, run the same request with `-x` and your proxy URL. If the two results differ and the second matches your proxy's exit address, that request went through the proxy.

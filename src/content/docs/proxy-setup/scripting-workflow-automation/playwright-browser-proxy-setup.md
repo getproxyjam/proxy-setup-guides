@@ -15,6 +15,7 @@ related:
   - "playwright-mcp-claude-code-proxy"
   - "puppeteer-proxy-configuration"
   - "selenium-proxy-authentication"
+  - "open-source-scraper-proxy-workflow"
 ---
 
 Pass a `proxy` object with `server`, `username` and `password` to `chromium.launch()` or to `browser.newContext()`. Use an `http://` endpoint when the proxy needs a login.

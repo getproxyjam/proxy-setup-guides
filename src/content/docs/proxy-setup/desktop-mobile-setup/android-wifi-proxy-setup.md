@@ -1,5 +1,5 @@
 ---
-title: "How to Set Up a Proxy on Android over Wi-Fi"
+title: "Android Proxy Settings: Set Up a Proxy over Wi-Fi"
 description: "Configure Android's per-network Wi-Fi proxy, use ADB for global testing, and understand authentication and app coverage limits."
 section: "desktop-mobile-setup"
 slug: "proxy-setup/desktop-mobile-setup/android-wifi-proxy-setup"

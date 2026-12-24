@@ -5,8 +5,9 @@ section: "multi-profile-browsers"
 slug: "proxy-setup/multi-profile-browsers/vless-proxy-routing-browser-profiles"
 primary_keyword: "vless proxy browser"
 search_intent: "informational"
-last_reviewed: "2026-12-16"
+last_reviewed: "2026-12-24"
 sources:
+  - "https://chromium.googlesource.com/chromium/src/+/HEAD/net/docs/proxy.md"
   - "https://github.com/XTLS/Xray-core"
   - "https://www.rfc-editor.org/rfc/rfc1928"
   - "https://proxyjam.com/isp-proxies/"
@@ -44,7 +45,7 @@ Option 1 is powerful but introduces a subtle trap: every profile pointed at the 
 
 VLESS can carry UDP over its stream, either natively or through an encapsulation setting. Browsers use UDP for QUIC (HTTP/3) and for WebRTC media. Two things follow from that:
 
-- If the local client or the server does not forward UDP, Chrome-based profiles may fall back from QUIC to TCP after a delay, slowing page loads or causing strange timeouts. Forcing HTTP/2 over TCP is a common workaround when UDP is unavailable.
+- If the profile points at the client's local HTTP or SOCKS port, Chromium loads pages over TCP and does not use QUIC at all. If the client captures traffic through a TUN interface instead, the browser sees no proxy and may try QUIC. When the client or server does not forward UDP, that causes delays before the fallback to TCP, and turning QUIC off helps.
 - WebRTC can still discover a local or public address through STUN, independently of the proxy path. A VLESS route does not automatically hide WebRTC candidates. Disable WebRTC or set its policy to proxy-only in the profile if that matters for your workflow.
 
 Check the client documentation for whether UDP is enabled for your transport. WebSocket and gRPC transports generally tunnel over TCP, so UDP inside them depends on your client's UDP-over-Proxy support.
@@ -70,7 +71,7 @@ After wiring a profile to a VLESS-backed local port, confirm behavior instead of
 1. Open an IP echo page in the profile and compare the address with the provider dashboard. The address should match the remote exit, not the local machine.
 2. Visit a DNS leak test page and confirm resolvers align with the proxy path.
 3. Check WebRTC candidate addresses with a browser leak test and adjust the profile policy if local addresses appear.
-4. Load a site that uses HTTP/3 and observe whether it hangs; if it does, test with QUIC disabled in the client or browser profile.
+4. In TUN mode, load a site that uses HTTP/3. If it hangs, test with QUIC disabled in the client or browser profile.
 5. Restart the local client and reload the page to confirm the profile recovers and reconnects.
 
 For workflows that need long-lived identities, pair each profile with a static endpoint rather than a rotating VLESS server. A stable address keeps sessions valid and avoids re-authentication prompts. Review available endpoint options on the [ProxyJam pricing page](https://proxyjam.com/pricing/) if you are planning how many distinct addresses you need.

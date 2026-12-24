@@ -21,6 +21,7 @@ related:
   - "super-proxy-android-app-setup"
   - "socks5-proxy-configuration-fields"
   - "samsung-galaxy-wifi-proxy-setup"
+  - "tun2tap-android-proxy-setup"
 ---
 
 To set up SocksDroid, enter your SOCKS5 server, port and (if required) username and password, flip the switch in the top bar and accept Android's VPN prompt. It routes apps through the proxy without root on Android 5.0 or newer. It speaks SOCKS5 only, so an HTTP proxy port will not work.

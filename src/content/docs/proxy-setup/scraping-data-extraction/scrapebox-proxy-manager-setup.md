@@ -14,6 +14,7 @@ related:
   - "curl-proxy-configuration"
   - "a-parser-proxy-checker-task-setup"
   - "screaming-frog-seo-spider-proxy-setup"
+  - "google-custom-search-api-alternative-serp-scraping"
 ---
 
 To add proxies to Scrapebox, paste one `host:port` or `host:port:username:password` line per proxy, open **Manage**, mark any SOCKS entries, run **Test Proxies**, save the working list and tick **Use Proxies**.

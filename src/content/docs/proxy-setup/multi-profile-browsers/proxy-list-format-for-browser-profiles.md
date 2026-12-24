@@ -5,7 +5,7 @@ section: "multi-profile-browsers"
 slug: "proxy-setup/multi-profile-browsers/proxy-list-format-for-browser-profiles"
 primary_keyword: "proxy list format browser profile"
 search_intent: "informational"
-last_reviewed: "2026-12-16"
+last_reviewed: "2026-12-24"
 sources:
   - "https://curl.se/docs/manpage.html"
   - "https://www.rfc-editor.org/rfc/rfc1928"
@@ -52,6 +52,7 @@ Other characters that cause trouble:
 - **BOM and non-ASCII punctuation.** UTF-8 files exported from some spreadsheet tools start with a byte order mark, which can attach itself to the first header or host. Save as plain UTF-8 without BOM.
 - **IPv6 literals.** If a host is an IPv6 address, wrap it in brackets in URL-style strings: `http://user:pass@[2001:db8::1]:8080`. In column format, the host goes in the host column without brackets.
 - **Missing protocol.** A bare `host:port` does not say whether the gateway speaks HTTP or SOCKS5. Ask your provider or keep a separate protocol column.
+- **SOCKS5 lines with a login.** The format is valid and works in tools such as `curl`, but [Chromium does not support SOCKS5 authentication](https://chromium.googlesource.com/chromium/src/+/HEAD/net/docs/proxy.md). A profile manager can use such a line only if it handles the login outside the browser.
 
 ## Validate the list before importing
 

@@ -5,7 +5,7 @@ section: "multi-profile-browsers"
 slug: "proxy-setup/multi-profile-browsers/import-proxy-list-into-browser-profiles"
 primary_keyword: "import proxy list browser profiles"
 search_intent: "informational"
-last_reviewed: "2026-12-16"
+last_reviewed: "2026-12-24"
 sources:
   - "https://www.rfc-editor.org/rfc/rfc1928"
   - "https://proxyjam.com/isp-proxies/"
@@ -47,7 +47,7 @@ For a static residential endpoint from [ProxyJam](https://proxyjam.com/isp-proxi
 Normalize the list before import:
 
 1. **Trim whitespace** from every field. Trailing spaces are the most common cause of failed logins.
-2. **Check protocol names.** Some tools want `http`, others want `HTTP`; SOCKS5 may be spelled `socks5` or `socks5h`.
+2. **Check protocol names.** Some tools want `http`, others want `HTTP`; SOCKS5 may be spelled `socks5` or `socks5h`. Rows with a username and password belong under HTTP if the profiles run on Chromium, which [cannot authenticate to SOCKS5](https://chromium.googlesource.com/chromium/src/+/HEAD/net/docs/proxy.md).
 3. **Quote fields containing delimiters.** A password with a comma in a CSV will shift every following column.
 4. **Handle special characters in credentials.** If the import format uses a URL-style string, characters such as `@`, `:`, `/`, `#`, or `?` must be percent-encoded. In column-based formats, they can usually stay as plain text.
 5. **Remove duplicates.** The same host, port, and username appearing twice usually means a double export.

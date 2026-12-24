@@ -1,12 +1,15 @@
 ---
 title: "QUIC, HTTP/3, and UDP in Proxied Browser Profiles"
-description: "Understand how QUIC and HTTP/3 UDP traffic interacts with HTTP and SOCKS5 proxies in browser profiles, how to test it, and when to disable QUIC."
+description: "Chromium does not send HTTP/3 through a proxy. Learn what h3 in a proxied profile means, when turning QUIC off helps, and how WebRTC differs."
 section: "multi-profile-browsers"
 slug: "proxy-setup/multi-profile-browsers/quic-http3-udp-proxy-profiles"
 primary_keyword: "multi-profile browser proxy"
 search_intent: "informational"
-last_reviewed: "2026-12-16"
+last_reviewed: "2026-12-24"
 sources:
+  - "https://chromium.googlesource.com/chromium/src/+/HEAD/net/docs/proxy.md"
+  - "https://chromium.googlesource.com/chromium/src/+/HEAD/net/http/http_stream_factory_job_controller.cc"
+  - "https://chromeenterprise.google/policies/#QuicAllowed"
   - "https://www.rfc-editor.org/rfc/rfc1928"
   - "https://proxyjam.com/isp-proxies/"
 related:
@@ -18,57 +21,55 @@ related:
   - "browser-profile-bypass-lists-direct-routing"
 ---
 
-An HTTP proxy does not carry QUIC, which runs over UDP, and SOCKS5 carries it only when both the endpoint and the browser implement UDP relay. For predictable profile behavior, disable QUIC so page traffic uses TCP, then confirm the protocol and exit IP inside the profile.
+Chromium-based browsers use HTTP/3 only for direct connections. When a profile sends a request through an HTTP or SOCKS5 proxy, the page loads over TCP. If you see HTTP/3 in a proxied profile, that request did not use the proxy.
 
-Modern browsers prefer QUIC for many HTTPS connections. QUIC runs over UDP, and that difference matters when the browser is configured to use a proxy. An HTTP proxy delegates TCP connections through the `CONNECT` method. It has no general path for UDP. When a browser tries HTTP/3 through an HTTP proxy, it usually falls back to TCP and HTTP/2, but fallback behavior varies by browser, version, and whether the site advertises an alternative route.
+QUIC is the transport under HTTP/3, and it runs over UDP. HTTP proxies tunnel TCP with `CONNECT`, and Chromium's [proxy documentation](https://chromium.googlesource.com/chromium/src/+/HEAD/net/docs/proxy.md) states that SOCKS5 in Chrome cannot relay UDP either. So the browser does not try QUIC for a proxied request, and you do not need to turn it off to make the proxy work.
 
-## Why QUIC can look like a leak
+## What HTTP/3 in a proxied profile tells you
 
-Suppose a profile is configured with an HTTP proxy, yet a site still loads with HTTP/3 or a media session opens a UDP path. Depending on the browser's proxy implementation, some UDP traffic may go direct or fail open instead of using the tunnel. From the site's perspective, the address seen on that flow may differ from the proxy exit. The result is inconsistent behavior that looks mysterious in a single page test.
+Open developer tools, go to **Network**, right-click the column header and turn on **Protocol**. Then reload the page.
 
-Even without a full leak, QUIC changes troubleshooting. A proxy log that records TCP `CONNECT` requests will not show a UDP flow. If a site works in one browser and fails in another, QUIC handling is one difference to rule out before blaming the proxy endpoint.
+| Protocol column | Meaning in a Chromium profile with a proxy |
+|---|---|
+| `h2` or `http/1.1` | The request used TCP. It can be proxied, so confirm with the proxy log |
+| `h3` | The request went direct, outside the proxy |
 
-## HTTP proxy vs SOCKS5
+An `h3` entry usually has one of these causes:
 
-An HTTP proxy is built for HTTP requests and `CONNECT` tunnels. Use it for ordinary page loads, APIs, and browser automation that speaks HTTP or HTTPS over TCP.
+- The host is on the bypass list. See [bypass lists and direct routing](../browser-profile-bypass-lists-direct-routing/).
+- A PAC file returns `DIRECT` for that address, or falls back to it when the proxy fails.
+- A proxy extension is off, or is set to direct for that site.
+- The proxy works outside the browser, for example a TUN client. The browser then sees no proxy at all.
 
-SOCKS5 can relay UDP through its `UDP ASSOCIATE` command, but support is not universal. Some providers only allow TCP over SOCKS5, and some client implementations do not implement UDP relay correctly. A browser profile configured with SOCKS5 may still fail WebRTC or QUIC flows if the endpoint does not carry UDP. That failure is a transport limitation, not proof of a DNS leak.
+## When turning QUIC off helps
 
-When in doubt, test with a page or tool that reports the transport protocol, and compare the result with the proxy's documented capabilities. Do not assume that "SOCKS5" means full UDP support.
+It helps when the browser believes it is direct but something else on the machine routes the traffic. A TUN client or a transparent gateway that does not forward UDP makes the browser wait for QUIC to fail before it falls back to TCP. Turning QUIC off removes that wait.
 
-## When to disable QUIC
+- In Chromium-based browsers, set `chrome://flags/#enable-quic` to **Disabled** and restart. On managed machines the `QuicAllowed` policy does the same.
+- In Firefox, set `network.http.http3.enable` to `false` in `about:config`.
 
-Disabling QUIC in a profile is a practical way to force TCP and make HTTP proxy behavior predictable. In Chromium-based browsers, the relevant switch is `chrome://flags/#enable-quic` or the enterprise policy `QuicAllowed` set to false. In Firefox, `network.http.http3.enable` controls HTTP/3. A fresh profile with QUIC disabled uses HTTP/2 over TCP and gives clearer proxy logs and fewer surprises in automation.
-
-Disabling QUIC is not a security fix for a badly isolated profile. It only narrows the paths a site can use. If a proxy extension, bypass rule, or WebRTC policy is sending traffic direct, that still needs to be fixed separately.
-
-## Testing UDP and HTTP/3 through a profile
-
-1. Open a transport check page inside the profile and note whether the connection uses HTTP/2 or HTTP/3.
-2. Load a site that serves video or real-time updates and watch whether it opens UDP flows.
-3. Check WebRTC candidates with a test page and see whether host or server-reflexive candidates differ from the proxy exit.
-4. Compare the proxy provider's connection logs if available. TCP tunnels should appear; UDP flows may not.
-5. Toggle QUIC off, restart the profile, and repeat. If the behavior becomes consistent, document QUIC as the cause.
+It does not repair a wrong bypass rule. With QUIC off, the same request still goes direct, only over TCP.
 
 ## WebRTC is a separate path
 
-WebRTC can use UDP directly even when pages load through a proxy, which is why a profile can pass an IP check and still expose a local candidate. Browser profiles may expose a policy to disable non-proxied UDP or to restrict WebRTC to proxied traffic. The exact setting depends on the browser engine. Test WebRTC separately from HTTP/3; both use UDP, but they are different features with different controls.
+Calls and some live features use WebRTC, which has its own UDP connections and its own settings. A profile can load every page through the proxy and still show your real address in a WebRTC test. Neither proxy type carries that traffic for a Chromium profile. Handle it as described in [preventing WebRTC and DNS leaks](../prevent-webrtc-dns-leaks-browser-profiles/).
+
+## Check a profile
+
+1. Open an IP echo page such as `https://api.ipify.org` in the profile. It should show the proxy's address.
+2. Load the site you work with and look at the **Protocol** column. No request should show `h3`.
+3. If one does, find the rule that sends its host direct.
+4. Open a WebRTC test page and compare the listed addresses with the proxy's address.
+5. Repeat after a browser update or a change to the bypass list or extensions.
 
 ## Common errors
 
 | Symptom | Cause | Fix |
 |---|---|---|
-| A site loads in one profile and stalls in another | One attempts HTTP/3 over a path that does not carry UDP | Disable QUIC in the failing profile, restart it, and compare |
-| The proxy log has no record of some requests | They went over UDP outside the TCP tunnel | Check the protocol column in developer tools and turn QUIC off |
-| HTTP/3 is still used after you changed the flag | The browser was not fully restarted, or a managed policy sets the value | Close all profile processes and read the policy page |
-| The first load is slow, then works | The browser tried QUIC before falling back to TCP | Disable QUIC in that profile and time the load again |
-| QUIC is off but a WebRTC test still shows another address | WebRTC uses UDP under its own settings | Set the WebRTC policy separately |
+| Some requests show `h3` | They bypass the proxy | Check the bypass list, the PAC file and extension rules |
+| The proxy log misses some requests | They went direct, over QUIC or TCP | Compare hosts in the log with the **Network** panel |
+| Pages pause before loading with a TUN client | The client does not forward UDP, so QUIC has to fail first | Turn QUIC off in the browser or enable UDP in the client |
+| HTTP/3 is still used after changing the flag | The browser was not fully restarted, or a policy sets the value | Close all browser processes and check `chrome://policy` |
+| A WebRTC test shows another address | WebRTC uses its own UDP connections | Set the WebRTC policy separately |
 
-## Practical defaults for proxy workflows
-
-- Use HTTP or HTTPS proxies for standard page and API work.
-- Keep QUIC disabled in profiles dedicated to proxy-based tasks unless you have a specific reason to keep it on.
-- Use SOCKS5 when you need TCP to arbitrary destinations or remote DNS with `socks5h`, and verify UDP support with the provider before relying on media or WebRTC.
-- Check transport and WebRTC behavior on launch, not only the exit IP.
-
-If you need stable addresses for long-lived profiles, static residential [ProxyJam](https://proxyjam.com/isp-proxies/) endpoints work over TCP-based proxy protocols; confirm the protocol you need before configuring the profile.
+For page and API work, a TCP proxy is enough. Static residential endpoints from [ProxyJam](https://proxyjam.com/isp-proxies/) support HTTP and SOCKS5; use HTTP when the endpoint needs a username and password.

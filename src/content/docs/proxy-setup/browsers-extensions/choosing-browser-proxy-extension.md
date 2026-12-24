@@ -16,6 +16,7 @@ related:
   - "brave-browser-proxy-configuration"
   - "switchyomega-zeroomega-browser-profiles"
   - "microsoft-edge-proxy-configuration"
+  - "browser-extension-vs-system-proxy"
 ---
 
 Pick a proxy extension that supports your protocol and login method, asks only for the permissions proxy switching needs, and is actively maintained. Then create a profile with scheme, host, port and credentials, select it from the toolbar, and confirm the exit address on an IP echo page.

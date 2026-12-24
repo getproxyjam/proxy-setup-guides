@@ -16,6 +16,7 @@ related:
   - "docker-daemon-container-proxy-setup"
   - "embedding-proxy-in-application-code"
   - "linux-desktop-proxy-setup"
+  - "npm-yarn-proxy-configuration"
 ---
 
 For HTTPS remotes, set `http.proxy` (preferably scoped to one host) to an HTTP or SOCKS5 proxy URL. SSH remotes ignore that setting and need a `ProxyCommand` in `~/.ssh/config`.

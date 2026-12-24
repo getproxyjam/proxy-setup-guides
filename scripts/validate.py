@@ -34,6 +34,7 @@ def route_of(path):
 
 
 comparisons = sorted([*COMPARE.rglob("*.md"), *COMPARE.rglob("*.mdx")])
+linkable = slugs | {p.stem for p in comparisons if p.stem != "index"}  # a guide may relate to a comparison
 routes.update({route_of(p): p for p in comparisons})
 if len(slugs) != len(articles):
     errors.append("duplicate guide filename slug")
@@ -65,7 +66,7 @@ for path in articles:
     if len(related_slugs) != len(set(related_slugs)):
         errors.append(f"duplicate related guide: {rel}")
     for slug in related_slugs:
-        if slug not in slugs:
+        if slug not in linkable:
             errors.append(f"unknown related guide {slug}: {rel}")
     for target in re.findall(r"\]\(([^)]+)\)", text):
         target = target.strip().split("#", 1)[0]

@@ -13,6 +13,7 @@ related:
   - "zennoposter-proxy-action-setup"
   - "brave-browser-proxy-configuration"
   - "choosing-browser-proxy-extension"
+  - "human-emulator-proxy-setup"
 ---
 
 In Browser Automation Studio, add the **Proxy** action at the start of the script, set the type to HTTP or SOCKS5 and enter the endpoint, then switch the action to **Execute And Add** so it also runs while you test in the editor.

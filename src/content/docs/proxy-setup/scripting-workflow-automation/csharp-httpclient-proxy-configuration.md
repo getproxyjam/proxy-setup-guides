@@ -17,6 +17,7 @@ related:
   - "python-proxy-configuration-socks-http"
   - "axios-nodejs-proxy-configuration"
   - "embedding-proxy-in-application-code"
+  - "java-httpclient-proxy-configuration"
 ---
 
 In .NET you attach a proxy to the handler underneath `HttpClient`, not to the client itself. Create a `WebProxy`, give it a `NetworkCredential`, assign it to `SocketsHttpHandler.Proxy`, and build one client from that handler. This top-level program (`dotnet run`) prints the exit IP and keeps the password in an environment variable:

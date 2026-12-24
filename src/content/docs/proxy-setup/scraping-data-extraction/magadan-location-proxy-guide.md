@@ -1,5 +1,5 @@
 ---
-title: "Magadan Location Proxies: Targeting Russia's Far East Correctly"
+title: "Magadan Proxies: Targeting Russia's Far East"
 description: "Set up a proxy exit for Magadan and the Russian Far East, verify geolocation and timezone, and avoid common regional targeting mistakes."
 section: "scraping-data-extraction"
 slug: "proxy-setup/scraping-data-extraction/magadan-location-proxy-guide"

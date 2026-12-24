@@ -1,6 +1,7 @@
 ---
 title: "HTTP vs SOCKS5 Proxy: Differences and Tool Support"
 description: "Compare HTTP and SOCKS5 proxies: protocol scope, UDP, authentication, DNS, and which tools in our setup guides accept each one."
+last_reviewed: "2026-12-23"
 sources:
   - "https://www.rfc-editor.org/rfc/rfc9110"
   - "https://www.rfc-editor.org/rfc/rfc1928"

@@ -5,7 +5,7 @@ section: "scripting-workflow-automation"
 slug: "proxy-setup/scripting-workflow-automation/python-etl-pipeline-proxy"
 primary_keyword: "etl pipeline python"
 search_intent: "informational"
-last_reviewed: "2026-12-23"
+last_reviewed: "2026-12-24"
 sources:
   - "https://docs.python.org/3/library/sqlite3.html"
   - "https://requests.readthedocs.io/en/latest/user/advanced/"
@@ -47,12 +47,15 @@ import os
 import requests
 
 session = requests.Session()
+session.trust_env = False  # otherwise HTTP_PROXY and HTTPS_PROXY override session.proxies
 session.proxies = {
     "http": os.environ["ETL_PROXY_URL"],
     "https": os.environ["ETL_PROXY_URL"],
 }
 session.headers["User-Agent"] = "my-etl-pipeline/1.0"
 ```
+
+Turning `trust_env` off also stops Requests from reading `.netrc` and `REQUESTS_CA_BUNDLE`. If the job relies on either, leave it on and pass `proxies=` with each call.
 
 Using a `Session` keeps connections alive, which reduces latency and TLS handshakes across paged API calls. If the source requires a fixed exit address for the whole run, a static residential endpoint such as those offered by [ProxyJam](https://proxyjam.com/isp-proxies/) is a natural fit. If the source is better accessed from many addresses, rotate per batch rather than per request, so pagination and `ETag` checks stay consistent.
 

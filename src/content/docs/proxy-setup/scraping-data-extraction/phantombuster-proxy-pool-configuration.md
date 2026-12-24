@@ -15,6 +15,7 @@ related:
   - "python-requests-rotating-proxy-pool"
   - "scrapebox-proxy-manager-setup"
   - "a-parser-proxy-checker-task-setup"
+  - "binom-tracker-proxy-setup"
 ---
 
 In PhantomBuster, open a Phantom's **Setup > Advanced settings > Proxies** and choose the built-in proxy, a saved external pool, or a single HTTP address with username and password. External endpoints must use login authentication, because Phantoms run on PhantomBuster's servers.

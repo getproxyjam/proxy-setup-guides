@@ -50,3 +50,5 @@ Canonical URLs, Open Graph image, JSON-LD, sitemap, `robots.txt`, `llms.txt`, ra
 ## Status
 
 Moved on 2026-12-23. The steps above are kept as a record. Do not remove the custom domain in the Pages settings: the redirects from the old `github.io` URLs depend on it.
+
+`proxyjam.com` has been verified for the `getproxyjam` organization since 2026-12-24. Keep the TXT record `_github-pages-challenge-getproxyjam.proxyjam.com`: GitHub checks it to keep other accounts from claiming a subdomain.

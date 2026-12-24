@@ -5,8 +5,9 @@ section: "messaging-apps"
 slug: "proxy-setup/messaging-apps/discord-proxy-configuration"
 primary_keyword: "discord proxy"
 search_intent: "informational"
-last_reviewed: "2026-12-18"
+last_reviewed: "2026-12-24"
 sources:
+  - "https://docs.discord.com/developers/topics/voice-connections"
   - "https://docs.discord.com/developers/topics/opcodes-and-status-codes"
   - "https://support.discord.com/hc/en-us/articles/115001310031-Voice-Connection-Errors"
   - "https://support.discord.com/hc/en-us/articles/38749827197591-A-V-E2EE-Enforcement-for-Non-Stage-Voice-Calls"
@@ -62,7 +63,7 @@ For reliable desktop app routing with username and password authentication:
 
 When text chat works through your proxy and voice channels refuse to connect, inspect the exact status string above the disconnect button:
 
-- **`RTC Connecting` / `ICE Checking` / `No Route`:** Discord negotiated the voice session over `wss://`, then tried to exchange encrypted UDP packets directly with the Discord voice server (`*.discord.gg` on high UDP ports). Your HTTP proxy or TCP-only tunnel dropped or could not relay the UDP packets. Voice requires a TUN/packet-level client *and* a SOCKS5 server that supports `UDP ASSOCIATE`.
+- **`RTC Connecting` / `ICE Checking` / `No Route`:** Discord negotiated the voice session over `wss://`, then tried to exchange encrypted UDP packets directly with the Discord voice server (a `*.discord.media` host, on high UDP ports). Your HTTP proxy or TCP-only tunnel dropped or could not relay the UDP packets. Voice requires a TUN/packet-level client *and* a SOCKS5 server that supports `UDP ASSOCIATE`.
 - **Voice gateway close code `4017`:** starting in March 2026, Discord enforces the **DAVE** (Audio & Video End-to-End Encryption) protocol on non-stage voice and video calls. Out-of-date desktop or third-party clients are rejected with code `4017` regardless of your proxy; update the official Discord app (temporarily allowing `Update.exe` through your proxy or updating directly) before debugging network routes.
 - **High ping spikes or robotic audio:** turn off **Enable Quality of Service High Packet Priority** under **User Settings > Voice & Video** (QoS DSCP tags sometimes get dropped by intermediate gateways) and pick a proxy endpoint geographically close to both you and the server's voice region.
 

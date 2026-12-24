@@ -1,5 +1,5 @@
 ---
-title: "Binom Tracker Proxy Settings: Supported Versions and Safe Workflow"
+title: "Binom Tracker Proxy Settings by Version"
 description: "Understand where Binom supports outbound proxies for ad account integrations, how to add one in v1, and how to test funnels with a browser proxy in v2."
 section: "campaign-tracking-tools"
 slug: "proxy-setup/campaign-tracking-tools/binom-tracker-proxy-setup"

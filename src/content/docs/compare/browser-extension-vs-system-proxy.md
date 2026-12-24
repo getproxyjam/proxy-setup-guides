@@ -1,6 +1,7 @@
 ---
 title: "Browser Proxy Extension vs System Proxy Settings"
 description: "A proxy extension routes one browser profile. A system proxy affects every app that reads OS settings. Compare scope, authentication and checks."
+last_reviewed: "2026-12-23"
 sources:
   - "https://developer.chrome.com/docs/extensions/reference/api/proxy"
   - "https://chromium.googlesource.com/chromium/src/+/HEAD/net/docs/proxy.md"

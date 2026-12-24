@@ -5,7 +5,7 @@ section: "desktop-mobile-setup"
 slug: "proxy-setup/desktop-mobile-setup/linux-iptables-transparent-proxy"
 primary_keyword: "iptables transparent proxy"
 search_intent: "informational"
-last_reviewed: "2026-12-16"
+last_reviewed: "2026-12-24"
 sources:
   - "https://www.netfilter.org/documentation/HOWTO/packet-filtering-HOWTO-7.html"
   - "https://wiki.nftables.org/wiki-nftables/index.php/Main_Page"
@@ -17,9 +17,10 @@ related:
   - "iphone-ipad-wifi-proxy-setup"
   - "fiddler-classic-upstream-proxy"
   - "charles-proxy-upstream-setup"
+  - "proxychains-vs-tun2socks"
 ---
 
-Run a proxy that supports intercept mode on the gateway, then add an `iptables` NAT `REDIRECT` rule that sends client TCP port 80 to its listening port, excluding the proxy's own traffic. HTTPS needs a separately configured TLS interception setup or TPROXY-capable software.
+Run a proxy that supports intercept mode on the gateway, then add an `iptables` NAT `REDIRECT` rule that sends client TCP port 80 to its listening port, excluding the proxy's own traffic. HTTPS needs a proxy set up for TLS interception and its CA trusted on the clients.
 
 A transparent proxy intercepts traffic that was not explicitly addressed to a proxy. On a Linux gateway or test host, Netfilter rules built with `iptables` can send outgoing TCP connections to a local proxy process, so client applications do not need proxy settings of their own. This is useful for lab machines, IoT devices that cannot be configured, container networks, and controlled environments where you want one egress point. It is also easy to misconfigure, so treat the commands below as a starting point and test on a non-production host first.
 
@@ -49,15 +50,15 @@ This REDIRECT example handles HTTP on port 80. HTTPS requires a proxy configured
 Suppose the proxy listens on port `3129` on the gateway, and LAN clients use `192.168.50.0/24`. The gateway address is `192.168.50.1`.
 
 ```bash
-# Allow forwarded traffic
-sudo iptables -I FORWARD -j ACCEPT
+# Forward LAN clients out, and only replies back in
+sudo iptables -I FORWARD -i eth1 -s 192.168.50.0/24 -j ACCEPT
+sudo iptables -I FORWARD -o eth1 -d 192.168.50.0/24 \
+  -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
 
 # Do not redirect traffic originating on the proxy host itself
 sudo iptables -t nat -A OUTPUT -m owner --uid-owner proxyuser -j RETURN
 
 # Redirect LAN clients to the local intercept port
-sudo iptables -t nat -A PREROUTING -i eth1 -s 192.168.50.0/24 \
-  -p tcp -d 192.168.50.1 --dport 3129 -j RETURN
 sudo iptables -t nat -A PREROUTING -i eth1 -s 192.168.50.0/24 \
   -p tcp --dport 80 -j REDIRECT --to-ports 3129
 
@@ -66,7 +67,9 @@ sudo iptables -t nat -A OUTPUT ! -d 127.0.0.0/8 -p tcp --dport 80 \
   -m owner ! --uid-owner proxyuser -j REDIRECT --to-ports 3129
 ```
 
-The rule that returns traffic addressed to the gateway's own proxy port prevents a redirect loop when a client already uses the proxy explicitly. Adjust `-i eth1` to your LAN interface. If you widen the redirect rule to other TCP ports, the proxy must handle those destination protocols or the connections will fail.
+Traffic that is not redirected, including HTTPS, is still routed normally, so the gateway needs its usual NAT rule for the LAN.
+
+An intercept port does not serve clients that set it as an explicit proxy. Give those clients a separate regular proxy port. Adjust `-i eth1` to your LAN interface. If you widen the redirect rule to other TCP ports, the proxy must handle those destination protocols or the connections will fail.
 
 The proxy must be told to accept intercepted HTTP connections. In Squid, this is an `http_port 3129 intercept` line; in mitmproxy, start it with `mitmproxy --mode transparent --listen-port 3129`. Consult the proxy's documentation for the exact syntax and for any `SO_ORIGINAL_DST` option. Configure HTTPS interception separately.
 
@@ -78,6 +81,8 @@ TPROXY needs policy routing. The essential pieces are:
 sudo iptables -t mangle -N DIVERT
 sudo iptables -t mangle -A DIVERT -j MARK --set-mark 1
 sudo iptables -t mangle -A DIVERT -j ACCEPT
+# Leave connections to the gateway itself alone, for example SSH
+sudo iptables -t mangle -A PREROUTING -i eth1 -m addrtype --dst-type LOCAL -j RETURN
 sudo iptables -t mangle -A PREROUTING -p tcp -m socket -j DIVERT
 sudo iptables -t mangle -A PREROUTING -i eth1 -p tcp -j TPROXY \
   --on-port 3129 --tproxy-mark 1
@@ -85,21 +90,31 @@ sudo ip rule add fwmark 1 lookup 100
 sudo ip route add local 0.0.0.0/0 dev lo table 100
 ```
 
-The `-m socket` rule catches established connections that already belong to the proxy, while new packets get marked and delivered locally. TPROXY requires proxy software with explicit support for it; not every proxy implements the necessary socket options. For HTTP-centric testing, REDIRECT is usually simpler.
+The `-m socket` rule catches established connections that already belong to the proxy, while new packets get marked and delivered locally. The last `iptables` rule sends every TCP port to the proxy, not only port 80; add `--dport 80` before `-j TPROXY` to limit it. TPROXY requires proxy software with explicit support for it; not every proxy implements the necessary socket options. For HTTP-centric testing, REDIRECT is usually simpler.
 
 ## Verify and debug
 
-Start a ping or curl from a LAN client and query an IP echo service such as `https://api.ipify.org`. The result should be the proxy's exit IP, for example a static residential address from [ProxyJam](https://proxyjam.com/isp-proxies/), not your ISP address. Check that the proxy logs show the connection.
+From a LAN client, request an IP echo service over plain HTTP, because the example redirects only port 80:
+
+```bash
+curl -s http://api.ipify.org
+```
+
+The result is the proxy's exit IP. With an upstream proxy configured, that is the upstream address, for example a static residential one from [ProxyJam](https://proxyjam.com/isp-proxies/). Without one, it is the gateway's own public address. Check that the proxy logs show the connection. The same request over `https://` still shows your own address with these rules, and `ping` uses ICMP, which is never redirected.
 
 Useful inspection commands:
 
 ```bash
 sudo iptables -t nat -L PREROUTING -v -n
 sudo iptables -t mangle -L PREROUTING -v -n
-conntrack -L | head
+sudo conntrack -L | head
 ```
 
+The last command needs the `conntrack` package on Debian and Ubuntu.
+
 If nothing is redirected, check the interface name, the source subnet, and whether another firewall manager such as `firewalld` or Docker has inserted rules ahead of yours. Docker commonly adds its own NAT chains, so place rules in a dedicated chain reached from `PREROUTING` to keep ordering predictable.
+
+Tested on 2026-12-24: iptables 1.8.11, Squid 6.13 and mitmproxy 12.3.2 on Debian 13, in isolated network namespaces. The test covered the REDIRECT rules with both proxies, the TPROXY rules with a small test listener, and both rollbacks, not IPv6, UDP or rules after a reboot.
 
 ## Common errors
 
@@ -108,13 +123,39 @@ If nothing is redirected, check the interface name, the source subnet, and wheth
 | Rule packet counters stay at zero | Wrong `-i` interface or source subnet, or an earlier rule matched first | Check `iptables -t nat -L PREROUTING -v -n` and rule order |
 | Connections loop or the proxy exhausts itself | Its own outbound traffic is redirected back to it | Keep the `--uid-owner` exclusion and run the proxy as that user |
 | TLS errors on every HTTPS site | Port 443 is redirected to a plain HTTP intercept listener | Remove that rule or configure transparent TLS interception |
-| LAN clients lose connectivity | IP forwarding is off on the router host | Set `net.ipv4.ip_forward=1` |
+| LAN clients lose everything that is not redirected, such as HTTPS | IP forwarding is off on the router host | Set `net.ipv4.ip_forward=1` |
 | Some clients bypass the proxy | They reach destinations over IPv6 | Add matching `ip6tables` or nftables rules |
 | TPROXY rules match but nothing arrives | The policy route is missing or the software lacks TPROXY support | Check `ip rule` and `ip route show table 100` |
 
 ## Roll back cleanly
 
-Transparent rules persist until reboot or explicit removal. Delete them by matching the rule specification with `-D`, or flush your own custom chains. Remove the policy routing entries from TPROXY with `ip rule del fwmark 1 lookup 100` and `ip route flush table 100`. Keep a note of every rule you add so a failed experiment does not leave a host without working DNS or internet access.
+Transparent rules persist until reboot or explicit removal. Repeat each rule with `-D` instead of `-A` or `-I`:
+
+```bash
+sudo iptables -D FORWARD -i eth1 -s 192.168.50.0/24 -j ACCEPT
+sudo iptables -D FORWARD -o eth1 -d 192.168.50.0/24 \
+  -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
+sudo iptables -t nat -D OUTPUT -m owner --uid-owner proxyuser -j RETURN
+sudo iptables -t nat -D PREROUTING -i eth1 -s 192.168.50.0/24 \
+  -p tcp --dport 80 -j REDIRECT --to-ports 3129
+sudo iptables -t nat -D OUTPUT ! -d 127.0.0.0/8 -p tcp --dport 80 \
+  -m owner ! --uid-owner proxyuser -j REDIRECT --to-ports 3129
+```
+
+If you used the TPROXY rules, remove them too. Left in place without the proxy, they cut off the clients' TCP connections:
+
+```bash
+sudo iptables -t mangle -D PREROUTING -i eth1 -m addrtype --dst-type LOCAL -j RETURN
+sudo iptables -t mangle -D PREROUTING -p tcp -m socket -j DIVERT
+sudo iptables -t mangle -D PREROUTING -i eth1 -p tcp -j TPROXY \
+  --on-port 3129 --tproxy-mark 1
+sudo iptables -t mangle -F DIVERT
+sudo iptables -t mangle -X DIVERT
+sudo ip rule del fwmark 1 lookup 100
+sudo ip route flush table 100
+```
+
+If you turned on IP forwarding only for this test, set `net.ipv4.ip_forward` back to `0`. Keep a note of every rule you add so a failed experiment does not leave a host without working DNS or internet access.
 
 ## FAQ
 
@@ -122,4 +163,4 @@ Transparent rules persist until reboot or explicit removal. Delete them by match
 
 **What about IPv6?** `iptables` handles IPv4 only. Mirror the rules with `ip6tables` or use `nftables` if clients use IPv6; otherwise traffic can bypass the proxy over IPv6.
 
-**Can I use this with a remote proxy?** Yes, the local proxy process can forward through an upstream endpoint, including a static residential one from ProxyJam. Ensure the proxy's own outbound connection is excluded from interception.
+**Can I use this with a remote proxy?** Yes, if the local proxy can chain intercepted traffic to an upstream endpoint, including a static residential one from ProxyJam. Squid can, with `cache_peer` (including `login=`) and `never_direct allow all`. mitmproxy's transparent mode does not use its upstream mode. Ensure the proxy's own outbound connection is excluded from interception.

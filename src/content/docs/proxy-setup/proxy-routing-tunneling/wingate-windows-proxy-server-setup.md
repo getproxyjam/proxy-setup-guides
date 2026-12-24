@@ -17,6 +17,7 @@ related:
   - "proxifier-proxy-rules-dns-setup"
   - "proxycap-proxy-rules-setup"
   - "socks5-proxy-configuration-fields"
+  - "forward-proxy-vs-reverse-proxy"
 ---
 
 **WinGate** is a Windows application from Qbik that turns one Windows machine into the internet gateway for a network. It is a proxy **server**, not a client: other computers point their proxy settings at it, and it forwards their traffic. If you want to push one PC's own traffic through a remote proxy, you need a client tool instead, such as [Proxifier](../proxifier-proxy-rules-dns-setup/) or the [Windows system proxy settings](../../desktop-mobile-setup/windows-system-proxy-setup/).

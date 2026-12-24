@@ -5,7 +5,7 @@ section: "multi-profile-browsers"
 slug: "proxy-setup/multi-profile-browsers/browser-profile-bypass-lists-direct-routing"
 primary_keyword: "multi-profile browser proxy"
 search_intent: "informational"
-last_reviewed: "2026-12-16"
+last_reviewed: "2026-12-24"
 sources:
   - "https://www.rfc-editor.org/rfc/rfc1928"
   - "https://proxyjam.com/isp-proxies/"
@@ -28,9 +28,9 @@ Use bypass rules deliberately for destinations that should not go through the pr
 
 ## Localhost and private networks
 
-Addresses such as `localhost`, `127.0.0.1`, `::1`, and private ranges like `192.168.0.0/16` and `10.0.0.0/8` are normally kept direct. If `localhost` goes to a remote proxy, local development servers stop working or expose local services on a route they should never take. Check how the browser profile treats loopback and local network names. Some browsers automatically bypass localhost; others follow the system proxy settings and may not.
+Chromium-based browsers always send `localhost`, `127.0.0.1`, `::1` and link-local addresses direct, even with an empty bypass list ([implicit bypass rules](https://chromium.googlesource.com/chromium/src/+/HEAD/net/docs/proxy.md#Implicit-bypass-rules)). Private ranges such as `192.168.0.0/16` and `10.0.0.0/8` are not on that list: add them yourself if the profile should reach a router or a local server. If `localhost` goes to a remote proxy, local development servers stop working or expose local services on a route they should never take. In Chromium only the special entry `<-loopback>` turns this protection off, so do not add it without a reason.
 
-Similarly, internal company hostnames and VPN-only services usually need direct routing. If the profile is meant to be isolated from the local network, do not solve that by adding internal domains to the proxy; use a separate OS account or machine with no access to those resources.
+Similarly, internal company hostnames and VPN-only services usually need direct routing. If the profile is meant to be isolated from the local network, leaving internal names out of the bypass list is not enough; use a separate OS account or machine with no access to those resources.
 
 ## PAC files and scripted routing
 

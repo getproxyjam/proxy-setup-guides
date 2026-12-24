@@ -5,7 +5,7 @@ section: "browsers-extensions"
 slug: "proxy-setup/browsers-extensions/microsoft-edge-proxy-configuration"
 primary_keyword: "microsoft edge proxy settings"
 search_intent: "informational"
-last_reviewed: "2026-12-23"
+last_reviewed: "2026-12-24"
 sources:
   - "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies"
   - "https://chromium.googlesource.com/chromium/src/+/main/net/docs/proxy.md"
@@ -17,6 +17,7 @@ related:
   - "brave-browser-proxy-configuration"
   - "vivaldi-browser-proxy-configuration"
   - "choosing-browser-proxy-extension"
+  - "browser-extension-vs-system-proxy"
 ---
 
 Microsoft Edge is built on Chromium, and that inheritance explains most of its proxy behavior. By default the browser follows the proxy configured for the operating system. It also accepts Chromium command-line switches and several enterprise policies. You do not need a separate Edge-specific proxy service. You need to decide whether the proxy should cover the whole computer or only this browser.
@@ -80,6 +81,15 @@ Open a new tab and visit an IP echo page such as `https://api.ipify.org` or `htt
 A 407 response in the network log means the proxy was reached but rejected the credentials. A connection timeout usually means the host, port, or firewall is wrong, or the provider requires your public IP to be allowlisted.
 
 Tested on 2026-12-23: Microsoft Edge 159.0.4402.72 on Linux, against a local authenticated test proxy. The test covered the launch flag, the sign-in dialog and the settings path, not extensions, policies, Windows or macOS.
+
+## Turn the proxy off in Edge
+
+- **System proxy:** open `edge://settings/system`, use **Open proxy settings**, and switch the manual proxy off. Other apps that follow the system proxy change too.
+- **Launch flag:** close every Edge window and start Edge from a shortcut without `--proxy-server`. Remove the flag from the shortcut's Target field if you added it there.
+- **Extension:** choose its direct or system profile, or disable it at `edge://extensions`.
+- **Policy:** if `edge://policy` lists a proxy policy, only the administrator can remove it.
+
+Reload the IP echo page to confirm that your own address is back.
 
 ## InPrivate windows and multiple profiles
 

@@ -75,7 +75,7 @@ starlight-toc a[aria-current='true'] { color: var(--pj-indigo); }
 .guide-meta { margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--pj-border); color: var(--pj-muted); }
 .guide-meta h2 { margin-top: 1.25rem; font-size: 1.1rem; }
 .guide-meta ul { margin-block: 0.5rem 0; }
-.guide-meta a { color: var(--pj-indigo); }
+.guide-meta a { color: var(--pj-indigo); overflow-wrap: anywhere; }
 .meta a[href^='https://github.com/getproxyjam/proxy-setup-guides/edit/'] {
   padding: 0.45rem 0.7rem;
   border: 1px solid var(--pj-border);

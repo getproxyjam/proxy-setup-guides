@@ -1,5 +1,5 @@
 ---
-title: "Go Proxy Setup: net/http Transport, Auth, SOCKS5"
+title: "Golang Proxy Setup: net/http Transport and SOCKS5"
 description: "Send Go net/http requests through an HTTP or SOCKS5 proxy with Transport.Proxy, keep credentials in env vars, verify the exit IP, and fix common errors."
 section: "scripting-workflow-automation"
 slug: "proxy-setup/scripting-workflow-automation/go-net-http-proxy-configuration"
@@ -15,6 +15,7 @@ related:
   - "python-proxy-configuration-socks-http"
   - "axios-nodejs-proxy-configuration"
   - "socks5-proxy-configuration-fields"
+  - "java-httpclient-proxy-configuration"
 ---
 
 In Go, a proxy belongs to the `http.Transport`, not to the `http.Client`. Set `Transport.Proxy` to a function that returns the proxy URL, and every request made through that client follows it. This program reads the credentials from environment variables, so nothing secret lands in source control or shell history:

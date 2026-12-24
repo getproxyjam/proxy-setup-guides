@@ -16,6 +16,7 @@ related:
   - "browser-automation-studio-proxy-action"
   - "switchyomega-zeroomega-browser-profiles"
   - "safari-macos-system-proxy-setup"
+  - "tor-browser-upstream-proxy-setup"
 ---
 
 To set a proxy in Firefox, open **Settings > Privacy and security**, click **Configure proxy** under Proxy settings, choose **Manual proxy configuration**, enter the host and port, and click **OK**. The setting applies to the current Firefox profile only, not to the rest of the computer.

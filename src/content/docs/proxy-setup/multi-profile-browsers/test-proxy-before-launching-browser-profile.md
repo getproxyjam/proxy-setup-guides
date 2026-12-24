@@ -5,7 +5,7 @@ section: "multi-profile-browsers"
 slug: "proxy-setup/multi-profile-browsers/test-proxy-before-launching-browser-profile"
 primary_keyword: "test proxy browser profile"
 search_intent: "informational"
-last_reviewed: "2026-12-16"
+last_reviewed: "2026-12-24"
 sources:
   - "https://curl.se/docs/manpage.html"
   - "https://www.w3.org/TR/webrtc/"
@@ -44,7 +44,7 @@ curl -v -x "http://user:pass@proxy.example.com:8080" --max-time 15 https://api.i
 curl -v -x "socks5h://user:pass@proxy.example.com:1080" --max-time 15 https://api.ipify.org
 ```
 
-A successful HTTPS request through an HTTP proxy shows a `CONNECT` line followed by `200 Connection established`. With SOCKS5, the verbose output shows the SOCKS negotiation and then the TLS handshake with the target. The IP printed by the endpoint should match the address listed for that proxy in the dashboard.
+A successful HTTPS request through an HTTP proxy shows a `CONNECT` line followed by `200 Connection established`. With SOCKS5, the verbose output shows the SOCKS negotiation and then the TLS handshake with the target. A SOCKS5 login that works here can still fail in the browser, because [Chromium cannot authenticate to SOCKS5 proxies](https://chromium.googlesource.com/chromium/src/+/HEAD/net/docs/proxy.md). The IP printed by the endpoint should match the address listed for that proxy in the dashboard.
 
 If `curl` fails, the problem is not in the browser profile. Separate the steps:
 

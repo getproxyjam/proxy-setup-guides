@@ -15,6 +15,7 @@ related:
   - "scrapebox-proxy-manager-setup"
   - "python-requests-rotating-proxy-pool"
   - "screaming-frog-seo-spider-proxy-setup"
+  - "socks4-vs-socks5"
 ---
 
 To use proxies in A-Parser, add a proxy checker, give it your list as a local file or source URL, set the proxy type, wait until **Total alive** is above zero, and select that checker in the task's proxy settings.

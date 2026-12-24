@@ -16,6 +16,7 @@ related:
   - "linux-desktop-proxy-setup"
   - "iphone-ipad-wifi-proxy-setup"
   - "windows-system-proxy-setup"
+  - "browser-extension-vs-system-proxy"
 ---
 
 Open **System Settings > Network**, select your active service, click **Details > Proxies**, then enable the web, secure web or SOCKS proxy and enter its server and port. Terminal tools such as curl need environment variables or flags instead.

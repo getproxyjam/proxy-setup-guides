@@ -23,23 +23,24 @@ else
   FRESH="" VERSIONS="$RESULTS/versions.txt"
 fi
 # these tags only move with patch releases; a new major needs a change to the case or the guide
-JDK21=eclipse-temurin:21-jdk DOTNET=mcr.microsoft.com/dotnet/sdk:10.0
-ALL="curl httpx aiohttp go java java21 csharp php apt pip npm node-fetch embedding embedding-node agents git python-basics etl browsers n8n report-axios report-python report-wget report-curl"
+JDK21=eclipse-temurin:21-jdk DOTNET=mcr.microsoft.com/dotnet/sdk:10.0 DIND=docker:29-dind
+ALL="curl httpx aiohttp go java java21 csharp php apt pip npm node-fetch embedding embedding-node agents git python-basics etl browsers n8n report-axios report-python report-wget report-curl guide-curl guide-wget guide-requests-pool guide-python-proxy guide-scrapy guide-ai-scraping guide-opensource guide-opensource-browser guide-axios proxychains iptables-transparent docker-proxy docker-env-precedence-go mitmproxy linux-desktop"
 CASES=${*:-$ALL}
 
 image_for() {
   case "$1" in
-    curl|git|report-wget|report-curl) echo "$P-tools" ;;
-    httpx|aiohttp|embedding|agents|python-basics|report-python|etl) echo "$P-python" ;;
-    go) echo "$GO" ;;
+    curl|git|report-wget|report-curl|guide-curl|guide-wget|proxychains|iptables-transparent|linux-desktop) echo "$P-tools" ;;
+    httpx|aiohttp|embedding|agents|python-basics|report-python|etl|guide-requests-pool|guide-python-proxy|guide-scrapy|guide-ai-scraping|guide-opensource|mitmproxy) echo "$P-python" ;;
+    go|docker-env-precedence-go) echo "$GO" ;;
+    docker-proxy) echo "$DIND" ;;
     java) echo "$JDK" ;;
     java21) echo "$JDK21" ;;
     csharp) echo "$DOTNET" ;;
     php) echo "$PHP" ;;
     apt) echo "$DEBIAN" ;;
     pip) echo "$PYTHON" ;;
-    npm|node-fetch|embedding-node|report-axios) echo "$P-node" ;;
-    browsers) echo "$P-browser" ;;
+    npm|node-fetch|embedding-node|report-axios|guide-axios) echo "$P-node" ;;
+    browsers|guide-opensource-browser) echo "$P-browser" ;;
     n8n) echo "$N8N" ;;
     *) echo "unknown case: $1" >&2; return 1 ;;
   esac
@@ -97,14 +98,21 @@ status=0
 for c in $CASES; do
   img=$(image_for "$c")
   echo "== $c ($img)"
-  entry=""
+  entry="" shell=bash
+  # these images have no bash; --entrypoint=sh runs the case
+  case "$c" in n8n|docker-proxy) shell="" ;; esac
   [ "$c" = n8n ] && entry="--entrypoint=sh"
-  [ "$c" = browsers ] && entry="--shm-size=1g"
+  case "$c" in
+    browsers|guide-opensource-browser) entry="--shm-size=1g" ;;
+    # these two need their own network stack or daemon; everything they change stays inside the container
+    iptables-transparent) entry="--privileged" ;;
+    docker-proxy) entry="--privileged --entrypoint=sh -e DOCKER_TLS_CERTDIR=" ;;
+  esac
   case "$img" in "$P"-*) ;; *) [ "$LATEST" != 1 ] || docker pull -q "$img" >/dev/null || echo "   pull failed, using the local image" ;; esac
   run_case() {
     docker run --rm $entry --network "$P-clients" -e LATEST -e PROXY_IP="$PROXY_IP" -e ECHO_DIRECT_IP="$ECHO_DIRECT_IP" \
       -v "$ROOT/cases:/cases:ro" -v "$GEN/code:/code:ro" -v "$GEN/certs:/certs:ro" -v "$GEN/key:/key:ro" \
-      "$img" $( [ "$c" = n8n ] && echo "/cases/n8n.sh" || echo "bash /cases/$c.sh" ) > "$RESULTS/$c.log" 2>&1
+      "$img" $shell "/cases/$c.sh" > "$RESULTS/$c.log" 2>&1
   }
   if run_case; then
     echo "   ok"
@@ -128,7 +136,7 @@ for img in "$NODE" debian:bookworm-slim; do docker pull -q "$img" >/dev/null || 
   echo "Docker: $(docker version --format '{{.Server.Version}} {{.Server.Arch}}')"
   echo
   echo "image | id or repo digest"
-  for img in "$GO" "$JDK" "$JDK21" "$DOTNET" "$PHP" "$DEBIAN" "$PYTHON" "$NODE" debian:bookworm-slim "$N8N"; do
+  for img in "$GO" "$JDK" "$JDK21" "$DOTNET" "$DIND" "$PHP" "$DEBIAN" "$PYTHON" "$NODE" debian:bookworm-slim "$N8N"; do
     echo "$img | $(docker image inspect -f '{{if .RepoDigests}}{{index .RepoDigests 0}}{{else}}{{.Id}}{{end}}' "$img" 2>/dev/null || echo 'not pulled')"
   done
   echo

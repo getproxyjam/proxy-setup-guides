@@ -5,7 +5,7 @@ section: "multi-profile-browsers"
 slug: "proxy-setup/multi-profile-browsers/choose-proxy-type-browser-profiles"
 primary_keyword: "proxy type for browser profiles"
 search_intent: "informational"
-last_reviewed: "2026-12-16"
+last_reviewed: "2026-12-24"
 sources:
   - "https://proxyjam.com/isp-proxies/"
   - "https://proxyjam.com/pricing/"
@@ -14,6 +14,7 @@ related:
   - "bulk-assign-proxies-multiple-browser-profiles"
   - "import-proxy-list-into-browser-profiles"
   - "proxy-rotation-rules-browser-profiles"
+  - "http-vs-socks5-proxy"
 ---
 
 For a profile that stays logged in, choose a static address such as a static residential (ISP) endpoint. Use rotating endpoints for short, stateless checks, mobile when you need to see behavior on a cellular network, and datacenter for internal or staging access where the network type does not matter.
@@ -69,7 +70,7 @@ Keep datacenter endpoints in a separate group from residential ones in your prof
 Endpoint type is only half the choice. Check how the endpoint authenticates and which protocols it supports:
 
 - **HTTP or HTTPS proxy** works with nearly every multi-profile browser and is easiest to debug.
-- **SOCKS5** handles more protocols and can send DNS to the proxy, but browser support for remote DNS varies.
+- **SOCKS5** handles more protocols and can send DNS to the proxy, and Chromium-based browsers always resolve names at the proxy. They cannot log in to it, though: [SOCKS5 authentication is not supported](https://chromium.googlesource.com/chromium/src/+/HEAD/net/docs/proxy.md) in Chrome, so use HTTP for endpoints with a username and password.
 - **Username and password authentication** is portable across profiles; **IP allowlisting** ties the endpoint to your current network and breaks when your own IP changes.
 
 Confirm that the multi-profile browser can hold the credentials and protocol you plan to use before buying a batch of endpoints. Some browsers support only one protocol per profile, and some handle password special characters poorly.

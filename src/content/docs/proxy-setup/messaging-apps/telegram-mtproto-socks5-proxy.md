@@ -17,6 +17,8 @@ related:
   - "viber-built-in-proxy-setup"
   - "whatsapp-in-app-proxy-setup"
   - "android-wifi-proxy-setup"
+  - "discord-proxy-configuration"
+  - "http-vs-socks5-proxy"
 ---
 
 In Telegram, add a proxy under **Settings > Data and Storage > Proxy** on mobile or **Settings > Advanced > Connection type** on desktop, then choose SOCKS5 (server, port, login) or MTProto (server, port, secret). Telegram Desktop also has HTTP and WEB types; on phones use SOCKS5 or MTProto.

@@ -5,7 +5,7 @@ section: "scraping-data-extraction"
 slug: "proxy-setup/scraping-data-extraction/python-proxy-configuration-socks-http"
 primary_keyword: "python proxy"
 search_intent: "informational"
-last_reviewed: "2026-12-16"
+last_reviewed: "2026-12-24"
 sources:
   - "https://github.com/psf/requests/blob/main/src/requests/adapters.py"
   - "https://github.com/encode/httpx/blob/master/httpx/_transports/default.py"
@@ -80,9 +80,12 @@ A `Session` object keeps proxies across requests and reuses connections:
 
 ```python
 session = requests.Session()
+session.trust_env = False  # otherwise HTTP_PROXY and HTTPS_PROXY override the next line
 session.proxies.update(proxies)
 session.headers["User-Agent"] = "Mozilla/5.0 (X11; Linux x86_64) Chrome/124.0 Safari/537.36"
 ```
+
+Environment variables win over `session.proxies`: if `HTTP_PROXY` or `HTTPS_PROXY` is set, Requests uses it and ignores the session value. Setting `trust_env = False` prevents that. It also stops Requests from reading `.netrc` and `REQUESTS_CA_BUNDLE`, so if you need those, pass `proxies=proxies` to each request instead.
 
 ## 3. httpx
 
@@ -95,7 +98,7 @@ with httpx.Client(proxy="http://user:pass@proxy-host:8080", timeout=20) as clien
     print(client.get("https://httpbin.org/ip").json())
 ```
 
-For SOCKS, install `httpx[socks]` and use `socks5://` or `socks5h://`. With `httpx`, the `socks5://` scheme already performs remote DNS resolution through the proxy in current versions, so you do not need the `h` suffix, though `socks5h://` is accepted for compatibility. Mount transports with `httpx.Mounts` if different URL prefixes need different proxies.
+For SOCKS, install `httpx[socks]` and use `socks5://` or `socks5h://`. With `httpx`, the `socks5://` scheme already performs remote DNS resolution through the proxy in current versions, so you do not need the `h` suffix, though `socks5h://` is accepted for compatibility. Pass `mounts={"https://": httpx.HTTPTransport(proxy=...)}` to the client if different URL prefixes need different proxies. Prefixes you leave out still follow the environment: with a mount for `https://` only, plain HTTP requests use `HTTP_PROXY` if it is set.
 
 `httpx` ignores environment variables when you pass an explicit `proxy` or custom transport, which makes tests deterministic.
 
@@ -116,7 +119,7 @@ async def main():
 asyncio.run(main())
 ```
 
-For proxy authentication, include credentials in the URL or pass `proxy_auth=aiohttp.BasicAuth(user, password)`. `aiohttp` supports HTTP proxies and, through `aiohttp-socks`, SOCKS proxies as well.
+For proxy authentication, include credentials in the URL or pass `proxy_headers={"Proxy-Authorization": aiohttp.encode_basic_auth(user, password)}`. The older `proxy_auth=aiohttp.BasicAuth(...)` still works in aiohttp 3.14 but raises a deprecation warning. `aiohttp` supports HTTP proxies and, through `aiohttp-socks`, SOCKS proxies as well.
 
 ## 5. urllib
 
@@ -150,7 +153,9 @@ proxied = requests.get(
 print("direct:", direct, "proxied:", proxied)
 ```
 
-If both addresses are identical, the request did not use the proxy. Common causes are an explicit `proxies=None` in a higher-level wrapper, `trust_env=False` combined with no per-call proxy, or a `no_proxy` rule that matches the target host.
+If both addresses are identical, the request did not use the proxy. Common causes are an explicit `proxies=None` in a higher-level wrapper, `trust_env=False` combined with no per-call proxy, or a `no_proxy` rule that matches the target host. `NO_PROXY` applies to proxies taken from the environment and to `urllib`. Requests, httpx and aiohttp do not check it when you pass a proxy explicitly.
+
+Tested on 2026-12-24: Requests 2.34.2, httpx 0.29.0, aiohttp 3.14.5 and PySocks 1.7.1 on Python 3.14.11, against a local authenticated test proxy. The test covered every example, `NO_PROXY` and the error texts, not Windows or macOS system proxies.
 
 ## Common errors
 
@@ -159,7 +164,7 @@ If both addresses are identical, the request did not use the proxy. Common cause
 | `Missing dependencies for SOCKS support.` from requests | The SOCKS extra is not installed | `pip install "requests[socks]"` |
 | `Using SOCKS proxy, but the 'socksio' package is not installed.` from httpx | The httpx SOCKS extra is missing | `pip install "httpx[socks]"` |
 | `Unknown scheme for proxy URL` from httpx | The URL scheme is missing or unsupported | Use `http://`, `https://` or `socks5://` |
-| The exit address equals your own | A bypass rule or `trust_env=False` with no explicit proxy | Pass the proxy on the call and check `NO_PROXY` |
+| The exit address equals your own | A bypass rule or `trust_env=False` with no explicit proxy | Pass the proxy on the call; for environment proxies, check `NO_PROXY` |
 
 ## Practical tips
 
@@ -171,7 +176,7 @@ If both addresses are identical, the request did not use the proxy. Common cause
 
 ## FAQ
 
-**Why does `requests` ignore my proxy?** Check whether `trust_env` was disabled, whether a session-level `proxies` value was overwritten, or whether `NO_PROXY` matches the target. Pass the mapping directly to the call to confirm.
+**Why does `requests` ignore my proxy?** Check whether `trust_env` was disabled, whether a session-level `proxies` value was overwritten, or, for a proxy from the environment, whether `NO_PROXY` matches the target. Pass the mapping directly to the call to confirm.
 
 **Do I need to install anything for SOCKS?** Yes. `requests` needs `requests[socks]`, `httpx` needs `httpx[socks]`, and `aiohttp` needs `aiohttp-socks`.
 

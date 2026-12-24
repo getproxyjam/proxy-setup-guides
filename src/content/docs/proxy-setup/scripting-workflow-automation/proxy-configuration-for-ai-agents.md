@@ -1,5 +1,5 @@
 ---
-title: "Routing AI Agent Traffic Through a Proxy: Tools, Sandboxes, and Egress Control"
+title: "Proxy for AI Agents: Tools, Sandboxes, Egress"
 description: "Configure proxy egress for AI agents and their tools, understand how environment variables propagate, and verify which address an agent actually uses."
 section: "scripting-workflow-automation"
 slug: "proxy-setup/scripting-workflow-automation/proxy-configuration-for-ai-agents"
@@ -15,6 +15,7 @@ related:
   - "model-context-protocol-server-basics"
   - "playwright-mcp-claude-code-proxy"
   - "embedding-proxy-in-application-code"
+  - "n8n-proxy-configuration"
 ---
 
 Set the proxy where each process starts: pass it to the HTTP client in your own code, and put `HTTPS_PROXY` and `NO_PROXY` in the `env` block of every MCP server that should use it. Then verify each path separately.

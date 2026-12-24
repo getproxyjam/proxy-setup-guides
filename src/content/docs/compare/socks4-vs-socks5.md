@@ -1,6 +1,7 @@
 ---
 title: "SOCKS4 vs SOCKS5: Differences and When to Use Each"
 description: "SOCKS5 adds authentication methods, UDP association, IPv6 and domain name targets to SOCKS4. See when an older SOCKS4 setting still matters."
+last_reviewed: "2026-12-23"
 sources:
   - "https://www.openssh.com/txt/socks4.protocol"
   - "https://www.openssh.com/txt/socks4a.protocol"

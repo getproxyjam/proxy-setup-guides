@@ -1,19 +1,36 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
+import sitemap from '@astrojs/sitemap';
+import { readdirSync, readFileSync } from 'node:fs';
 
 // The only place that knows where the site lives (see docs/MOVE.md). Canonical URLs,
 // sitemap, robots.txt, llms.txt, raw Markdown links and the agent prompt derive from these.
 const SITE_ORIGIN = process.env.SITE_ORIGIN || 'https://guides.proxyjam.com';
 const BASE_PATH = process.env.BASE_PATH || '/';
 
+// Route -> last_reviewed, so the sitemap carries a real date and only where one exists.
+const DOCS = new URL('./src/content/docs/', import.meta.url);
+const reviewed = new Map(
+  readdirSync(DOCS, { recursive: true })
+    .filter((file) => /\.mdx?$/.test(file))
+    .flatMap((file) => {
+      const date = readFileSync(new URL(file, DOCS), 'utf8').match(/^last_reviewed:\s*["']?(\d{4}-\d{2}-\d{2})/m)?.[1];
+      const route = file.replace(/\.mdx?$/, '').replace(/(^|\/)index$/, '');
+      return date ? [[new URL(`${BASE_PATH.replace(/\/$/, '')}/${route}/`, SITE_ORIGIN).href, date]] : [];
+    }),
+);
+
 export default defineConfig({
   site: SITE_ORIGIN,
   base: BASE_PATH,
   integrations: [
+    sitemap({ serialize: (item) => ({ ...item, lastmod: reviewed.get(item.url) }) }),
     starlight({
       title: 'ProxyJam',
       favicon: '/favicon.png',
       logo: { src: './src/assets/proxyjam-logo.png', alt: 'ProxyJam', replacesTitle: true },
+      // The site is light in both colour schemes (proxyjam.css), so code needs one light theme too.
+      expressiveCode: { themes: ['starlight-light'], useStarlightUiThemeColors: true },
       customCss: ['./src/styles/proxyjam.css'],
       editLink: {
         baseUrl: 'https://github.com/getproxyjam/proxy-setup-guides/edit/main/',

@@ -1,6 +1,7 @@
 ---
 title: "ProxyChains vs tun2socks: Per-Command or Whole Route"
 description: "ProxyChains hooks one program's TCP connections. tun2socks sends routed traffic through a virtual network interface. Compare scope and limits."
+last_reviewed: "2026-12-23"
 sources:
   - "https://github.com/rofl0r/proxychains-ng"
   - "https://github.com/xjasonlyu/tun2socks"

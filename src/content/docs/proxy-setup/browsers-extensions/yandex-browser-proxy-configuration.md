@@ -1,5 +1,5 @@
 ---
-title: "Yandex Browser Proxy Settings: System Dialog, Launch Switches, and Policies"
+title: "Yandex Browser Proxy Settings: System, Flags, Policy"
 description: "Configure Yandex Browser with an HTTP or SOCKS5 proxy using its System settings, Chromium launch flags, or extensions. Check DNS and confirm the public exit IP."
 section: "browsers-extensions"
 slug: "proxy-setup/browsers-extensions/yandex-browser-proxy-configuration"
@@ -16,6 +16,7 @@ related:
   - "switchyomega-zeroomega-browser-profiles"
   - "opera-browser-proxy-configuration"
   - "microsoft-edge-proxy-configuration"
+  - "magadan-location-proxy-guide"
 ---
 
 Yandex Browser is based on Chromium, and it handles proxies in a way that surprises people expecting a browser-only proxy editor. Its settings page offers a Proxy server settings button, but that button opens the operating system's network configuration window rather than a Yandex-specific dialog. On Windows, this is usually the classic Internet Options window with a Connections tab and a LAN settings button. On macOS, the equivalent routes to the macOS network proxy panel.

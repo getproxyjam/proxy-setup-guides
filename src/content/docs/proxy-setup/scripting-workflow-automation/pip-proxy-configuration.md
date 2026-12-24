@@ -16,6 +16,7 @@ related:
   - "curl-proxy-configuration"
   - "git-http-ssh-proxy-configuration"
   - "embedding-proxy-in-application-code"
+  - "npm-yarn-proxy-configuration"
 ---
 
 Pass the proxy with `--proxy`, in the form `scheme://[user:passwd@]proxy.server:port`. This installs one package through a proxy and touches no file:

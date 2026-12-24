@@ -15,6 +15,7 @@ related:
   - "yandex-browser-proxy-configuration"
   - "vivaldi-browser-proxy-configuration"
   - "choosing-browser-proxy-extension"
+  - "human-emulator-proxy-setup"
 ---
 
 In ZennoPoster, add **Browser > Settings > Set proxy** before the first page load and pass the endpoint as `protocol://login:password@host:port`. HTTP request actions have their own proxy field, so set that too.

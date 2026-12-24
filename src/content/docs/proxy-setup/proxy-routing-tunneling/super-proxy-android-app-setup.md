@@ -16,6 +16,7 @@ related:
   - "android-wifi-proxy-setup"
   - "iphone-ipad-wifi-proxy-setup"
   - "potatso-ios-proxy-client-setup"
+  - "tun2tap-android-proxy-setup"
 ---
 
 Super Proxy (developed by Stefan Scheler, `superproxy.cc`) turns a standard HTTP `CONNECT` or SOCKS5 proxy into a device-wide tunnel on Android and iOS (iOS 17.0 and later) without root or jailbreak. Unlike SocksDroid, which accepts SOCKS5 only, and unlike native Android or iOS Wi-Fi menus, which only apply to a single Wi-Fi SSID and struggle with proxy credentials in non-browser apps, Super Proxy runs a local packet tunnel over both Wi-Fi and cellular networks.

@@ -5,7 +5,7 @@ section: "traffic-inspection-debugging"
 slug: "proxy-setup/traffic-inspection-debugging/mitmproxy-upstream-proxy-setup"
 primary_keyword: "mitmproxy"
 search_intent: "informational"
-last_reviewed: "2026-12-23"
+last_reviewed: "2026-12-24"
 sources:
   - "https://docs.mitmproxy.org/stable/concepts/certificates/"
   - "https://docs.mitmproxy.org/stable/overview/installation/"
@@ -22,6 +22,7 @@ related:
   - "charles-proxy-upstream-setup"
   - "fiddler-classic-upstream-proxy"
   - "curl-proxy-configuration"
+  - "forward-proxy-vs-reverse-proxy"
 ---
 
 `mitmproxy` normally connects straight from your machine to the destination server after inspecting a request. When you need to inspect decrypted HTTP/HTTPS requests locally *and* have those requests exit from a remote IP address, such as a static residential (ISP) endpoint from [ProxyJam](https://proxyjam.com/isp-proxies/), start it in **upstream proxy mode**: `mitmproxy --mode upstream:http://host:port --set upstream_auth="username:password"`.
@@ -148,11 +149,13 @@ To add a test header to every request, pass `--modify-headers '/~q/X-Debug/1'`. 
 
 Replaying repeats the original action, so avoid it for orders, deletes and other requests that change data. Saved flow files hold cookies, tokens and request bodies, and in our plain HTTP test the flow also carried the `Proxy-Authorization` header with the upstream login. Treat them as secrets.
 
+Tested on 2026-12-24: mitmproxy 12.3.2 and curl 8.14.1 on Linux, against a local authenticated test proxy. The test covered upstream mode, the CA setup, the config file and the saved flows, not phones, Windows or macOS.
+
 ## Common errors
 
 | Symptom or error | Cause | Fix |
 |---|---|---|
-| `Upstream proxy <address> refused HTTP CONNECT request: 407 ...` | `upstream_auth` is missing, mistyped or rejected | Set `upstream_auth` as `username:password` and retest the same endpoint with curl |
+| `Upstream proxy <address> refused HTTP CONNECT request: 407 ...` | `upstream_auth` is missing, mistyped or rejected. Plain HTTP requests show the upstream's own 407 page instead | Set `upstream_auth` as `username:password` and retest the same endpoint with curl |
 | `The client does not trust the proxy's certificate for <host>` in the event log | The mitmproxy CA is not trusted on the client, or the app pins its certificate | Install the CA from `mitm.it`; for pinned apps use `--ignore-hosts` |
 | `If you can see this, traffic is not going through mitmproxy.` at `http://mitm.it` | The client is not using the local listener | Set the client proxy to `127.0.0.1:8080`, or the workstation LAN IP from a phone |
 | No flows appear | The client bypasses the listener | Check `no_proxy`, browser proxy extensions and Wi-Fi client isolation. Some apps, common on Android, ignore the system proxy setting and need a different capture mode |

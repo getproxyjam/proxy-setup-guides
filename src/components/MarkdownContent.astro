@@ -10,6 +10,13 @@ const sources = data.sources ?? [];
 const related = (data.related ?? [])
   .map((slug) => guides.find((item) => item.id === `proxy-setup/${slug}` || item.id.endsWith(`/${slug}`)))
   .filter((item) => item !== undefined);
+const isOwn = (url: string) => /(^|\.)proxyjam\.com$/.test(new URL(url).hostname);
+/** Host plus path, so several pages of one site can be told apart. */
+const sourceLabel = (url: string) => {
+  const { hostname, pathname } = new URL(url);
+  const label = decodeURI(hostname.replace(/^www\./, '') + pathname).replace(/\/$/, '');
+  return label.length > 80 ? `${label.slice(0, 77)}...` : label;
+};
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const entry = Astro.locals.starlightRoute.entry;
 const isGuide = Boolean(data.section) && !isComparison(entry.id);
@@ -21,19 +28,20 @@ const agentPrompt = [
   '',
   'Instructions:',
   '1. Fetch and read the whole guide first. Follow its steps and commands in order; do not substitute steps from memory.',
-  '2. Ask me for the proxy details you need (protocol, host, port, username, password) and for anything about my OS, app version, or environment that the guide depends on. Never invent or guess credentials.',
+  '2. Ask me for the proxy details you need (protocol, host, port, username) and for anything about my OS, app version, or environment that the guide depends on. Do not ask me to paste the password into this chat: tell me which environment variable or local file to put it in, and read it from there. Never invent or guess credentials.',
   '3. Before changing any config, file, or system setting, tell me what you will change, and back up or note the previous value so it can be reverted.',
   '4. Keep the password out of shell history, process lists, logs, and committed files. Use the safer method the guide describes when it gives one.',
-  '5. Apply the setup, then run the verification step from the guide and show me the result (for example the exit IP seen through the proxy).',
-  '6. If the guide says a protocol or option is unsupported, stop and tell me the alternative it lists instead of working around it.',
-  '7. Finish with a short summary: what you changed, how to undo it, and any warnings from the guide.',
+  '5. If a step happens in an app or on a phone you cannot control, give me that step to do by hand and wait for my result.',
+  '6. Apply the setup, then run the verification step from the guide and show me the result (for example the exit IP seen through the proxy).',
+  '7. If the guide says a protocol or option is unsupported, stop and tell me the alternative it lists instead of working around it.',
+  '8. Finish with a short summary: what you changed, how to undo it, and any warnings from the guide.',
 ].join('\n');
 ---
 <DefaultMarkdownContent>
   {isGuide && (
     <div class="agent-prompt">
       <button type="button" class="agent-prompt__button" data-agent-prompt={agentPrompt}>Copy prompt for AI agent</button>
-      <span class="agent-prompt__hint">Paste it into Claude Code, Codex, Cursor, or any coding agent. It will follow this guide to configure the proxy for you.</span>
+      <span class="agent-prompt__hint">Paste it into Claude Code, Codex, Cursor, or any coding agent. It follows this guide and hands you the steps that must be done by hand.</span>
       <span class="agent-prompt__status" role="status" aria-live="polite"></span>
     </div>
   )}
@@ -43,7 +51,7 @@ const agentPrompt = [
   {(sources.length > 0 || related.length > 0 || data.last_reviewed) && (
     <aside class="guide-meta" aria-label="Guide references">
       {data.last_reviewed && <p><strong>Last reviewed:</strong> <time datetime={data.last_reviewed}>{data.last_reviewed}</time></p>}
-      {sources.length > 0 && <section><h2>Sources</h2><ul>{sources.map((source) => <li><a href={source} rel="nofollow noopener">{new URL(source).hostname}</a></li>)}</ul></section>}
+      {sources.length > 0 && <section><h2>Sources</h2><ul>{sources.map((source) => <li><a href={source} rel={isOwn(source) ? undefined : 'nofollow noopener'}>{sourceLabel(source)}</a></li>)}</ul></section>}
       {related.length > 0 && <section><h2>Related guides</h2><ul>{related.map((item) => <li><a href={`${base}/${item.id.replace(/\.md$/, '')}/`}>{item.data.title}</a></li>)}</ul></section>}
     </aside>
   )}

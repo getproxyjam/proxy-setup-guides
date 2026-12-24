@@ -14,6 +14,7 @@ related:
   - "telegram-mtproto-socks5-proxy"
   - "whatsapp-in-app-proxy-setup"
   - "android-wifi-proxy-setup"
+  - "discord-proxy-configuration"
 ---
 
 To use a proxy in Viber, open **More > Settings > General > Use proxy server** on a phone, or **Settings > Privacy & Security** on desktop, choose **SOCKS5**, enter host, port, username and password, then restart Viber. The menu has no plain HTTP proxy type.

@@ -5,7 +5,7 @@ section: "scraping-data-extraction"
 slug: "proxy-setup/scraping-data-extraction/open-source-scraper-proxy-workflow"
 primary_keyword: "open scraper"
 search_intent: "transactional"
-last_reviewed: "2026-12-16"
+last_reviewed: "2026-12-24"
 sources:
   - "https://playwright.dev/python/docs/network#http-proxies"
   - "https://requests.readthedocs.io/en/latest/user/advanced/#proxies"
@@ -70,14 +70,15 @@ import requests
 
 def fetch(url: str, proxy_url: str) -> requests.Response:
     with requests.Session() as session:
-        session.proxies.update({"http": proxy_url, "https": proxy_url})
         session.headers["User-Agent"] = "Mozilla/5.0 (X11; Linux x86_64) Chrome/124.0 Safari/537.36"
-        response = session.get(url, timeout=(10, 30))
+        response = session.get(
+            url, proxies={"http": proxy_url, "https": proxy_url}, timeout=(10, 30)
+        )
         response.raise_for_status()
         return response
 ```
 
-For SOCKS5 endpoints, install `requests[socks]` and use `socks5h://` so DNS resolves through the proxy. For HTTPS targets through an HTTP proxy, the client sends a `CONNECT` tunnel and verifies the target certificate normally. Do not disable certificate checks to make a proxy work.
+Pass the proxy with the request rather than through `session.proxies`, which `HTTP_PROXY` and `HTTPS_PROXY` override. For SOCKS5 endpoints, install `requests[socks]` and use `socks5h://` so DNS resolves through the proxy. For HTTPS targets through an HTTP proxy, the client sends a `CONNECT` tunnel and verifies the target certificate normally. Do not disable certificate checks to make a proxy work.
 
 ## Browser rendering with Playwright
 
@@ -106,7 +107,7 @@ def render(url: str, host: str, port: str, user: str, password: str) -> str:
         return html
 ```
 
-Chromium routes the page and its subresources through the proxy. CSS, images, and fonts consume bandwidth, so block unnecessary resource types with `page.route` if you only need HTML. If authentication fails, Playwright raises an error during navigation; check credentials and endpoint status before changing browser flags.
+Chromium routes the page and its subresources through the proxy. CSS, images, and fonts consume bandwidth, so block unnecessary resource types with `page.route` if you only need HTML. A wrong password does not always raise a clear error. An HTTPS page runs into the 45-second timeout, and a plain HTTP page returns status 407 with no exception, so check `response.status` from `page.goto`.
 
 ## Validate the exit address at startup
 
@@ -126,6 +127,8 @@ def verify_endpoint(proxy_url: str) -> str:
 ```
 
 Log the returned IP beside the endpoint label. Do not print the proxy URL. Fail the startup if any endpoint cannot be verified, or skip it and record why.
+
+Tested on 2026-12-24: Requests 2.34.2 and Playwright for Python 1.66.1 with Chromium 161, against a local authenticated test proxy. The test covered endpoint loading, both fetch functions and a wrong password, not the Docker section below.
 
 ## Run inside Docker
 
@@ -161,6 +164,6 @@ Open-source tools and proxies make collection technically possible, not automati
 
 **Do I need a different proxy per concurrent request?** No, but spreading concurrency across several endpoints reduces per-IP request rates. Size the pool to your threads and target tolerance.
 
-**Why does Playwright work but requests fail?** The two tools may read different proxy settings. Playwright uses only the proxy passed to launch or context, while requests may merge environment variables and per-call mappings.
+**Why does Playwright work but requests fail?** The two tools may read different proxy settings. Playwright's `proxy` option overrides the environment; without it, Chromium on Linux may still read proxy variables. Requests merges environment variables with per-call mappings.
 
 **Can I run an open-source scraper with only SOCKS5 proxies?** Yes, if the library supports SOCKS. For browser engines, use an HTTP proxy or a local SOCKS-to-HTTP bridge, and verify remote DNS behavior.
