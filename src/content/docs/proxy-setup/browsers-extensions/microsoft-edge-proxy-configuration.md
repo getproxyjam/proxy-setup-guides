@@ -84,8 +84,8 @@ Tested on 2026-12-23: Microsoft Edge 159.0.4402.72 on Linux, against a local aut
 
 ## Turn the proxy off in Edge
 
-- **System proxy:** open `edge://settings/system`, use **Open proxy settings**, and switch the manual proxy off. Other apps that follow the system proxy change too.
-- **Launch flag:** close every Edge window and start Edge from a shortcut without `--proxy-server`. Remove the flag from the shortcut's Target field if you added it there.
+- **System proxy:** open `edge://settings/system`, click **System**, then **Open proxy settings**, and switch the manual proxy off. Other apps that follow the system proxy change too.
+- **Launch flag:** close every Edge window and start Edge from a shortcut without `--proxy-server`. Remove the flag from the shortcut's Target field if you added it there. To force a direct connection while a system proxy stays on, start Edge with `--no-proxy-server`.
 - **Extension:** choose its direct or system profile, or disable it at `edge://extensions`.
 - **Policy:** if `edge://policy` lists a proxy policy, only the administrator can remove it.
 

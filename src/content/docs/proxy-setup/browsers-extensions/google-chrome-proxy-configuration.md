@@ -35,7 +35,7 @@ When you only want Chrome to use a proxy, or when you need one Chrome window on 
 
 Two rules in Chromium's network stack trip people up immediately:
 
-1. **No inline credentials in proxy strings.** Passing `http://user:pass@proxy.example.com:8080` to `--proxy-server` or a manual proxy field does nothing with the username and password. Chrome strips or ignores embedded credentials and waits for a standard `407 Proxy Authentication Required` challenge from an HTTP or HTTPS proxy.
+1. **No inline credentials in proxy strings.** Do not put a username or password in `--proxy-server`. In our test Chrome rejected the whole string `http://user:pass@proxy.example.com:8080` and every page failed with `ERR_NO_SUPPORTED_PROXIES`. Pass only the host and port; Chrome then asks for the login after a standard `407 Proxy Authentication Required` challenge from an HTTP or HTTPS proxy.
 2. **No native SOCKS5 username/password authentication.** Chromium implements RFC 1928 SOCKS5 for TCP streams and always resolves DNS on the proxy side, yet it implements zero SOCKS5 authentication methods. If your SOCKS5 endpoint requires a username and password, connect over HTTP `CONNECT` instead, allowlist your public IP in your provider dashboard, or forward through a local client that handles SOCKS5 credentials.
 
 ## Path 1: System proxy settings from Chrome
@@ -116,13 +116,16 @@ When a proxy fails a TCP connection or proxy DNS lookup, Chrome marks that proxy
 
 ![Chromium net-internals Proxy page with the Re-apply settings and Clear bad proxies buttons](../../../../assets/screenshots/chromium-net-internals-proxy.png)
 
+Tested on 2026-12-24: Google Chrome 159.0.8154.112 on Linux, against a local authenticated test proxy. The test covered launch flags, the bypass list, the sign-in dialog, the proxy policy and the error codes, not extensions, Windows or macOS.
+
 ## Common errors
 
 | Symptom or error | Cause | Fix |
 |---|---|---|
 | `ERR_PROXY_CONNECTION_FAILED` | Chrome could not resolve or open a connection to the proxy | Check host, port and firewall; do not use `https://` for a plain HTTP proxy port |
 | `ERR_TUNNEL_CONNECTION_FAILED` | The HTTP proxy did not open the `CONNECT` tunnel | Check account status, allowlist and destination port restrictions with curl `-v` |
-| `ERR_SOCKS_CONNECTION_FAILED` | Wrong protocol for the port, or the SOCKS5 server demands a login | Match the scheme to the port; use HTTP for authenticated endpoints |
+| `ERR_SOCKS_CONNECTION_FAILED` | The SOCKS5 server demands a login, or did not answer as SOCKS5 | Match the scheme to the port; use HTTP for authenticated endpoints. A wrong protocol can also show as a timeout or an empty response |
+| `ERR_NO_SUPPORTED_PROXIES` | The proxy string contains a username and password | Pass only the scheme, host and port |
 | `ERR_PROXY_AUTH_UNSUPPORTED` | The proxy asks for an authentication method Chrome does not support | Use a Basic authentication endpoint |
 | `ERR_MANDATORY_PROXY_CONFIGURATION_FAILED` | A mandatory PAC script could not be fetched, parsed or run | Fix the PAC URL or script, then use **Re-apply settings** |
 

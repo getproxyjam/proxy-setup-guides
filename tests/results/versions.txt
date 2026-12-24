@@ -24,6 +24,7 @@ VERSION Docker version 29.10.2, build d47b472, compose 5.8.1, buildx v0.39.1
 VERSION GNU Wget 1.25.0 built on linux-gnu.
 VERSION Mitmproxy: 12.3.2 (PyPI)
 VERSION Mitmproxy: 12.3.2 via uv 0.14.0, curl 8.14.1 
+VERSION Mozilla Firefox 153.9.0esr
 VERSION Mozilla Firefox 153.9.0esr, geckodriver 0.36.0 (a3d508507022 2025-02-24 15:57 +0000)
 VERSION Ncat: Version 7.95 ( https://nmap.org/ncat )
 VERSION Node v26.15.1, axios 1.23.0, socks-proxy-agent 10.1.0

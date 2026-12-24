@@ -68,6 +68,10 @@ You need a server with a public IP address and Docker. The server itself must be
    curl -sI http://127.0.0.1:8199
    ```
 
+   `docker ps` should show `healthy` after a short start, and `curl` should return `200`. The page itself is plain, unstyled HTML:
+
+   ![WhatsApp proxy statistics page on port 8199 with connection and session counters](../../../../assets/screenshots/whatsapp-proxy-statistics-page.png)
+
 4. In WhatsApp, enter the server's IP address or domain name as the proxy host. Leave the chat port at `443`, and set the media port to `587` if the app asks for one.
 
 To view the statistics page from your computer, forward the port over SSH and open `http://127.0.0.1:8199`:
@@ -91,6 +95,8 @@ Open **Settings > Storage and data > Proxy** again and switch the proxy off. Wha
 1. Turn the proxy on and check the status message.
 2. Send a message to a second device and wait for the delivery check marks.
 3. If you run the proxy, open `http://127.0.0.1:8199` on the server to read its statistics and confirm a new connection.
+
+Tested on 2026-12-24: Meta's `facebook/whatsapp_proxy` image in Docker on Linux. The test covered the start command, the health check and the statistics page, not a connection from WhatsApp on a phone.
 
 ## Common errors
 

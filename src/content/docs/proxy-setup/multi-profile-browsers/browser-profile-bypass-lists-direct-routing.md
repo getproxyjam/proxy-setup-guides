@@ -60,7 +60,7 @@ Use the browser's developer tools Network panel or a proxy log to confirm which 
 
 | Symptom | Cause | Fix |
 |---|---|---|
-| Local development pages stop loading in a proxied profile | Loopback or local names are being sent to the proxy | Add `localhost`, `127.0.0.1`, and `::1` to the direct rules and retest |
+| Local development pages stop loading in a proxied profile | Loopback or local names are being sent to the proxy | In Chromium, remove `<-loopback>` from the bypass list; localhost is direct without extra entries. In other tools, add `localhost`, `127.0.0.1` and `::1` to the direct rules |
 | A public site shows your own address | A broad wildcard, a `DIRECT` fallback in a PAC file, or an extension rule matches it | Find the matching rule, narrow or remove it, and relaunch the profile |
 | An entry for a domain has no effect on its subdomains | The tool matches exact hostnames unless a dot or wildcard is used | Write the pattern in the syntax that tool documents and test a subdomain |
 | The page loads through the proxy but some content arrives directly | Subresources come from other domains that match a bypass rule | Check request domains in the Network panel and review the list against them |

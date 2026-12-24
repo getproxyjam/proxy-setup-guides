@@ -1,8 +1,8 @@
 [
   {
     "guide": "src/content/docs/proxy-setup/browsers-extensions/firefox-browser-proxy-configuration.md",
-    "file": "src/assets/screenshots/firefox-proxy-settings-location.png",
-    "alt": "Firefox 153 ESR settings under Privacy and security, showing the Proxy settings card with the Configure proxy button",
+    "file": "src/assets/screenshots/firefox-connection-security-proxy-settings.png",
+    "alt": "Firefox Connection and software security page with the Configure proxy button",
     "after_heading": "Configure the Connection Settings dialog"
   },
   {
@@ -94,5 +94,17 @@
     "file": "src/assets/screenshots/mitmweb-upstream-flow-list.png",
     "alt": "mitmweb flow list with HTTP and HTTPS test requests to example domains and the status bar showing upstream mode to 203.0.113.10 port 8080",
     "after_heading": "Step 3: Verify both halves of the chain"
+  },
+  {
+    "guide": "src/content/docs/proxy-setup/multi-profile-browsers/quic-http3-udp-proxy-profiles.md",
+    "file": "src/assets/screenshots/chromium-devtools-network-protocol-proxy.png",
+    "alt": "Chromium Network panel through a proxy with h2 in the Protocol column",
+    "after_heading": "What HTTP/3 in a proxied profile tells you"
+  },
+  {
+    "guide": "src/content/docs/proxy-setup/messaging-apps/whatsapp-in-app-proxy-setup.md",
+    "file": "src/assets/screenshots/whatsapp-proxy-statistics-page.png",
+    "alt": "WhatsApp proxy statistics page on port 8199 with connection and session counters",
+    "after_heading": "Run your own WhatsApp proxy"
   }
 ]

@@ -5,7 +5,7 @@ section: "browsers-extensions"
 slug: "proxy-setup/browsers-extensions/brave-browser-proxy-configuration"
 primary_keyword: "brave proxy settings"
 search_intent: "informational"
-last_reviewed: "2026-12-23"
+last_reviewed: "2026-12-24"
 sources:
   - "https://chromium.googlesource.com/chromium/src/+/main/net/docs/proxy.md"
   - "https://proxyjam.com/isp-proxies/"
@@ -58,7 +58,7 @@ brave-browser --proxy-server="socks5://proxy.example.com:1080"
 
 Use `http://`, `https://`, or `socks5://` to match the proxy scheme, not the target site's URL. A common mistake is choosing `https://` because the websites you visit use HTTPS. If the provider gave you an HTTP proxy listener, use `http://`. Brave cannot send a username and password to a SOCKS5 proxy: against a SOCKS5 endpoint that requires a login, the page fails with `ERR_SOCKS_CONNECTION_FAILED` and no dialog appears. Use the HTTP listener for an endpoint with a login, or SOCKS5 with IP allowlisting. Add bypass rules with `--proxy-bypass-list="localhost;127.0.0.1;*.corp.example"` so local resources do not go through the endpoint.
 
-The flag overrides system settings for that process. It does not include proxy credentials, so Brave shows a **Sign in** dialog when the proxy asks for them. After a successful sign-in Brave offers to save the password; if you do not save it, expect the dialog again after a restart. A wrong password produces no error message: the empty dialog simply comes back, and **Cancel** leaves a blank page.
+The flag overrides system settings for that process. It does not include proxy credentials, so Brave shows a **Sign in** dialog when the proxy asks for them. After a successful sign-in Brave offers to save the password; if you do not save it, expect the dialog again after a restart. A wrong password produces no error message: the empty dialog simply comes back, and **Cancel** leaves a blank page on HTTPS, or the proxy's error page on HTTP.
 
 ![Brave Sign in dialog for the proxy http://203.0.113.10:8080 with user name proxy_user and a masked password](../../../../assets/screenshots/desktop-brave-proxy-login.png)
 

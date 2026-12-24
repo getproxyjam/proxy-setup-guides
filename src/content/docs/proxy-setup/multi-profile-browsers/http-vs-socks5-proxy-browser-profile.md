@@ -44,7 +44,7 @@ The protocol allows a username and password, but [Chromium supports no SOCKS5 au
 
 SOCKS5 also defines UDP relay through `UDP ASSOCIATE`. Chromium does not use it: SOCKS5 there carries TCP-based URL requests only. UDP support at the provider matters for other clients, not for a Chromium profile.
 
-DNS treatment depends on the client. With `curl`, `socks5://` resolves the target locally and sends an IP address to the proxy, while `socks5h://` sends the hostname to the proxy for remote resolution. Chromium always sends the hostname to a SOCKS5 proxy and has no setting for local resolution. Firefox has one, `network.proxy.socks_remote_dns`.
+DNS treatment depends on the client. With `curl`, `socks5://` resolves the target locally and sends an IP address to the proxy, while `socks5h://` sends the hostname to the proxy for remote resolution. Chromium always sends the hostname to a SOCKS5 proxy and has no setting for local resolution. Firefox has one for SOCKS5, `network.proxy.socks5_remote_dns`, on by default.
 
 ## Choosing for a browser profile
 
@@ -53,7 +53,7 @@ DNS treatment depends on the client. With `curl`, `socks5://` resolves the targe
 | Standard web page loads | Works, simple | Works, simple |
 | `CONNECT` restrictions | Must be allowed by gateway | Not applicable in the same way |
 | Login in Chromium | Yes, after a 407 challenge | Not supported |
-| DNS location | Proxy side for HTTPS | Proxy side in Chromium, a setting in Firefox |
+| DNS location | Proxy side | Proxy side in Chromium, a setting in Firefox |
 | UDP traffic | Not carried | Not carried in Chromium |
 | Non-HTTP TCP in browser | No | Possible |
 | Debugging with `curl` | `-x http://...` | `-x socks5h://...` |
@@ -76,7 +76,7 @@ curl -sS -x "socks5h://user:pass@proxy.example.com:1080" https://api.ipify.org
 curl -sS -x "socks5://user:pass@proxy.example.com:1080" https://api.ipify.org
 ```
 
-All three should return the proxy's exit IP if the endpoint and port are correct for the scheme. If the HTTP command works on port 1080 or the SOCKS5 command fails on port 8080, you have found a protocol and port mismatch. That is the single most common reason a profile reports "connection failed" right after someone switches the dropdown without changing the port.
+All three should return the proxy's exit IP if the endpoint and port are correct for the scheme. If the HTTP command fails on the SOCKS5 port, or the SOCKS5 command fails on the HTTP port, the protocol and port do not match. That is the single most common reason a profile reports "connection failed" right after someone switches the dropdown without changing the port.
 
 Inside the launched profile, load an IP echo page and a leak test page that reports WebRTC candidates and DNS resolver. If the test exposes a local address while page traffic uses the proxy, the UDP path is not carried by the tunnel. Neither proxy type carries UDP for a Chromium profile. Adjust the profile's WebRTC setting or disable UDP where appropriate.
 

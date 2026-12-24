@@ -27,7 +27,9 @@ QUIC is the transport under HTTP/3, and it runs over UDP. HTTP proxies tunnel TC
 
 ## What HTTP/3 in a proxied profile tells you
 
-Open developer tools, go to **Network**, right-click the column header and turn on **Protocol**. Then reload the page.
+Open developer tools, go to **Network**, right-click the column header and turn on **Protocol**. Then reload the page once or twice, because the first load often uses TCP even on a direct connection.
+
+![Chromium Network panel through a proxy with h2 in the Protocol column](../../../../assets/screenshots/chromium-devtools-network-protocol-proxy.png)
 
 | Protocol column | Meaning in a Chromium profile with a proxy |
 |---|---|
@@ -61,6 +63,8 @@ Calls and some live features use WebRTC, which has its own UDP connections and i
 3. If one does, find the rule that sends its host direct.
 4. Open a WebRTC test page and compare the listed addresses with the proxy's address.
 5. Repeat after a browser update or a change to the bypass list or extensions.
+
+Tested on 2026-12-24: Chromium 156 on Linux through local HTTP and SOCKS5 test proxies. Proxied pages loaded over `h2`, a bypassed host used `h3`, and WebRTC still opened UDP connections of its own. Firefox and TUN clients were not part of this test.
 
 ## Common errors
 

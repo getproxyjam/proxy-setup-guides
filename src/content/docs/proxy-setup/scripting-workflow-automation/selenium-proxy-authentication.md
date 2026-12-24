@@ -5,7 +5,7 @@ section: "scripting-workflow-automation"
 slug: "proxy-setup/scripting-workflow-automation/selenium-proxy-authentication"
 primary_keyword: "selenium proxy"
 search_intent: "informational"
-last_reviewed: "2026-12-23"
+last_reviewed: "2026-12-24"
 sources:
   - "https://www.selenium.dev/documentation/webdriver/drivers/options/"
   - "https://www.selenium.dev/documentation/webdriver/browsers/chrome/"
@@ -85,7 +85,7 @@ options.set_preference("network.proxy.no_proxies_on", "localhost, 127.0.0.1, .in
 driver = webdriver.Firefox(options=options)
 ```
 
-For SOCKS5, set `network.proxy.socks` and `network.proxy.socks_port` and set `network.proxy.socks_remote_dns` to `True` if you want Firefox to send hostnames to the proxy for resolution. Firefox may also prompt for proxy credentials in headed mode. For unattended runs, test whether the target flow triggers an auth prompt and use an extension or allowlisted endpoint if it does.
+For SOCKS5, set `network.proxy.socks` and `network.proxy.socks_port` and keep `network.proxy.socks5_remote_dns` at `True`, its default in current versions, if you want Firefox to send hostnames to the proxy for resolution. Firefox may also prompt for proxy credentials in headed mode. For unattended runs, test whether the target flow triggers an auth prompt and use an extension or allowlisted endpoint if it does.
 
 ## Reducing leaks and flakiness
 

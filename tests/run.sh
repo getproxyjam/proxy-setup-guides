@@ -24,7 +24,7 @@ else
 fi
 # these tags only move with patch releases; a new major needs a change to the case or the guide
 JDK21=eclipse-temurin:21-jdk DOTNET=mcr.microsoft.com/dotnet/sdk:10.0 DIND=docker:29-dind
-ALL="curl httpx aiohttp go java java21 csharp php apt pip npm node-fetch embedding embedding-node agents git python-basics etl browsers n8n report-axios report-python report-wget report-curl guide-curl guide-wget guide-requests-pool guide-python-proxy guide-scrapy guide-ai-scraping guide-opensource guide-opensource-browser guide-axios proxychains iptables-transparent docker-proxy docker-env-precedence-go mitmproxy linux-desktop"
+ALL="curl httpx aiohttp go java java21 csharp php apt pip npm node-fetch embedding embedding-node agents git python-basics etl browsers n8n report-axios report-python report-wget report-curl guide-curl guide-wget guide-requests-pool guide-python-proxy guide-scrapy guide-ai-scraping guide-opensource guide-opensource-browser guide-axios proxychains iptables-transparent docker-proxy docker-env-precedence-go mitmproxy linux-desktop browser-proxy-behaviour"
 CASES=${*:-$ALL}
 
 image_for() {
@@ -40,7 +40,7 @@ image_for() {
     apt) echo "$DEBIAN" ;;
     pip) echo "$PYTHON" ;;
     npm|node-fetch|embedding-node|report-axios|guide-axios) echo "$P-node" ;;
-    browsers|guide-opensource-browser) echo "$P-browser" ;;
+    browsers|browser-proxy-behaviour|guide-opensource-browser) echo "$P-browser" ;;
     n8n) echo "$N8N" ;;
     *) echo "unknown case: $1" >&2; return 1 ;;
   esac
@@ -103,7 +103,7 @@ for c in $CASES; do
   case "$c" in n8n|docker-proxy) shell="" ;; esac
   [ "$c" = n8n ] && entry="--entrypoint=sh"
   case "$c" in
-    browsers|guide-opensource-browser) entry="--shm-size=1g" ;;
+    browsers|browser-proxy-behaviour|guide-opensource-browser) entry="--shm-size=1g" ;;
     # these two need their own network stack or daemon; everything they change stays inside the container
     iptables-transparent) entry="--privileged" ;;
     docker-proxy) entry="--privileged --entrypoint=sh -e DOCKER_TLS_CERTDIR=" ;;

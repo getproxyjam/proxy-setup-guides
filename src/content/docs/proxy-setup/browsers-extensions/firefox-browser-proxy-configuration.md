@@ -5,7 +5,7 @@ section: "browsers-extensions"
 slug: "proxy-setup/browsers-extensions/firefox-browser-proxy-configuration"
 primary_keyword: "firefox proxy settings"
 search_intent: "informational"
-last_reviewed: "2026-12-16"
+last_reviewed: "2026-12-24"
 sources:
   - "https://support.mozilla.org/en-US/kb/connection-settings-firefox"
   - "https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/proxy"
@@ -27,9 +27,9 @@ The quickest path is the Connection Settings dialog under Settings, but the deta
 
 ## Configure the Connection Settings dialog
 
-Open Firefox Settings, select **Privacy and security** (or search for "proxy"), and click **Configure proxy** in the Proxy settings card. The labels here are from Firefox 153 ESR; older releases keep the same dialog under Network Settings.
+Open Firefox Settings and select **Privacy and security**. Find **Connection and software security**, click **Advanced settings**, then **Configure proxy**. Searching the settings for "proxy" also finds it. This is the path in Firefox 162. In Firefox 153 ESR the **Configure proxy** button is directly on the **Privacy and security** page, and older releases keep the same dialog under Network Settings.
 
-![Firefox 153 ESR settings under Privacy and security, showing the Proxy settings card with the Configure proxy button](../../../../assets/screenshots/firefox-proxy-settings-location.png)
+![Firefox Connection and software security page with the Configure proxy button](../../../../assets/screenshots/firefox-connection-security-proxy-settings.png)
 
 The Connection Settings dialog offers these choices:
 
@@ -43,7 +43,7 @@ For manual configuration, enter the HTTP proxy host and port. Also tick "Also us
 
 ![Firefox Connection Settings dialog with manual proxy configuration, HTTP proxy 203.0.113.10 port 8080 and Also use this proxy for HTTPS ticked](../../../../assets/screenshots/firefox-connection-settings-manual-proxy.png)
 
-If the provider gives you a separate HTTPS/SSL proxy address, enter it in the HTTPS Proxy field instead. For SOCKS, enter a SOCKS host and port and choose SOCKS v5 unless your provider specifies v4. Leave the HTTP fields empty if you only want SOCKS routing, otherwise Firefox may send HTTP traffic to the HTTP proxy and only SOCKS for certain connections.
+If the provider gives you a separate HTTPS/SSL proxy address, enter it in the HTTPS Proxy field instead. For SOCKS, enter a SOCKS host and port and choose SOCKS v5 unless your provider specifies v4. Leave the HTTP fields empty if you only want SOCKS routing. If you fill in both and leave the HTTPS field empty, HTTP pages use the HTTP proxy and HTTPS pages use SOCKS.
 
 The DNS option under SOCKS is important. Enable "Proxy DNS when using SOCKS v5" so hostnames are resolved by the proxy rather than your local resolver. With that option on, the proxy sees the destination hostname and the DNS request follows the tunnel. With it off, Firefox resolves locally and sends the address, which can leak your location through DNS or return the wrong regional content if the site uses geo-aware DNS.
 
@@ -60,7 +60,7 @@ The dialog writes to Firefox preferences. You can view or set them directly at `
 - `network.proxy.type`: 0 for direct, 1 for manual, 2 for PAC, 4 for auto-detect, 5 for system.
 - `network.proxy.http` and `network.proxy.http_port`.
 - `network.proxy.ssl` and `network.proxy.ssl_port`.
-- `network.proxy.socks` and `network.proxy.socks_port`, plus `network.proxy.socks_version` and `network.proxy.socks_remote_dns`.
+- `network.proxy.socks` and `network.proxy.socks_port`, plus `network.proxy.socks_version`. Remote DNS is `network.proxy.socks5_remote_dns` for SOCKS v5 and `network.proxy.socks_remote_dns` for SOCKS v4.
 - `network.proxy.autoconfig_url` for a PAC file.
 - `network.proxy.no_proxies_on` for hosts and domains that bypass the proxy.
 
@@ -78,11 +78,13 @@ If you already export a SwitchyOmega or ZeroOmega backup from a Chromium browser
 
 ## Managed deployments
 
-Organizations can lock proxy settings through a `policies.json` file or platform policies. The `Proxy` policy configures mode, HTTP, SSL, and SOCKS settings, PAC URL, and bypass list. When a policy is active, the Connection Settings dialog says some settings are managed and may be read-only. That is expected on a managed device.
+Organizations can lock proxy settings through a `policies.json` file or platform policies. The `Proxy` policy configures mode, HTTP, SSL, and SOCKS settings, PAC URL, and bypass list. When a policy is active, Settings shows "Your browser is being managed by your organization" and the Connection Settings fields are greyed out. That is expected on a managed device.
 
 ## Verify the connection
 
 Visit `https://api.ipify.org` or `https://ipinfo.io/json` in a new tab. The returned address should match the endpoint in your provider dashboard. If you use a static residential address from [ProxyJam](https://proxyjam.com/isp-proxies/), compare the result with the host details shown there.
+
+Tested on 2026-12-24: Firefox 162.0.2 and 153 ESR on Linux, against a local authenticated test proxy. The test covered the settings path, HTTP and SOCKS5 routing, the preferences and the `Proxy` policy, not DNS over HTTPS, Windows or macOS.
 
 ## Common errors
 

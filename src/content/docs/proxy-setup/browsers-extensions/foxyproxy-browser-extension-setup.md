@@ -5,7 +5,7 @@ section: "browsers-extensions"
 slug: "proxy-setup/browsers-extensions/foxyproxy-browser-extension-setup"
 primary_keyword: "foxyproxy chrome"
 search_intent: "informational"
-last_reviewed: "2026-12-23"
+last_reviewed: "2026-12-24"
 sources:
   - "https://github.com/foxyproxy/browser-extension/blob/master/src/content/help.html"
   - "https://github.com/foxyproxy/browser-extension/blob/master/src/_locales/en/messages.json"
@@ -74,8 +74,8 @@ In **FoxyProxy Standard**, each saved proxy has a pattern list underneath its co
 To route only selected sites through an endpoint:
 
 1. Open **Options > Proxies**, expand your saved proxy, and add an **Include** pattern:
-   - **Wildcard example:** `*://*.example.com/*` matches `https://example.com/` and `https://app.example.com/login`.
-   - **Host-only wildcard:** paying attention to the pattern type selector (`Wildcard` vs `RegEx`) prevents accidental mismatches where dots or asterisks are read literally.
+   - **Wildcard example:** `*://*.example.com/*` matches subdomains such as `https://app.example.com/login`, but not `https://example.com/`. Set the type to **Match** to cover both.
+   - **Pattern type:** check the selector (**Wildcard**, **Match** or **Reg Exp**) before saving. The same text means different things in each type.
 2. Add **Exclude** (blacklist) patterns for hosts inside that domain that should never use this proxy, or for local subnets if you write broad wildcard rules.
 3. Open the **Pattern Tester** tab in Options, paste three or four real target URLs (including subdomain and query-string variations), and confirm which proxy rule wins before browsing.
 4. Click the FoxyProxy icon in the browser toolbar and select **Proxy by Patterns**. Proxies are checked in list order: a matching Exclude pattern skips that proxy, a matching Include pattern uses it, and a URL that matches nothing connects directly. The **Proxy by Patterns** entry appears only when at least one Include pattern exists.
@@ -105,10 +105,10 @@ Leave the command running, add a proxy with type `SOCKS5`, hostname `127.0.0.1` 
 
 ## Bulk import and JSON backup safety
 
-The **Import** tab accepts two workflows:
+FoxyProxy has two separate import tools:
 
-- **Proxy list import** for pasting plain lines (`host:port` or `host:port:username:password`) when setting up several endpoints at once.
-- **Settings export/import** for saving the entire FoxyProxy configuration, including colors and URL patterns, as a `.json` file.
+- **Proxy list import**, on the **Import** tab, for pasting plain lines (`host:port` or `host:port:username:password`) when setting up several endpoints at once.
+- **Settings export and import**, on the **Options** tab, for saving the entire FoxyProxy configuration, including colors and URL patterns, as a `.json` file.
 
 Treat exported FoxyProxy JSON files as secrets. They contain your proxy usernames and passwords in plain text so another browser instance can load them. Store backups in an encrypted vault, never commit them to a repository, and redact `username` and `password` keys before sharing pattern templates with teammates.
 
@@ -118,6 +118,8 @@ Treat exported FoxyProxy JSON files as secrets. They contain your proxy username
 2. Open `https://api.ipify.org` and check that the displayed IP matches your ProxyJam dashboard address.
 3. When testing **Proxy by Patterns**, open both a matched URL and an unmatched IP-echo URL side by side to verify that unmatched traffic still uses your direct network.
 4. Optional permissions: FoxyProxy v8+ keeps browsing-data deletion and WebRTC IP handling behind optional browser permissions. If you click **Limit WebRTC** or **Delete Browsing Data** inside FoxyProxy, the browser prompts once to grant that specific permission.
+
+Tested on 2026-12-24: FoxyProxy 9.10 in Firefox 162 on Linux, against a local authenticated test proxy. The test covered HTTP and SOCKS5 proxies with a login, patterns, exclusions and the private-window permission, not FoxyProxy in Chrome.
 
 ## Common errors
 
